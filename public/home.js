@@ -1,4 +1,4 @@
-// 首頁新版（預覽）：近期小聚卡片、數字
+// 首頁：近期小聚卡片、數字
 (() => {
   const $ = (id) => document.getElementById(id);
   const mk = (tag, className, text) => {
