@@ -8,85 +8,6 @@ const el = (tag, className, text) => {
   return node;
 };
 
-const esc = (s) =>
-  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-/* 行內語法：先 escape 再換 — 連結 [文](http://…)、粗體 **x** */
-const inline = (s) =>
-  s
-    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-
-/* 區塊語法：## 標題、### 小標、> 引用、- 列表、![](圖)、--- 分隔線、空行分段 */
-const renderMd = (src) => {
-  const out = [];
-  let list = null;
-  let quote = null;
-  let para = [];
-  const flushPara = () => {
-    if (para.length) out.push("<p>" + para.map(inline).join("<br>") + "</p>");
-    para = [];
-  };
-  const flushList = () => {
-    if (list) out.push("<ul>" + list.map((li) => "<li>" + inline(li) + "</li>").join("") + "</ul>");
-    list = null;
-  };
-  const flushQuote = () => {
-    if (quote) out.push("<blockquote>" + quote.map(inline).join("<br>") + "</blockquote>");
-    quote = null;
-  };
-  const flushAll = () => {
-    flushPara();
-    flushList();
-    flushQuote();
-  };
-  esc(src).split(/\r?\n/).forEach((raw) => {
-    const line = raw.trim();
-    if (!line) {
-      flushAll();
-      return;
-    }
-    const img = line.match(/^!\[([^\]]*)\]\((https?:[^)\s]+)\)$/);
-    if (img) {
-      flushAll();
-      out.push(`<figure class="po-img"><img src="${img[2]}" alt="${img[1]}" loading="lazy">${img[1] ? `<figcaption>${img[1]}</figcaption>` : ""}</figure>`);
-      return;
-    }
-    if (/^---+$/.test(line)) {
-      flushAll();
-      out.push("<hr>");
-      return;
-    }
-    if (line.startsWith("### ")) {
-      flushAll();
-      out.push("<h3>" + inline(line.slice(4)) + "</h3>");
-      return;
-    }
-    if (line.startsWith("## ")) {
-      flushAll();
-      out.push("<h2>" + inline(line.slice(3)) + "</h2>");
-      return;
-    }
-    if (line.startsWith("&gt; ") || line === "&gt;") {
-      flushPara();
-      flushList();
-      (quote = quote || []).push(line.replace(/^&gt;\s?/, ""));
-      return;
-    }
-    if (line.startsWith("- ")) {
-      flushPara();
-      flushQuote();
-      (list = list || []).push(line.slice(2));
-      return;
-    }
-    flushList();
-    flushQuote();
-    para.push(line);
-  });
-  flushAll();
-  return out.join("");
-};
-
 const fmtDate = (iso) => {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? "" : `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
@@ -94,7 +15,9 @@ const fmtDate = (iso) => {
 
 const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
 
+/* 伺服器已經把文章畫好（給搜尋引擎、也不用等這支檔）；沒畫好才在這裡畫 */
 const render = (post) => {
+  if ($("po-body").children.length) return;
   $("po-kicker").textContent = [post.category || "揪可樂誌", fmtDate(post.createdAt)].filter(Boolean).join("・");
   $("po-title").textContent = post.title;
   if (post.cover) {

@@ -7,7 +7,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/lmu.test.js"
+    "test": "node --test test/lmu.test.js test/post-page.test.js"
   },
   "dependencies": {
     "jwks-verify-kit": "github:Jeffrey0117/jwks-verify-kit#v0.4.5"

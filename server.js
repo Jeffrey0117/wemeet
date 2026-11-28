@@ -4,6 +4,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { fillPostHtml, sitemapXml } = require("./src/post-page");
 
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -889,8 +890,14 @@ const sendPostHtml = (req, res, slug) => {
     .replace(/<meta property="og:image" content="[^"]*"/, () => `<meta property="og:image" content="${escHtml(img)}"`)
     .replace(/<meta property="og:url" content="[^"]*"/, () => `<meta property="og:url" content="${escHtml(pageUrl)}"`)
     .replace("window.__POST__ = null", () => "window.__POST__ = " + JSON.stringify(post).replace(/</g, "\\u003c"));
+  html = fillPostHtml(html, post, { pageUrl, desc });
   res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
   res.end(html);
+};
+
+const sendSitemap = (res) => {
+  res.writeHead(200, { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" });
+  res.end(sitemapXml(publicPosts()));
 };
 
 const handleAdmin = (req, res, pathname) => {
@@ -1562,6 +1569,10 @@ const handleRequest = (req, res) => {
   const mEv = pathname.match(/^\/e\/([\w.-]+)$/);
   if (mEv) {
     sendEventHtml(req, res, mEv[1]);
+    return;
+  }
+  if (pathname === "/sitemap.xml") {
+    sendSitemap(res);
     return;
   }
   if (pathname === "/blog" || pathname === "/blog/") {
