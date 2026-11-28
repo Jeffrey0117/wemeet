@@ -71,7 +71,7 @@ h2 {
 .hv-stats span { color: var(--ink-soft); font-size: 0.92rem; font-weight: 500; letter-spacing: 0.08em; }
 
 /* 每段共用：一條細線分隔，不換底色 */
-.hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-voices, .hv-faq, .hv-final { padding: 4.5rem var(--gutter); border-top: 1px solid var(--line); }
+.hv-founder, .hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-voices, .hv-faq, .hv-final { padding: 4.5rem var(--gutter); border-top: 1px solid var(--line); }
 
 /* 怎麼參加 */
 .hv-how-cards { max-width: var(--wrap); margin: 2.2rem auto 2.6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6rem; }
@@ -113,6 +113,10 @@ h2 {
 .hv-wall-grid img { width: 100%; height: 100%; object-fit: cover; }
 .hv-wall-grid figcaption { position: absolute; left: 0; bottom: 0; background: rgba(20, 12, 8, 0.72); color: #fff; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; padding: 0.3rem 0.75rem; }
 .hv-w-big { grid-row: span 2; }
+
+/* 創辦人影片 */
+.hv-founder-sub { max-width: var(--wrap); margin: 0 auto 1.8rem; color: var(--ink-soft); font-size: 0.9rem; letter-spacing: 0.08em; }
+.hv-founder video { display: block; width: 100%; max-width: 920px; aspect-ratio: 16 / 9; background: #1f1410; border-radius: 4px; margin-left: max(0px, calc((100% - var(--wrap)) / 2)); }
 
 /* 會員心得錄音 */
 .hv-vc-grid { max-width: var(--wrap); margin: 2.2rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem 2rem; }
@@ -179,7 +183,7 @@ h2 {
   .hv-stats b { font-size: clamp(1.3rem, 6vw, 2rem); }
   .hv-stats span { font-size: 0.8rem; }
 
-  .hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-voices, .hv-faq, .hv-final { padding-top: 3.4rem; padding-bottom: 3.4rem; }
+  .hv-founder, .hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-voices, .hv-faq, .hv-final { padding-top: 3.4rem; padding-bottom: 3.4rem; }
   .hv-vc-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.4rem; margin-top: 1.6rem; }
   .hv-how-cards { grid-template-columns: 1fr; gap: 1.8rem; margin-top: 1.6rem; }
   .hv-how-card { display: grid; grid-template-columns: 2.6rem 1fr; column-gap: 0.4rem; }
