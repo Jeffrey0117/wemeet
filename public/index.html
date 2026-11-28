@@ -203,6 +203,24 @@
   </div>
 </section>
 
+<section class="hv-mail" id="mailbox">
+  <p class="hv-mail-kicker">SUBMIT</p>
+  <h2>投稿給揪可樂</h2>
+  <p class="hv-mail-lead"><span class="nw">小聚裡發生的事、</span><span class="nw">你的心得、</span><span class="nw">想對揪可樂說的話，</span><span class="nw">都可以投。</span><br><span class="nw">選中的會刊在這裡。</span></p>
+  <form class="hv-letter" id="mail-form">
+    <textarea name="q" maxlength="1000" required placeholder="寫下你的故事…" aria-label="投稿內容"></textarea>
+    <input name="website" class="hv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="hv-letter-foot">
+      <span class="hv-letter-count" id="mail-count"></span>
+      <label class="hv-letter-sign">署名 <input name="nick" maxlength="12" placeholder="可以不寫"></label>
+    </div>
+    <p class="hv-mail-who" id="mail-who"></p>
+    <button class="hv-pill" type="submit">登入會員後投稿</button>
+    <p class="hv-mail-msg" id="mail-msg" role="status"></p>
+  </form>
+  <div class="hv-mail-wall" id="mail-wall" hidden></div>
+</section>
+
 <section class="hv-faq" id="faq">
   <h2>常見問題</h2>
   <details open><summary>一個人去會不會很尷尬？</summary><p>大部分人都是一個人來的。每場都有主題，一場大約 8 個人，不用自己想話題，輪到你的時候聊你帶來的書、你的問題、你的作品就好。</p></details>
@@ -225,6 +243,7 @@
 </footer>
 
 <script src="/home.js?v=__BUILD__"></script>
+<script src="/mailbox.js?v=__BUILD__"></script>
 <script src="/voice.js?v=__BUILD__"></script>
 </body>
 </html>
