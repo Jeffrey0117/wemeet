@@ -910,6 +910,7 @@ const mailbox = createMailbox({
   readJsonBody,
   sendJson,
   clientIp,
+  getUser: lmuUser,
 });
 
 const handleAdmin = (req, res, pathname) => {

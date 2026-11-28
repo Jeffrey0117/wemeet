@@ -38,6 +38,9 @@
   const card = (item) => {
     const box = el("div", { style: "border:1.5px solid #f3e7d3;border-radius:12px;padding:0.9rem 1rem;display:grid;gap:0.5rem" });
     box.appendChild(el("div", { class: "muted", style: "font-size:0.8rem" }, `${fmt(item.createdAt)}・${item.nick || "匿名"}${item.published ? "・已公開" : ""}`));
+    const member = [item.memberName, item.memberEmail].filter(Boolean).join(" ");
+    box.appendChild(el("div", { class: "muted", style: "font-size:0.78rem" }, `會員：${member || "（舊資料，未記錄）"}・IP ${item.ip || "未記錄"}`));
+    if (item.ua) box.lastChild.title = item.ua;
     box.appendChild(el("div", { style: "font-weight:700;white-space:pre-line" }, item.q));
     const ta = el("textarea", { placeholder: "寫回應…", style: "min-height:80px;font-family:inherit" });
     ta.value = item.answer || "";

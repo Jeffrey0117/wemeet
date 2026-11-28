@@ -1,4 +1,5 @@
-// 揪可樂信箱：寫一封信給揪可樂（可挑一個引導題），後台回覆並勾選公開，公開的才出現在首頁。
+// 投稿給揪可樂：只有登入會員能投；後台回應並勾選公開，公開的才出現在首頁。
+// 每篇記下投稿會員與 IP、瀏覽器（只給後台看），有人亂搞查得到是誰。
 // 資料存在 data/mailbox.json（不進 git）。
 const crypto = require("crypto");
 
@@ -20,13 +21,18 @@ const validateSubmission = (body) => {
   return { ok: true, q, nick: clean(body.nick, MAX_NICK), topic: clean(body.topic, MAX_TOPIC) };
 };
 
-const newEntry = ({ q, nick, topic }, now, ip) => ({
+// who = { ip, ua, user }，user 是 LetMeUse 驗過的 claims
+const newEntry = ({ q, nick, topic }, now, who) => ({
   id: crypto.randomBytes(6).toString("hex"),
   topic: topic || "",
   q,
   nick,
   createdAt: now,
-  ipHash: crypto.createHash("sha256").update(String(ip)).digest("hex").slice(0, 12),
+  memberSub: clean(who.user.sub, 80),
+  memberEmail: clean(who.user.email, 120),
+  memberName: clean(who.user.name, 60),
+  ip: clean(who.ip, 64),
+  ua: clean(who.ua, 200),
   answer: "",
   answeredAt: null,
   published: false,
@@ -63,26 +69,34 @@ const createRateLimiter = (limit, windowMs) => {
   };
 };
 
-const createMailbox = ({ filePath, readJsonFile, writeJsonAtomic, readJsonBody, sendJson, clientIp, limit = 3, windowMs = 10 * 60 * 1000 }) => {
+const createMailbox = ({ filePath, readJsonFile, writeJsonAtomic, readJsonBody, sendJson, clientIp, getUser, limit = 3, windowMs = 10 * 60 * 1000 }) => {
   const limiter = createRateLimiter(limit, windowMs);
   const load = () => readJsonFile(filePath, []);
   const save = (items, res, onOk) =>
     writeJsonAtomic(filePath, items, (err) => (err ? sendJson(res, 500, { error: "寫入失敗" }) : onOk()));
 
   const submit = (req, res) => {
+    const user = getUser(req);
+    if (!user || !user.sub) return sendJson(res, 401, { error: "登入會員才能投稿", needLogin: true });
     const ip = clientIp(req);
-    if (limiter.isLimited(ip, Date.now())) return sendJson(res, 429, { error: "投太快了，過幾分鐘再試" });
+    const key = "m:" + user.sub; // 以會員算次數，換 IP 也躲不掉
+    if (limiter.isLimited(key, Date.now()) || limiter.isLimited(ip, Date.now())) {
+      return sendJson(res, 429, { error: "投太快了，過幾分鐘再試" });
+    }
     readJsonBody(req, res, (body) => {
       const v = validateSubmission(body);
       if (v.spam) {
+        limiter.hit(key, Date.now());
         limiter.hit(ip, Date.now());
         return sendJson(res, 200, { ok: true }); // 機器人：假裝成功
       }
       if (!v.ok) return sendJson(res, 400, { error: v.error });
+      limiter.hit(key, Date.now());
       limiter.hit(ip, Date.now());
       const items = load();
       if (items.length >= MAX_ITEMS) return sendJson(res, 503, { error: "信箱滿了，晚點再來" });
-      save([...items, newEntry(v, new Date().toISOString(), ip)], res, () => sendJson(res, 200, { ok: true }));
+      const who = { ip, ua: req.headers && req.headers["user-agent"], user };
+      save([...items, newEntry(v, new Date().toISOString(), who)], res, () => sendJson(res, 200, { ok: true }));
     });
   };
 
@@ -99,7 +113,7 @@ const createMailbox = ({ filePath, readJsonFile, writeJsonAtomic, readJsonBody, 
   const handleAdmin = (req, res, pathname) => {
     if (req.method === "GET" && pathname === "/api/admin/mailbox") {
       const items = load().slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
-      sendJson(res, 200, { items: items.map(({ ipHash, ...rest }) => rest) });
+      sendJson(res, 200, { items });
       return true;
     }
     const m = pathname.match(/^\/api\/admin\/mailbox\/([a-f0-9]{12})$/);
