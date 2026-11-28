@@ -4,9 +4,10 @@ const { renderMd, esc } = require("../public/md.js");
 
 const SITE = "https://wemeet.pipee.tw";
 
+const pad = (n) => String(n).padStart(2, "0");
 const fmtDate = (iso) => {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "" : `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+  return Number.isNaN(d.getTime()) ? "" : `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
 
 const absUrl = (p) => (!p ? "" : p.startsWith("http") ? p : SITE + p);
@@ -27,14 +28,15 @@ const articleLd = (post, pageUrl, desc) =>
   }).replace(/</g, "\\u003c");
 
 const fillPostHtml = (html, post, { pageUrl, desc }) => {
-  const kicker = [post.category || "揪可樂誌", fmtDate(post.createdAt)].filter(Boolean).join("・");
+  const cat = post.category || "揪可樂誌";
   const cover = post.cover
     ? `<figure class="po-cover" id="po-cover-wrap">\n      <img id="po-cover" src="${esc(post.cover)}" alt="${esc(post.title)}" fetchpriority="high" decoding="async">\n    </figure>`
     : null;
   let out = html
     .replace(/<link rel="canonical" href="[^"]*">/, () => `<link rel="canonical" href="${esc(pageUrl)}">`)
     .replace('<script type="application/ld+json">null</script>', () => `<script type="application/ld+json">${articleLd(post, pageUrl, desc)}</script>`)
-    .replace('<p class="po-kicker" id="po-kicker"></p>', () => `<p class="po-kicker" id="po-kicker">${esc(kicker)}</p>`)
+    .replace('<a class="bj-badge" id="po-kicker"></a>', () => `<a class="bj-badge" id="po-kicker" href="/blog?c=${esc(encodeURIComponent(cat))}">${esc(cat)}</a>`)
+    .replace('<span id="po-date"></span>', () => `<span id="po-date">${esc(fmtDate(post.createdAt))}</span>`)
     .replace('<h1 class="po-title" id="po-title"></h1>', () => `<h1 class="po-title" id="po-title">${esc(post.title)}</h1>`)
     .replace('<div class="po-body" id="po-body"></div>', () => `<div class="po-body" id="po-body">${renderMd(post.md || "")}</div>`);
   if (cover) out = out.replace(/<figure class="po-cover" id="po-cover-wrap" hidden>[\s\S]*?<\/figure>/, () => cover);

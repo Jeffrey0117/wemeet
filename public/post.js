@@ -10,7 +10,7 @@ const el = (tag, className, text) => {
 
 const fmtDate = (iso) => {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "" : `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+  return Number.isNaN(d.getTime()) ? "" : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
 const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
@@ -18,7 +18,10 @@ const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
 /* 伺服器已經把文章畫好（給搜尋引擎、也不用等這支檔）；沒畫好才在這裡畫 */
 const render = (post) => {
   if ($("po-body").children.length) return;
-  $("po-kicker").textContent = [post.category || "揪可樂誌", fmtDate(post.createdAt)].filter(Boolean).join("・");
+  const cat = post.category || "揪可樂誌";
+  $("po-kicker").textContent = cat;
+  $("po-kicker").href = "/blog?c=" + encodeURIComponent(cat);
+  $("po-date").textContent = fmtDate(post.createdAt);
   $("po-title").textContent = post.title;
   if (post.cover) {
     $("po-cover").src = post.cover;
@@ -49,29 +52,10 @@ const loadNextEvent = async () => {
   } catch (err) {}
 };
 
-/* 更多文章 */
-const loadMore = async (currentSlug) => {
-  try {
-    const res = await fetch("/api/posts");
-    const { posts = [] } = await res.json();
-    const others = posts.filter((p) => p.slug !== currentSlug).slice(0, 3);
-    if (!others.length) return;
-    const list = $("po-more-list");
-    others.forEach((p) => {
-      const a = el("a", "po-more-item");
-      a.href = "/blog/" + encodeURIComponent(p.slug);
-      a.appendChild(el("b", null, p.title));
-      a.appendChild(el("span", null, fmtDate(p.createdAt)));
-      list.appendChild(a);
-    });
-    $("po-more").hidden = false;
-  } catch (err) {}
-};
 
 if (window.__POST__) {
   render(window.__POST__);
   loadNextEvent();
-  loadMore(window.__POST__.slug);
 } else {
   location.href = "/blog";
 }

@@ -21,6 +21,8 @@ test("文章內文、標題、封面直接寫進 HTML", () => {
   assert.match(html, /<div class="po-body" id="po-body"><h2>開場<\/h2><p>那天下雨。<\/p><ul><li>一<\/li><\/ul><blockquote>引用<\/blockquote><\/div>/);
   assert.match(html, /<img id="po-cover" src="\/media\/a.jpg"[^>]*fetchpriority="high"/);
   assert.doesNotMatch(html, /po-cover-wrap" hidden/);
+  assert.match(html, /<a class="bj-badge" id="po-kicker" href="\/blog\?c=%E5%8F%B0[^"]*">台中小聚<\/a>/);
+  assert.match(html, /<span id="po-date">2026-11-28<\/span>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/wemeet.pipee.tw\/blog\/taichung-x">/);
 });
 

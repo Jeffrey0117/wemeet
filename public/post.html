@@ -32,12 +32,17 @@
   </div>
 </nav>
 
-<main class="po-wrap">
+<header class="bj-banner">
+  <a class="bj-banner-title" href="/blog">揪可樂誌</a>
+  <p class="bj-banner-sub">台中小聚 × 讀書會 × 英文聊天 × 創業小聚 × 一個人也能來</p>
+</header>
+
+<div class="bj-wrap">
+<main class="bj-main po-wrap">
   <article>
     <header class="po-head">
-      <p class="po-kicker" id="po-kicker"></p>
       <h1 class="po-title" id="po-title"></h1>
-      <p class="po-byline">文 / Jeffrey｜Chill Club 揪可樂</p>
+      <div class="bj-meta"><a class="bj-badge" id="po-kicker"></a><span>Jeffrey</span><span id="po-date"></span></div>
     </header>
     <figure class="po-cover" id="po-cover-wrap" hidden>
       <img id="po-cover" alt="">
@@ -49,12 +54,9 @@
     <p class="po-next-kicker">下一場小聚</p>
     <div class="po-next-card" id="po-next-card"></div>
   </aside>
-
-  <aside class="po-more" id="po-more" hidden>
-    <p class="po-next-kicker">更多文章</p>
-    <div class="po-more-list" id="po-more-list"></div>
-  </aside>
 </main>
+<aside class="bj-side" id="bj-side"></aside>
+</div>
 
 <footer class="footer">
   <p class="footer-logo"><img class="nav-logo-img" src="/logo-icon.png?v=__BUILD__" alt=""> Chill Club 揪可樂</p>
@@ -65,5 +67,6 @@
 <script>window.__POST__ = null</script>
 <script src="/md.js?v=__BUILD__"></script>
 <script src="/post.js?v=__BUILD__"></script>
+<script src="/blog-side.js?v=__BUILD__"></script>
 </body>
 </html>
