@@ -1845,7 +1845,7 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .petal-layer .ev-particle-far.petal-soft { opacity: 0.1; }
 
 /* ==================== 揪可樂誌（部落格）：色帶招牌＋左文右側欄 ==================== */
-.bl-page { background: #fff; }
+.bl-page { background: var(--cream); }
 .bj-banner {
   background: var(--caramel); color: #fff; text-align: center;
   padding: 3.2rem 1.2rem 2.8rem;
@@ -1880,7 +1880,7 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .bj-btn:hover { background: var(--fizz-dark); }
 
 /* 列表：一篇一段 */
-.bj-item { padding-bottom: 2.2rem; margin-bottom: 2.2rem; border-bottom: 1px solid #eee; }
+.bj-item { padding-bottom: 2.2rem; margin-bottom: 2.2rem; border-bottom: 1px solid var(--cream-deep); }
 .bj-item-title { font-family: var(--font-body); font-weight: 400; font-size: 1.3rem; line-height: 1.6; letter-spacing: 0.02em; margin-bottom: 0.8rem; }
 .bj-item-title a { color: var(--cola); text-decoration: none; }
 .bj-item-title a:hover { color: var(--caramel); }
@@ -1893,17 +1893,17 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .bj-box[hidden] { display: none; }
 .bj-box-title {
   font-family: var(--font-body); font-weight: 700; font-size: 1rem; letter-spacing: 0.1em;
-  background: #f1f1f1; color: var(--cola-soft); text-align: center; padding: 0.7rem; margin-bottom: 1.1rem;
+  background: var(--cream-deep); color: var(--cola-soft); text-align: center; padding: 0.7rem; margin-bottom: 1.1rem;
 }
 .bj-about { font-size: 0.92rem; line-height: 1.85; display: grid; gap: 0.7rem; justify-items: start; }
 .bj-about-logo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; justify-self: center; }
-.bj-next { display: grid; gap: 0.3rem; text-decoration: none; color: inherit; font-size: 0.9rem; border: 1px solid #eee; padding: 1rem; }
+.bj-next { display: grid; gap: 0.3rem; text-decoration: none; color: inherit; font-size: 0.9rem; border: 1px solid var(--cream-deep); padding: 1rem; }
 .bj-next b { font-size: 1rem; color: var(--cola); }
 .bj-next span { color: var(--cola-soft); }
 .bj-next .bj-btn { justify-self: start; margin-top: 0.4rem; }
 .bj-latest {
   display: block; text-decoration: none; color: var(--cola); font-size: 0.88rem; line-height: 1.7;
-  border: 1px solid #eee; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); margin-bottom: 1rem;
+  border: 1px solid var(--cream-deep); background: var(--card); box-shadow: 0 2px 8px rgba(58, 35, 24, 0.06); margin-bottom: 1rem;
 }
 .bj-latest img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 .bj-latest span { display: block; padding: 0.7rem 0.9rem; }
@@ -1925,16 +1925,16 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 }
 .po-body h3 {
   font-family: var(--font-body); font-weight: 500; font-size: 1rem; letter-spacing: 0.04em;
-  background: #f6f6f6; color: var(--cola); padding: 0.6rem 0.8rem; margin: 1.6rem 0 0.9rem;
+  background: var(--cream-deep); color: var(--cola); padding: 0.6rem 0.8rem; margin: 1.6rem 0 0.9rem;
 }
 .po-body ul { padding-left: 1.4rem; margin-bottom: 1.4rem; }
 .po-body li { margin-bottom: 0.35rem; }
 .po-body strong { color: var(--cola); }
 .po-body blockquote {
-  border-left: 3px solid var(--caramel); background: #faf6f1;
+  border-left: 3px solid var(--caramel); background: #f6ecdc;
   padding: 0.9rem 1.2rem; margin: 0 0 1.4rem; color: var(--cola-soft); font-size: 0.98rem;
 }
-.po-body hr { border: none; border-top: 1px solid #eee; margin: 2rem 0; }
+.po-body hr { border: none; border-top: 1px solid var(--cream-deep); margin: 2rem 0; }
 .po-body a { color: var(--fizz); font-weight: 700; }
 .po-img { margin: 0 0 1.4rem; }
 .po-img img { width: 100%; display: block; }
@@ -1944,9 +1944,9 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-next { margin-top: 2.6rem; }
 .po-next-kicker {
   font-size: 0.8rem; letter-spacing: 0.14em; color: var(--cola-soft);
-  border-bottom: 1px solid #eee; padding-bottom: 0.45rem; margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--cream-deep); padding-bottom: 0.45rem; margin-bottom: 0.9rem;
 }
-.po-next-card { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; border: 1px solid #eee; padding: 1.1rem 1.3rem; }
+.po-next-card { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; border: 1px solid var(--cream-deep); padding: 1.1rem 1.3rem; }
 .po-next-link { flex: 1; min-width: 200px; text-decoration: none; color: inherit; display: grid; gap: 0.15rem; }
 .po-next-link b { font-size: 1.05rem; }
 .po-next-link span { font-size: 0.88rem; color: var(--cola-soft); }
