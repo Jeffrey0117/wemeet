@@ -1,15 +1,12 @@
-// 首頁「寫一封信給揪可樂」：挑引導題、寫信、寄出；下面貼已回覆的信
+// 首頁「投稿給揪可樂」：寫、投稿；下面刊出選中的稿
 (() => {
   const MIN = 20;
   const form = document.getElementById("mail-form");
   const wall = document.getElementById("mail-wall");
   const msg = document.getElementById("mail-msg");
-  const topics = document.getElementById("mail-topics");
-  const topicLine = document.getElementById("mail-topic");
   const count = document.getElementById("mail-count");
   if (!form || !wall) return;
   const letter = form.elements.q;
-  const topicInput = form.elements.topic;
 
   const mk = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -17,19 +14,6 @@
     if (text != null) node.textContent = text;
     return node;
   };
-
-  /* 引導題：點一下帶進信紙，再點一下取消 */
-  const setTopic = (text) => {
-    topicInput.value = text;
-    topicLine.textContent = text;
-    topicLine.hidden = !text;
-    topics.querySelectorAll("button").forEach((b) => b.classList.toggle("is-on", b.textContent === text));
-    if (text) letter.focus();
-  };
-  topics.addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (b) setTopic(topicInput.value === b.textContent ? "" : b.textContent);
-  });
 
   /* 字數 */
   const updateCount = () => {
@@ -39,14 +23,14 @@
   };
   letter.addEventListener("input", updateCount);
 
-  /* 已回覆的信 */
+  /* 刊出的稿 */
   const note = (item) => {
     const card = mk("article", "hv-note");
     if (item.topic) card.appendChild(mk("p", "hv-note-topic", item.topic));
     card.appendChild(mk("p", "hv-note-q", item.q));
     card.appendChild(mk("p", "hv-note-who", "— " + item.nick));
     const a = mk("p", "hv-note-a");
-    a.append(mk("b", null, "揪可樂回信"), document.createTextNode(item.answer));
+    a.append(mk("b", null, "揪可樂回應"), document.createTextNode(item.answer));
     card.appendChild(a);
     return card;
   };
@@ -74,11 +58,10 @@
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(out.error || "沒寄出去，再試一次");
+      if (!res.ok) throw new Error(out.error || "沒投出去，再試一次");
       form.reset();
-      setTopic("");
       updateCount();
-      say("寄出了，謝謝你寫這封信。我會認真讀、認真回。", true);
+      say("投稿成功，謝謝你！選中的會刊在這裡。", true);
     } catch (err) {
       say(err.message, false);
     } finally {

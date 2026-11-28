@@ -22,13 +22,13 @@
   const save = async (item, answer, published) => {
     const { item: next } = await api("/api/admin/mailbox/" + item.id, { method: "PATCH", body: JSON.stringify({ answer, published }) });
     items = items.map((x) => (x.id === next.id ? next : x));
-    if (published && !next.published) setMsg("mb-msg", "要先寫回覆才能公開", false);
+    if (published && !next.published) setMsg("mb-msg", "要先寫回應才能公開", false);
     else setMsg("mb-msg", next.published ? "已存，首頁看得到了" : "已存（沒公開）", true);
     render();
   };
 
   const remove = async (item) => {
-    if (!confirm("刪掉這封？刪了就救不回來。")) return;
+    if (!confirm("刪掉這篇？刪了就救不回來。")) return;
     await api("/api/admin/mailbox/" + item.id, { method: "DELETE" });
     items = items.filter((x) => x.id !== item.id);
     setMsg("mb-msg", "已刪除", true);
@@ -39,7 +39,7 @@
     const box = el("div", { style: "border:1.5px solid #f3e7d3;border-radius:12px;padding:0.9rem 1rem;display:grid;gap:0.5rem" });
     box.appendChild(el("div", { class: "muted", style: "font-size:0.8rem" }, `${fmt(item.createdAt)}・${item.nick || "匿名"}${item.published ? "・已公開" : ""}`));
     box.appendChild(el("div", { style: "font-weight:700;white-space:pre-line" }, item.q));
-    const ta = el("textarea", { placeholder: "寫回覆…", style: "min-height:80px;font-family:inherit" });
+    const ta = el("textarea", { placeholder: "寫回應…", style: "min-height:80px;font-family:inherit" });
     ta.value = item.answer || "";
     const pub = el("input", { type: "checkbox" });
     pub.checked = Boolean(item.published);
