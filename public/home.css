@@ -71,7 +71,7 @@ h2 {
 .hv-stats span { color: var(--ink-soft); font-size: 0.92rem; font-weight: 500; letter-spacing: 0.08em; }
 
 /* 每段共用：一條細線分隔，不換底色 */
-.hv-founder, .hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-faq, .hv-final { padding: 4.5rem var(--gutter); border-top: 1px solid var(--line); }
+.hv-founder, .hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-mail, .hv-faq, .hv-final { padding: 4.5rem var(--gutter); border-top: 1px solid var(--line); }
 
 /* 怎麼參加 */
 .hv-how-cards { max-width: var(--wrap); margin: 2.2rem auto 2.6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6rem; }
@@ -148,6 +148,31 @@ h2 {
 }
 .hv-vc-rate:hover { border-color: var(--accent); color: var(--accent); }
 
+/* 揪可樂信箱：投信表單＋已回覆的便利貼 */
+.hv-mail-form { max-width: var(--wrap); margin: 0 auto; }
+.hv-mail-form textarea, .hv-mail-form input {
+  width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 0.8rem 0.95rem;
+}
+.hv-mail-form textarea { display: block; max-width: 640px; min-height: 110px; resize: vertical; line-height: 1.7; }
+.hv-mail-form textarea:focus, .hv-mail-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.hv-mail-row { display: flex; gap: 0.7rem; max-width: 640px; margin-top: 0.7rem; }
+.hv-mail-row input { flex: 1; min-width: 0; }
+.hv-mail-row .hv-pill { flex-shrink: 0; border: 0; cursor: pointer; font-family: inherit; }
+.hv-mail-row .hv-pill:disabled { opacity: 0.6; cursor: wait; }
+.hv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.hv-mail-msg { min-height: 1.6em; margin-top: 0.5rem; font-size: 0.9rem; font-weight: 700; }
+.hv-mail-msg.is-ok { color: #4d7d61; }
+.hv-mail-msg.is-err { color: var(--accent); }
+
+.hv-mail-wall { max-width: var(--wrap); margin: 2rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; align-items: start; }
+.hv-note { min-width: 0; overflow-wrap: anywhere; background: #fff4cf; padding: 1.2rem 1.3rem 1.3rem; border-radius: 3px; box-shadow: 0 6px 16px rgba(31, 20, 16, 0.08); transform: rotate(-0.8deg); }
+.hv-note:nth-child(3n + 2) { background: #fde6dc; transform: rotate(0.7deg); }
+.hv-note:nth-child(3n) { background: #e6efe0; transform: rotate(-0.4deg); }
+.hv-note b { display: inline-block; margin-right: 0.5rem; font-family: var(--serif); font-weight: 900; color: var(--accent); }
+.hv-note-q { font-weight: 700; line-height: 1.65; }
+.hv-note-who { margin-top: 0.2rem; font-size: 0.78rem; color: var(--ink-soft); }
+.hv-note-a { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px dashed rgba(31, 20, 16, 0.2); font-size: 0.95rem; line-height: 1.75; white-space: pre-line; }
+
 /* 常見問題 */
 .hv-faq > h2, .hv-faq > details { max-width: var(--wrap); }
 .hv-faq h2 { margin-bottom: 1.4rem; }
@@ -192,7 +217,8 @@ h2 {
   .hv-stats b { font-size: clamp(1.3rem, 6vw, 2rem); }
   .hv-stats span { font-size: 0.8rem; }
 
-  .hv-founder, .hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-faq, .hv-final { padding-top: 3.4rem; padding-bottom: 3.4rem; }
+  .hv-founder, .hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-mail, .hv-faq, .hv-final { padding-top: 3.4rem; padding-bottom: 3.4rem; }
+  .hv-mail-wall { grid-template-columns: 1fr 1fr; }
   .hv-how-cards { grid-template-columns: 1fr; gap: 1.8rem; margin-top: 1.6rem; }
   .hv-how-card { display: grid; grid-template-columns: 2.6rem 1fr; column-gap: 0.4rem; }
   .hv-step { grid-row: span 2; font-size: 2rem; }
@@ -223,4 +249,7 @@ h2 {
   .hv-vc-panel { padding: 0.2rem 1.1rem; border-radius: 12px; }
   .hv-vc { grid-template-columns: 1fr; grid-template-areas: "q" "w" "p"; padding: 0.9rem 0; }
   .hv-vc-player { margin-top: 0.6rem; }
+  .hv-mail-row { flex-wrap: wrap; }
+  .hv-mail-row input { flex-basis: 100%; }
+  .hv-mail-wall { grid-template-columns: 1fr; }
 }

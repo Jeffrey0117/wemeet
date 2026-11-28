@@ -900,8 +900,21 @@ const sendSitemap = (res) => {
   res.end(sitemapXml(publicPosts()));
 };
 
+/* ---------- 揪可樂信箱（邏輯在 src/mailbox.js） ---------- */
+
+const { createMailbox } = require("./src/mailbox");
+const mailbox = createMailbox({
+  filePath: path.join(DATA_DIR, "mailbox.json"),
+  readJsonFile,
+  writeJsonAtomic,
+  readJsonBody,
+  sendJson,
+  clientIp,
+});
+
 const handleAdmin = (req, res, pathname) => {
   if (!requireAdmin(req, res)) return;
+  if (mailbox.handleAdmin(req, res, pathname)) return;
 
   // 文章管理
   if (req.method === "GET" && pathname === "/api/admin/posts") {
@@ -1365,6 +1378,7 @@ const handleRequest = (req, res) => {
     return;
   }
 
+  if (mailbox.handlePublic(req, res, pathname)) return;
   if (req.method === "GET" && pathname === "/api/events") {
     sendJson(res, 200, { events: publicEvents() });
     return;
