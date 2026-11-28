@@ -1,11 +1,12 @@
-// 揪可樂信箱：匿名丟問題或意見，後台回覆並勾選公開，公開的才出現在首頁。
+// 揪可樂信箱：寫一封信給揪可樂（可挑一個引導題），後台回覆並勾選公開，公開的才出現在首頁。
 // 資料存在 data/mailbox.json（不進 git）。
 const crypto = require("crypto");
 
-const MAX_Q = 300;
+const MAX_Q = 1000;
+const MAX_TOPIC = 40;
 const MAX_NICK = 12;
 const MAX_ANSWER = 1000;
-const MIN_Q = 4;
+const MIN_Q = 20; // 要認真寫的信，不收一句話的問題
 const MAX_ITEMS = 2000; // 收件匣上限，防止被灌爆硬碟
 const PUBLIC_LIMIT = 60;
 
@@ -15,12 +16,13 @@ const clean = (v, max) => String(v == null ? "" : v).trim().slice(0, max);
 const validateSubmission = (body) => {
   if (clean(body.website, 200)) return { ok: false, spam: true, error: "spam" }; // 隱藏欄位，人類看不到
   const q = clean(body.q, MAX_Q);
-  if (q.length < MIN_Q) return { ok: false, error: "內容太短了，多寫幾個字" };
-  return { ok: true, q, nick: clean(body.nick, MAX_NICK) };
+  if (q.length < MIN_Q) return { ok: false, error: `再多寫一點，至少 ${MIN_Q} 個字` };
+  return { ok: true, q, nick: clean(body.nick, MAX_NICK), topic: clean(body.topic, MAX_TOPIC) };
 };
 
-const newEntry = ({ q, nick }, now, ip) => ({
+const newEntry = ({ q, nick, topic }, now, ip) => ({
   id: crypto.randomBytes(6).toString("hex"),
+  topic: topic || "",
   q,
   nick,
   createdAt: now,
@@ -36,7 +38,7 @@ const publicView = (items) =>
     .slice()
     .sort((a, b) => String(b.answeredAt).localeCompare(String(a.answeredAt)))
     .slice(0, PUBLIC_LIMIT)
-    .map(({ id, q, nick, answer, answeredAt }) => ({ id, q, nick: nick || "匿名", answer, answeredAt }));
+    .map(({ id, topic, q, nick, answer, answeredAt }) => ({ id, topic: topic || "", q, nick: nick || "匿名", answer, answeredAt }));
 
 // 後台更新：沒回覆的不能公開；回覆內容變了才更新回覆時間
 const applyUpdate = (item, body, now) => {

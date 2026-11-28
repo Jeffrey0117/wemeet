@@ -204,15 +204,27 @@
 </section>
 
 <section class="hv-mail" id="mailbox">
-  <h2>揪可樂信箱</h2>
-  <p class="hv-sec-sub">想問的、想許願的、想吐槽的，都丟進來。我回了就貼在這裡。</p>
-  <form class="hv-mail-form" id="mail-form">
-    <textarea name="q" maxlength="300" required placeholder="例如：一個人去真的不會尷尬嗎？" aria-label="想說的話"></textarea>
-    <div class="hv-mail-row">
-      <input name="nick" maxlength="12" placeholder="暱稱（可不填）" aria-label="暱稱">
-      <input name="website" class="hv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="hv-pill" type="submit">投進信箱</button>
+  <p class="hv-mail-kicker">MAILBOX</p>
+  <h2>寫一封信給揪可樂</h2>
+  <p class="hv-mail-lead"><span class="nw">不用急著問問題。</span><span class="nw">挑一個題目，或寫你想寫的，</span><span class="nw">慢慢寫。</span><br><span class="nw">每一封我都會認真讀、認真回。</span></p>
+  <div class="hv-mail-topics" id="mail-topics">
+    <button type="button">你最近一次覺得孤單，是什麼時候？</button>
+    <button type="button">你希望在台中遇到什麼樣的人？</button>
+    <button type="button">來過小聚之後，有什麼不一樣嗎？</button>
+    <button type="button">有一句話，想對那天同桌的人說</button>
+    <button type="button">如果由你來揪，想辦一場什麼樣的聚會？</button>
+  </div>
+  <form class="hv-letter" id="mail-form">
+    <p class="hv-letter-topic" id="mail-topic" hidden></p>
+    <p class="hv-letter-to">親愛的揪可樂：</p>
+    <textarea name="q" maxlength="1000" required aria-label="信的內容"></textarea>
+    <input type="hidden" name="topic">
+    <input name="website" class="hv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="hv-letter-foot">
+      <span class="hv-letter-count" id="mail-count"></span>
+      <label class="hv-letter-sign">署名 <input name="nick" maxlength="12" placeholder="可以不寫"></label>
     </div>
+    <button class="hv-pill" type="submit">寄出這封信</button>
     <p class="hv-mail-msg" id="mail-msg" role="status"></p>
   </form>
   <div class="hv-mail-wall" id="mail-wall" hidden></div>

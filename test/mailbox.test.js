@@ -2,22 +2,25 @@ const test = require("node:test");
 const assert = require("node:assert");
 const { validateSubmission, publicView, applyUpdate, newEntry, createRateLimiter, createMailbox } = require("../src/mailbox");
 
-test("太短的問題擋下、隱藏欄位有填當機器人", () => {
+const LETTER = "一個人去小聚到底會不會很尷尬，我一直想去但不敢";
+
+test("一句話的短問題擋下、隱藏欄位有填當機器人、引導題會留著", () => {
   assert.strictEqual(validateSubmission({ q: "嗨" }).ok, false);
-  assert.strictEqual(validateSubmission({ q: "一個人去會尷尬嗎", website: "x" }).spam, true);
-  const v = validateSubmission({ q: "  一個人去會尷尬嗎  ", nick: "小明小明小明小明小明小明小明" });
-  assert.deepStrictEqual([v.ok, v.q, v.nick.length], [true, "一個人去會尷尬嗎", 12]);
+  assert.strictEqual(validateSubmission({ q: "一個人去會尷尬嗎？" }).ok, false);
+  assert.strictEqual(validateSubmission({ q: LETTER, website: "x" }).spam, true);
+  const v = validateSubmission({ q: "  " + LETTER + "  ", nick: "小明小明小明小明小明小明小明", topic: "最近一次覺得孤單" });
+  assert.deepStrictEqual([v.ok, v.q, v.nick.length, v.topic], [true, LETTER, 12, "最近一次覺得孤單"]);
 });
 
 test("新的一封預設不公開，不存原始 IP", () => {
-  const e = newEntry({ q: "問題問題", nick: "" }, "2026-11-28T00:00:00.000Z", "1.2.3.4");
+  const e = newEntry({ q: "一個人去小聚到底會不會很尷尬，我一直想去但不敢", nick: "" }, "2026-11-28T00:00:00.000Z", "1.2.3.4");
   assert.strictEqual(e.published, false);
   assert.match(e.id, /^[a-f0-9]{12}$/);
   assert.ok(!JSON.stringify(e).includes("1.2.3.4"));
 });
 
 test("沒回覆的不能公開；回覆後才公開", () => {
-  const e = newEntry({ q: "問題問題", nick: "" }, "t0", "ip");
+  const e = newEntry({ q: "一個人去小聚到底會不會很尷尬，我一直想去但不敢", nick: "" }, "t0", "ip");
   assert.strictEqual(applyUpdate(e, { published: true }, "t1").published, false);
   const answered = applyUpdate(e, { answer: "不會喔", published: true }, "t1");
   assert.deepStrictEqual([answered.published, answered.answeredAt], [true, "t1"]);
@@ -25,7 +28,7 @@ test("沒回覆的不能公開；回覆後才公開", () => {
 });
 
 test("首頁只看得到已回覆又公開的，沒暱稱顯示匿名，不帶 ipHash", () => {
-  const base = newEntry({ q: "問題問題", nick: "" }, "t0", "ip");
+  const base = newEntry({ q: "一個人去小聚到底會不會很尷尬，我一直想去但不敢", nick: "" }, "t0", "ip");
   const items = [
     base,
     { ...base, id: "a", answer: "答", published: true, answeredAt: "2026-11-02" },
@@ -59,11 +62,11 @@ test("投信寫進檔案，後台回覆公開後前台看得到", async () => {
     clientIp: () => "9.9.9.9",
   });
   mb.handlePublic({ method: "POST", body: { q: "嗨" } }, {}, "/api/mailbox"); // 太短，不扣次數
-  mb.handlePublic({ method: "POST", body: { q: "會不會很尷尬", nick: "" } }, {}, "/api/mailbox");
+  mb.handlePublic({ method: "POST", body: { q: "一個人去小聚到底會不會很尷尬，我一直想去但不敢", nick: "" } }, {}, "/api/mailbox");
   assert.strictEqual(store.length, 1);
   const id = store[0].id;
   mb.handleAdmin({ method: "PATCH", body: { answer: "不會", published: true } }, {}, "/api/admin/mailbox/" + id);
   mb.handlePublic({ method: "GET" }, {}, "/api/mailbox");
   const last = sent[sent.length - 1].obj.items;
-  assert.deepStrictEqual(last.map((x) => [x.q, x.answer]), [["會不會很尷尬", "不會"]]);
+  assert.deepStrictEqual(last.map((x) => [x.q, x.answer]), [["一個人去小聚到底會不會很尷尬，我一直想去但不敢", "不會"]]);
 });
