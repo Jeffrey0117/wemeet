@@ -1,0 +1,140 @@
+/* 首頁：滿版照片 hero、襯線大標、單一焦糖色、整頁同一個米色底、小圓角、靠左排 */
+:root {
+  --bg: #f6f1ea;
+  --ink: #1f1410;
+  --ink-soft: #6b5a50;
+  --line: #ddd2c4;
+  --accent: #c1622f;
+  --accent-dark: #a5521f;
+  --wrap: 1140px;
+  --serif: "Noto Serif TC", "Songti TC", serif;
+  --sans: "Noto Sans TC", system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.7; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: 0.01em; }
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.25; margin: 0 auto 0.8rem;
+  max-width: var(--wrap); text-align: left;
+}
+
+/* 選單：貼頂的一條，不浮、不膠囊 */
+.hv-nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  padding: 0.7rem max(24px, calc((100% - var(--wrap)) / 2));
+}
+.hv-logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+.hv-logo img { width: 30px; height: 30px; border-radius: 50%; }
+.hv-nav-links { display: flex; gap: 1.8rem; }
+.hv-nav-links a { text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+.hv-nav-links a:hover { color: var(--accent); }
+
+/* 按鈕：實心焦糖色、小圓角 */
+.hv-pill {
+  display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 1.02rem; padding: 0.85rem 1.8rem; border-radius: 4px;
+}
+.hv-pill:hover { background: var(--accent-dark); }
+.hv-pill-sm { font-size: 0.92rem; padding: 0.5rem 1.1rem; }
+
+/* Hero：滿版照片＋左邊大字 */
+.hv-hero { position: relative; min-height: calc(100vh - 60px); display: flex; align-items: flex-end; overflow: hidden; color: #fff; }
+.hv-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hv-hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(20, 12, 8, 0.7) 0%, rgba(20, 12, 8, 0.3) 55%, rgba(20, 12, 8, 0.05) 100%);
+}
+.hv-hero-copy { position: relative; z-index: 1; padding: 4rem 0 5rem; margin-left: max(24px, calc((100% - var(--wrap)) / 2)); max-width: 620px; }
+.hv-where { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; margin-bottom: 0.8rem; }
+.hv-hero h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 1.1; font-weight: 900; margin-bottom: 1.3rem; }
+.hv-hero-sub { font-size: 1.08rem; max-width: 30em; margin-bottom: 1.8rem; }
+.hv-hero-alt { margin-top: 1.1rem; font-weight: 500; }
+
+/* 一句話＋數字 */
+.hv-proof { max-width: var(--wrap); margin: 0 auto; padding: 5.5rem 24px 4.5rem; display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; box-sizing: content-box; }
+.hv-statement { font-family: var(--serif); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.45; }
+.hv-statement em { font-style: normal; color: var(--accent); }
+.hv-stats { display: grid; gap: 1.2rem; }
+.hv-stats div { display: flex; align-items: baseline; gap: 0.8rem; border-bottom: 1px solid var(--line); padding-bottom: 0.9rem; }
+.hv-stats b { font-family: var(--serif); font-size: 2.4rem; font-weight: 900; line-height: 1; }
+.hv-stats span { color: var(--ink-soft); font-weight: 500; }
+
+/* 每段共用：上方一條細線分隔，不換底色 */
+.hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-faq, .hv-final { padding: 4.5rem 24px; border-top: 1px solid var(--line); }
+
+/* 怎麼參加：三欄，平放、不歪、無陰影 */
+.hv-how-cards { max-width: var(--wrap); margin: 2.2rem auto 2.6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem; }
+.hv-how-card h3 { font-size: 1.35rem; margin: 0.4rem 0 0.6rem; }
+.hv-how-card p { color: var(--ink-soft); }
+.hv-step { font-family: var(--serif); font-size: 2.2rem; font-weight: 900; color: var(--accent); line-height: 1; }
+.hv-how-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 1.2rem; }
+.hv-how-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+.hv-how > .hv-pill { margin-left: max(0px, calc((100% - var(--wrap)) / 2)); }
+
+/* 近期小聚 */
+.hv-sec-sub { max-width: var(--wrap); margin: 0 auto 2.2rem; color: var(--ink-soft); }
+.hv-ev-list { max-width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.hv-ev { display: block; text-decoration: none; }
+.hv-ev img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; }
+.hv-ev-body { padding: 0.9rem 0 0; }
+.hv-ev-when { font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+.hv-ev h3 { font-size: 1.22rem; margin: 0.2rem 0 0.3rem; line-height: 1.45; }
+.hv-ev:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.hv-ev-where { font-size: 0.9rem; color: var(--ink-soft); }
+.hv-ev-fee { margin-top: 0.6rem; font-weight: 700; font-size: 0.92rem; }
+.hv-ev-ended img { filter: saturate(0.6); }
+.hv-ev-more { max-width: var(--wrap); margin: 2.2rem auto 0; color: var(--ink-soft); }
+.hv-ev-more a { color: var(--ink); font-weight: 700; }
+
+/* 小聚種類 */
+.hv-kind-grid { max-width: var(--wrap); margin: 2.2rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.hv-kind { display: block; text-decoration: none; }
+.hv-kind img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.hv-kind div { padding-top: 0.8rem; }
+.hv-kind h3 { font-size: 1.25rem; }
+.hv-kind:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.hv-kind p { font-size: 0.92rem; color: var(--ink-soft); }
+
+/* 照片牆 */
+.hv-wall-grid { max-width: var(--wrap); margin: 2.2rem auto 0; display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 240px 240px; gap: 8px; }
+.hv-wall-grid figure { position: relative; overflow: hidden; border-radius: 3px; }
+.hv-wall-grid img { width: 100%; height: 100%; object-fit: cover; }
+.hv-wall-grid figcaption { position: absolute; left: 0; bottom: 0; background: rgba(20, 12, 8, 0.72); color: #fff; font-size: 0.8rem; font-weight: 500; padding: 0.3rem 0.7rem; }
+.hv-w-big { grid-row: span 2; }
+
+/* 常見問題：一條一條，不是泡泡 */
+.hv-faq > h2, .hv-faq > details { max-width: var(--wrap); }
+.hv-faq h2 { margin-bottom: 1.4rem; }
+.hv-faq details { margin: 0 auto; border-bottom: 1px solid var(--line); padding: 1.1rem 0; }
+.hv-faq summary { font-weight: 700; font-size: 1.06rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.hv-faq summary::-webkit-details-marker { display: none; }
+.hv-faq summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--ink-soft); }
+.hv-faq details[open] summary::after { content: "−"; }
+.hv-faq details p { color: var(--ink-soft); margin-top: 0.6rem; }
+
+/* 結尾：同底色，不再一大塊漸層 */
+.hv-final > * { max-width: var(--wrap); margin-left: auto; margin-right: auto; }
+.hv-final h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; }
+.hv-final p { font-size: 1.1rem; margin-bottom: 1.6rem; color: var(--ink-soft); }
+.hv-final .hv-pill { display: table; margin-left: max(0px, calc((100% - var(--wrap)) / 2)); }
+
+.hv-foot { padding: 2.4rem max(24px, calc((100% - var(--wrap)) / 2)) 3rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.92rem; display: grid; gap: 0.4rem; }
+.hv-foot p:first-child { display: flex; align-items: center; gap: 0.5rem; color: var(--ink); font-weight: 700; }
+.hv-foot img { width: 24px; height: 24px; border-radius: 50%; }
+.hv-foot a { text-decoration: none; }
+.hv-foot-tiny { font-size: 0.78rem; }
+
+@media (max-width: 900px) {
+  .hv-nav-links { display: none; }
+  .hv-hero-copy { margin: 0 24px; }
+  .hv-hero::after { background: linear-gradient(0deg, rgba(20, 12, 8, 0.8) 0%, rgba(20, 12, 8, 0.35) 60%, rgba(20, 12, 8, 0.15) 100%); }
+  .hv-proof { grid-template-columns: 1fr; padding-top: 3.5rem; }
+  .hv-how-cards, .hv-ev-list, .hv-kind-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+  .hv-wall-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 150px 150px; }
+  .hv-w-big { grid-column: span 2; grid-row: auto; }
+}
