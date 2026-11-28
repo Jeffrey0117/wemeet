@@ -71,7 +71,7 @@ h2 {
 .hv-stats span { color: var(--ink-soft); font-size: 0.92rem; font-weight: 500; letter-spacing: 0.08em; }
 
 /* 每段共用：一條細線分隔，不換底色 */
-.hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-faq, .hv-final { padding: 4.5rem var(--gutter); border-top: 1px solid var(--line); }
+.hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-voices, .hv-faq, .hv-final { padding: 4.5rem var(--gutter); border-top: 1px solid var(--line); }
 
 /* 怎麼參加 */
 .hv-how-cards { max-width: var(--wrap); margin: 2.2rem auto 2.6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6rem; }
@@ -114,6 +114,27 @@ h2 {
 .hv-wall-grid figcaption { position: absolute; left: 0; bottom: 0; background: rgba(20, 12, 8, 0.72); color: #fff; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; padding: 0.3rem 0.75rem; }
 .hv-w-big { grid-row: span 2; }
 
+/* 會員心得錄音 */
+.hv-vc-grid { max-width: var(--wrap); margin: 2.2rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem 2rem; }
+.hv-vc { display: flex; flex-direction: column; border-top: 1px solid var(--ink); padding-top: 1.1rem; }
+.hv-vc-quote { font-family: var(--serif); font-weight: 600; font-size: 1.12rem; line-height: 1.75; }
+.hv-vc-who { margin: 0.6rem 0 1rem; font-size: 0.8rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
+.hv-vc-player { margin-top: auto; display: flex; align-items: center; gap: 0.7rem; }
+.hv-vc-play {
+  width: 40px; height: 40px; flex-shrink: 0; border: 0; border-radius: 50%;
+  background: var(--accent); color: #fff; display: grid; place-items: center; cursor: pointer;
+}
+.hv-vc-play:hover { background: var(--accent-dark); }
+.hv-vc-wave { flex: 1; min-width: 0; height: 28px; display: flex; align-items: center; gap: 2px; cursor: pointer; }
+.hv-vc-wave i { flex: 1; min-width: 1px; border-radius: 1px; background: var(--line); }
+.hv-vc-wave i.played { background: var(--accent); }
+.hv-vc-time { flex-shrink: 0; font-size: 0.74rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.hv-vc-rate {
+  flex-shrink: 0; border: 1px solid var(--line); background: transparent; border-radius: 3px;
+  padding: 0.1rem 0.4rem; font: 700 0.72rem var(--sans); color: var(--ink-soft); cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.hv-vc-rate:hover { border-color: var(--accent); color: var(--accent); }
+
 /* 常見問題 */
 .hv-faq > h2, .hv-faq > details { max-width: var(--wrap); }
 .hv-faq h2 { margin-bottom: 1.4rem; }
@@ -142,7 +163,7 @@ h2 {
   /* 選單連結不藏起來，變成第二排可橫滑 */
   .hv-nav { flex-wrap: wrap; row-gap: 0.4rem; padding-bottom: 0.4rem; }
   .hv-nav-links {
-    order: 3; width: 100%; gap: 0.9rem; justify-content: space-between; overflow-x: auto; scrollbar-width: none;
+    order: 3; width: 100%; gap: 1.6rem; overflow-x: auto; scrollbar-width: none;
     padding: 0.25rem 0 0.2rem; white-space: nowrap;
   }
   .hv-nav-links::-webkit-scrollbar { display: none; }
@@ -158,7 +179,8 @@ h2 {
   .hv-stats b { font-size: clamp(1.3rem, 6vw, 2rem); }
   .hv-stats span { font-size: 0.8rem; }
 
-  .hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-faq, .hv-final { padding-top: 3.4rem; padding-bottom: 3.4rem; }
+  .hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-voices, .hv-faq, .hv-final { padding-top: 3.4rem; padding-bottom: 3.4rem; }
+  .hv-vc-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.4rem; margin-top: 1.6rem; }
   .hv-how-cards { grid-template-columns: 1fr; gap: 1.8rem; margin-top: 1.6rem; }
   .hv-how-card { display: grid; grid-template-columns: 2.6rem 1fr; column-gap: 0.4rem; }
   .hv-step { grid-row: span 2; font-size: 2rem; }
@@ -182,4 +204,10 @@ h2 {
   .hv-wall-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 140px 140px; gap: 6px; margin-top: 1.6rem; }
   .hv-w-big { grid-column: span 2; grid-row: auto; }
   .hv-faq summary { font-size: 1rem; }
+}
+
+@media (max-width: 600px) {
+  .hv-nav-links { gap: 0.9rem; justify-content: space-between; }
+  .hv-vc-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+  .hv-vc-quote { font-size: 1.05rem; }
 }
