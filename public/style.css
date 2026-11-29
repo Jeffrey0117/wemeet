@@ -2033,6 +2033,32 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .gift-dialog-text { color: var(--cola-soft); font-size: 0.92rem; margin: -0.4rem 0 1.4rem; }
 .gift-dialog-actions { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
 
+/* 彈窗的主按鈕：寬、大；「不用了」降成一行小字 */
+.gift-dialog .gift-cta { display: block; width: 100%; max-width: 394px; margin: 0 auto; font-size: 1.12rem; padding: 0.95rem 1rem; }
+.gift-dialog .gift-cta:focus { outline: none; }
+.gift-dialog .gift-cta:focus-visible { box-shadow: 0 0 0 4px rgba(193, 98, 47, 0.22); }
+.gift-skip { display: block; margin: 0.9rem auto 0; background: none; border: 0; color: var(--cola-soft); font-size: 0.88rem; cursor: pointer; padding: 0.2rem; }
+.gift-skip:hover { color: var(--cola); text-decoration: underline; }
+
+/* 一道光掃過按鈕：出現時掃一次，之後每 4 秒一次；滑鼠移上去就停，按下去往下壓一點 */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg); pointer-events: none;
+  animation: btn-shine 4.8s ease-in-out 0.3s infinite;
+}
+.btn-shine.shine-once::after { animation-iteration-count: 1; }
+.btn-shine:not(.shine-on)::after { animation: none; }
+.btn-shine:hover::after { animation: none; }
+.btn-shine:active { transform: translateY(1px); }
+@keyframes btn-shine {
+  0% { left: -60%; }
+  17% { left: 130%; }
+  100% { left: 130%; }
+}
+@media (prefers-reduced-motion: reduce) { .btn-shine::after { animation: none !important; } }
+
 /* 文章裡的筆記卡、筆記連結 */
 .po-body .po-gift { max-width: 520px; margin: 2.4rem auto 2.8rem; border: 0; border-radius: 12px; background: #fffdf8; box-shadow: 0 1px 2px rgba(42, 26, 20, 0.08), 0 12px 32px rgba(42, 26, 20, 0.14); padding: 2rem 1.8rem 1.8rem; }
 .po-gift-link { color: #c1622f; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

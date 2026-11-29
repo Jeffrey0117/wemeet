@@ -25,11 +25,20 @@
     const ol = mk("ol", "po-gift-outline");
     (post.giftOutline || []).forEach((h) => ol.appendChild(mk("li", null, h)));
     if (ol.children.length) card.appendChild(ol);
-    const btn = mk("button", "btn btn-primary", "我要領取");
+    const btn = mk("button", "btn btn-primary btn-shine shine-once", "我要領取");
     btn.type = "button";
     btn.setAttribute("data-gift-open", "");
     card.appendChild(btn);
     card.hidden = false;
+    // 卡片捲進畫面時，按鈕上的光掃一次
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((x) => x.isIntersecting)) return;
+        io.disconnect();
+        btn.classList.add("shine-on");
+      }, { threshold: 0.6 });
+      io.observe(btn);
+    }
   });
 
   /* ---------- 彈窗 ---------- */
@@ -47,6 +56,10 @@
     if (!dialog.open) {
       if (dialog.showModal) dialog.showModal();
       else dialog.setAttribute("open", "");
+      // 每次打開，按鈕上的光重新從頭掃
+      yes.classList.remove("shine-on");
+      void yes.offsetWidth;
+      yes.classList.add("shine-on");
     }
   };
   dialog.querySelectorAll("[data-gift-close]").forEach((b) => b.addEventListener("click", () => dialog.close()));
