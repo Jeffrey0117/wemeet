@@ -43,14 +43,49 @@
   /* ---------- 學無名小站：背景音樂、人氣統計、誰來我家 ---------- */
   const SONG = { id: "m7d4HgGp30s", title: "頑童MJ116【速命道 Red Line】" };
 
+  // 故意做舊：銀色面板、綠字液晶跑馬燈、凹槽進度條、方塊按鈕
   const music = box("背景音樂");
   const player = mk("div", "wr-player");
+  const lcd = mk("div", "wr-lcd");
+  const marquee = mk("div", "wr-marquee");
+  marquee.appendChild(mk("span", null, `♪ ${SONG.title}　　♪ ${SONG.title}　　`));
+  lcd.appendChild(marquee);
+  const controls = mk("div", "wr-controls");
   const playBtn = mk("button", "wr-play", "▶");
   playBtn.type = "button";
   playBtn.setAttribute("aria-label", "播放");
-  const marquee = mk("div", "wr-marquee");
-  marquee.appendChild(mk("span", null, `♪ ${SONG.title}　　♪ ${SONG.title}　　`));
-  player.append(playBtn, marquee);
+  const stopBtn = mk("button", "wr-play", "■");
+  stopBtn.type = "button";
+  stopBtn.setAttribute("aria-label", "停止");
+  const curTime = mk("span", "wr-time", "00:00");
+  const bar = mk("div", "wr-bar");
+  const fill = mk("div", "wr-bar-fill");
+  bar.appendChild(fill);
+  const durTime = mk("span", "wr-time", "00:00");
+  controls.append(playBtn, stopBtn, curTime, bar, durTime);
+  player.append(lcd, controls);
+  const fmt = (s) => {
+    const t = Math.max(0, Math.floor(s || 0));
+    return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+  };
+  setInterval(() => {
+    if (!yt || !yt.getDuration) return;
+    const dur = yt.getDuration() || 0;
+    const cur = yt.getCurrentTime() || 0;
+    fill.style.width = dur ? `${Math.min(100, (cur / dur) * 100)}%` : "0%";
+    curTime.textContent = fmt(cur);
+    durTime.textContent = fmt(dur);
+  }, 500);
+  bar.addEventListener("click", (e) => {
+    if (!yt || !yt.getDuration) return;
+    const r = bar.getBoundingClientRect();
+    yt.seekTo(((e.clientX - r.left) / r.width) * yt.getDuration(), true);
+  });
+  stopBtn.addEventListener("click", () => {
+    if (!yt) return;
+    yt.pauseVideo();
+    yt.seekTo(0, true);
+  });
   // 播放器本人藏起來（YouTube 會把裡面那格換成 iframe，所以外面多包一層）
   const ytHost = mk("div", "wr-yt");
   const ytTarget = mk("div");
@@ -125,14 +160,31 @@
     })
     .catch(() => {});
 
+  // 誰來我家：標題滑過去有小卡解釋無名小站，點了到介紹本站設計的文章
+  const ABOUT_WRETCH = "/blog/site-design";
   const visitors = box("誰來我家");
   visitors.hidden = true;
+  const vTitle = visitors.querySelector(".bj-box-title");
+  vTitle.textContent = "";
+  const vLink = mk("a", "wr-title-link", "誰來我家 ⓘ");
+  vLink.href = ABOUT_WRETCH;
+  const vCard = mk("span", "wr-hovercard");
+  vCard.append(
+    mk("b", null, "向無名小站致敬"),
+    mk("span", null, "無名小站是 2000 年代台灣最多人用的部落格。「誰來我家」秀出來逛的人，背景音樂、人氣統計，都是當年的經典。"),
+    mk("em", null, "點我看這個網站的設計概念 →")
+  );
+  vLink.appendChild(vCard);
+  vTitle.appendChild(vLink);
   const faces = mk("div", "wr-faces");
   visitors.appendChild(faces);
+  const HIDE_FACES = ["低調貓", "echo", "十元", "彤", "cheerio"];
   fetch("/api/wall")
     .then((r) => r.json())
     .then(({ wall = [] }) => {
-      const list = wall.filter((m) => m.avatarUrl).slice(0, 12);
+      const list = wall
+        .filter((m) => m.avatarUrl && !HIDE_FACES.includes(String(m.nickname || "").trim().toLowerCase()))
+        .slice(0, 12);
       list.forEach((m) => {
         const a = mk("a", "wr-face");
         a.href = m.quickkyUrl;
@@ -206,6 +258,9 @@
 
   loadNext().catch(() => {});
   loadPosts().catch(() => {});
+
+  // 側欄順序：關於、下一場、最新文章、誰來我家、背景音樂、人氣統計、文章分類
+  [about, nextBox, latestBox, visitors, music, stats, catBox].forEach((b) => side.appendChild(b));
 
   /* 跟著捲：側欄比畫面高時，捲到側欄底就停住（底部對齊畫面）；比畫面矮就貼在選單下面 */
   const NAV = 84;

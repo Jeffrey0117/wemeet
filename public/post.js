@@ -92,8 +92,16 @@ if (window.__POST__) {
   location.href = "/blog";
 }
 
-/* [[揭密]] 的表格：點一列，那一列的答案打開 */
+/* [[揭密]] 的表格：每次隨機藏兩列，點那一列打開 */
+document.querySelectorAll(".po-table--reveal tbody").forEach((tbody) => {
+  const rows = Array.from(tbody.rows);
+  for (let i = rows.length - 1; i > 0; i -= 1) {
+    const r = Math.floor(Math.random() * (i + 1));
+    [rows[i], rows[r]] = [rows[r], rows[i]];
+  }
+  rows.slice(0, 2).forEach((row) => row.classList.add("is-hidden"));
+});
 document.addEventListener("click", (e) => {
-  const row = e.target.closest && e.target.closest(".po-table--reveal tbody tr");
-  if (row) row.classList.add("is-revealed");
+  const row = e.target.closest && e.target.closest(".po-table--reveal tbody tr.is-hidden");
+  if (row) row.classList.remove("is-hidden");
 });
