@@ -910,6 +910,20 @@ const postGift = createGiftRoutes({
   writeClaims: (next, cb) => writeJsonAtomic(GIFT_CLAIMS_PATH, next, cb),
   getUser: lmuUser,
   sendJson,
+  // 檔案放 data/gift-files/{slug}.pdf（data/ 不公開、不進 git）
+  giftFile: (slug) => {
+    const file = path.join(DATA_DIR, "gift-files", slug + ".pdf");
+    return fs.existsSync(file) ? file : null;
+  },
+  sendDownload: (res, file, name) => {
+    const fname = encodeURIComponent(String(name || "揪可樂").replace(/[\\/:*?"<>|]/g, "") + ".pdf");
+    res.writeHead(200, {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `attachment; filename="gift.pdf"; filename*=UTF-8''${fname}`,
+      "Cache-Control": "no-store",
+    });
+    fs.createReadStream(file).pipe(res);
+  },
 });
 
 /* ---------- 揪可樂信箱（邏輯在 src/mailbox.js） ---------- */

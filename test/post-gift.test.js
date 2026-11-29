@@ -10,7 +10,7 @@ const POSTS = [
 
 const sendJson = (r, code, body) => Object.assign(r, { code, body });
 const setup = (user, claims = []) => {
-  const store = { claims, writes: 0 };
+  const store = { claims, writes: 0, sent: null };
   const route = createGiftRoutes({
     readPosts: () => POSTS,
     readClaims: () => store.claims,
@@ -21,6 +21,11 @@ const setup = (user, claims = []) => {
     },
     getUser: () => user,
     sendJson,
+    giftFile: (slug) => (slug === "dwell" ? "/files/dwell.pdf" : null),
+    sendDownload: (res, file, name) => {
+      store.sent = { file, name };
+      res.code = 200;
+    },
     now: () => "2026-11-29T10:00:00.000Z",
   });
   return { route, store };
@@ -54,24 +59,36 @@ test("沒登入領：401，拿不到內容，也沒記任何東西", () => {
   assert.strictEqual(store.writes, 0);
 });
 
-test("會員領取：拿到內容、寄進信箱；再領一次不重複寄", () => {
+test("會員領取：寄進信箱，頁面上不給內容；再領一次不重複寄", () => {
   const { route, store } = setup({ sub: "u_1" });
   const r = call(route, "POST", "/api/posts/dwell/gift");
-  assert.deepStrictEqual([r.code, r.body], [200, { title: "檢查表", md: "## 01｜第一章\n- 第一條", mailed: true }]);
+  assert.deepStrictEqual([r.code, r.body], [200, { title: "檢查表", mailed: true }]);
   assert.deepStrictEqual(store.claims, [{ sub: "u_1", slug: "dwell", title: "檢查表", claimedAt: "2026-11-29T10:00:00.000Z" }]);
   call(route, "POST", "/api/posts/dwell/gift");
   assert.strictEqual(store.claims.length, 1);
   assert.strictEqual(store.writes, 1);
 });
 
-test("我的信箱：只看到自己領的，含內容；沒登入 401", () => {
+test("我的信箱：只看到自己領的；沒登入 401", () => {
   const claims = [
     { sub: "u_1", slug: "dwell", title: "檢查表", claimedAt: "t1" },
     { sub: "u_2", slug: "dwell", title: "檢查表", claimedAt: "t2" },
   ];
   const mine = call(setup({ sub: "u_1" }, claims).route, "GET", "/api/me/gifts");
-  assert.deepStrictEqual(mine.body.gifts, [{ slug: "dwell", title: "檢查表", claimedAt: "t1", md: "## 01｜第一章\n- 第一條" }]);
+  assert.deepStrictEqual(mine.body.gifts, [{ slug: "dwell", title: "檢查表", claimedAt: "t1", ready: true }]);
   assert.strictEqual(call(setup(null, claims).route, "GET", "/api/me/gifts").code, 401);
+});
+
+test("下載：領過的會員才拿得到檔案", () => {
+  const claims = [{ sub: "u_1", slug: "dwell", title: "檢查表", claimedAt: "t1" }];
+  const ok = setup({ sub: "u_1" }, claims);
+  assert.strictEqual(call(ok.route, "GET", "/api/me/gifts/dwell/download").code, 200);
+  assert.deepStrictEqual(ok.store.sent, { file: "/files/dwell.pdf", name: "檢查表" });
+
+  const stranger = setup({ sub: "u_2" }, claims);
+  assert.strictEqual(call(stranger.route, "GET", "/api/me/gifts/dwell/download").code, 404);
+  assert.strictEqual(stranger.store.sent, null);
+  assert.strictEqual(call(setup(null, claims).route, "GET", "/api/me/gifts/dwell/download").code, 401);
 });
 
 test("鈴鐺通知：領一份一則，連到信箱", () => {

@@ -40,7 +40,7 @@ const giftNotices = (claims, sub) =>
   claimsOf(claims, sub).map((c) => ({
     id: "gf-" + c.slug,
     title: "你領的東西寄到了",
-    body: `「${c.title}」放在會員中心的信箱，隨時回來看。`,
+    body: `「${c.title}」放在會員中心的信箱，點這裡下載。`,
     href: "/me#inbox",
     createdAt: c.claimedAt,
     kind: "personal",
@@ -49,10 +49,27 @@ const giftNotices = (claims, sub) =>
 const giftOf = (posts, slug) => posts.find((p) => p.slug === slug && p.published && p.giftTitle && p.giftMd);
 
 /* ---------- 路由 ----------
-   POST /api/posts/{slug}/gift  會員領取：寄到信箱，回傳內容
-   GET  /api/me/gifts           我的信箱：領過的每一份（內容用文章目前的版本） */
-const createGiftRoutes = ({ readPosts, readClaims, writeClaims, getUser, sendJson, now = () => new Date().toISOString() }) =>
+   POST /api/posts/{slug}/gift              會員領取：寄到信箱（不回傳內容，要去信箱下載）
+   GET  /api/me/gifts                       我的信箱：領過的每一份
+   GET  /api/me/gifts/{slug}/download       下載檔案：要登入、要領過 */
+const createGiftRoutes = ({ readPosts, readClaims, writeClaims, getUser, sendJson, giftFile = () => null, sendDownload, now = () => new Date().toISOString() }) =>
   (req, res, pathname) => {
+    const dl = pathname.match(/^\/api\/me\/gifts\/([a-z0-9-]{1,80})\/download$/);
+    if (dl && req.method === "GET") {
+      const user = getUser(req);
+      if (!user) {
+        sendJson(res, 401, { error: "unauthorized" });
+        return true;
+      }
+      const mine = claimsOf(readClaims(), user.sub).find((c) => c.slug === dl[1]);
+      const file = mine && giftFile(dl[1]);
+      if (!file) {
+        sendJson(res, 404, { error: mine ? "檔案還在準備，晚點再來" : "你還沒領這份" });
+        return true;
+      }
+      sendDownload(res, file, mine.title);
+      return true;
+    }
     const m = pathname.match(/^\/api\/posts\/([a-z0-9-]{1,80})\/gift$/);
     if (m && req.method === "POST") {
       const post = giftOf(readPosts(), m[1]);
@@ -67,7 +84,7 @@ const createGiftRoutes = ({ readPosts, readClaims, writeClaims, getUser, sendJso
       }
       const claims = readClaims();
       const next = addClaim(claims, { sub: user.sub, slug: post.slug, title: post.giftTitle }, now());
-      const reply = () => sendJson(res, 200, { title: post.giftTitle, md: post.giftMd, mailed: true });
+      const reply = () => sendJson(res, 200, { title: post.giftTitle, mailed: true });
       if (next === claims) reply();
       else writeClaims(next, (err) => (err ? sendJson(res, 500, { error: "沒寄出去，再試一次" }) : reply()));
       return true;
@@ -81,7 +98,7 @@ const createGiftRoutes = ({ readPosts, readClaims, writeClaims, getUser, sendJso
       const posts = readPosts();
       const gifts = claimsOf(readClaims(), user.sub).map((c) => {
         const post = giftOf(posts, c.slug);
-        return { slug: c.slug, title: post ? post.giftTitle : c.title, claimedAt: c.claimedAt, md: post ? post.giftMd : "" };
+        return { slug: c.slug, title: post ? post.giftTitle : c.title, claimedAt: c.claimedAt, ready: Boolean(giftFile(c.slug)) };
       });
       sendJson(res, 200, { gifts });
       return true;

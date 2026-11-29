@@ -1946,7 +1946,7 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-gift { margin-top: 3rem; border: 1px solid #1f1410; background: #fffdf8; padding: 2rem 1.8rem 1.8rem; text-align: center; }
 .po-gift.is-open { text-align: left; }
 .po-gift-kicker { display: inline-block; font-size: 0.75rem; letter-spacing: 0.2em; color: #c1622f; font-weight: 700; border: 1px solid #c1622f; padding: 0.2rem 0.7rem; margin: 0 0 1rem; }
-.po-gift-title { font-family: "Noto Serif TC", serif; font-size: clamp(1.3rem, 3.4vw, 1.65rem); font-weight: 700; line-height: 1.4; margin: 0 0 0.5rem; }
+.po-gift-title { font-family: "Noto Serif TC", serif; font-size: clamp(1.3rem, 3.4vw, 1.65rem); font-weight: 700; line-height: 1.4; margin: 0 0 1.4rem; }
 .po-gift-lead { font-size: 0.92rem; color: var(--cola-soft); margin: 0 0 1.4rem; }
 .po-gift-outline { list-style: none; margin: 0 auto 1.2rem; padding: 0; max-width: 420px; text-align: left; border-top: 1px solid var(--cream-deep); }
 .po-gift-outline li { padding: 0.65rem 0.2rem; border-bottom: 1px solid var(--cream-deep); font-weight: 500; }

@@ -132,12 +132,11 @@
     [hidden] { display: none !important; }
     .me-inbox { margin: 1.2rem 0 1.6rem; text-align: left; }
     .me-inbox h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
-    .inbox-item { border: 1px solid var(--cream-deep); background: #fffdf8; margin-bottom: 0.6rem; }
-    .inbox-item summary { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 1rem; cursor: pointer; list-style: none; }
-    .inbox-item summary::-webkit-details-marker { display: none; }
-    .inbox-item summary span { font-size: 0.82rem; color: var(--cola-soft); white-space: nowrap; }
-    .inbox-body { padding: 0.2rem 1rem 1rem; border-top: 1px solid var(--cream-deep); }
-    .inbox-src { display: inline-block; margin-top: 0.6rem; color: #c1622f; font-weight: 700; }
+    .inbox-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border: 1px solid var(--cream-deep); background: #fffdf8; padding: 0.9rem 1rem; margin-bottom: 0.6rem; }
+    .inbox-item b { display: block; }
+    .inbox-item span { font-size: 0.82rem; color: var(--cola-soft); }
+    .inbox-item span a { color: #c1622f; }
+    .inbox-item .btn { border-radius: 4px; }
   </style>
   <script defer src="https://adman.isnowfriend.com/embed/track.js" data-site="site_vWNeBS43zP"></script>
 </head>
@@ -279,7 +278,6 @@
 </footer>
 
 <script src="/lmu.js?v=__BUILD__"></script>
-<script src="/md.js?v=__BUILD__"></script>
 <script src="/me-inbox.js?v=__BUILD__"></script>
 <script src="/me.js?v=__BUILD__"></script>
 </body>

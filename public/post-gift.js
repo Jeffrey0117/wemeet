@@ -1,14 +1,14 @@
-// 文章底下的「會員免費領」：沒登入先登入（LetMeUse），登入後跟伺服器拿內容畫出來。
+// 文章底下的筆記：按「我要下載」→ 沒登入先登入（沒會員就註冊）→ 寄到會員中心的信箱 → 彈窗告訴他去信箱下載。
 (() => {
   const post = window.__POST__;
   const box = document.getElementById("po-gift");
   if (!post || !post.giftTitle || !box) return;
   const btn = document.getElementById("po-gift-btn");
   const msg = document.getElementById("po-gift-msg");
-  const body = document.getElementById("po-gift-body");
   const outline = document.getElementById("po-gift-outline");
-  const lock = document.getElementById("po-gift-lock");
+  const dialog = document.getElementById("gift-dialog");
   document.getElementById("po-gift-title").textContent = post.giftTitle;
+  document.getElementById("gift-dialog-title").textContent = `「${post.giftTitle}」`;
   (post.giftOutline || []).forEach((h) => {
     const li = document.createElement("li");
     li.textContent = h;
@@ -39,24 +39,6 @@
     return sdkPromise;
   };
 
-  /* 領取成功的彈窗：已寄到會員信箱 */
-  const dialog = document.getElementById("gift-dialog");
-  let giftMd = "";
-  const openHere = () => {
-    body.innerHTML = renderMd(giftMd);
-    body.hidden = false;
-    btn.hidden = true;
-    lock.hidden = true;
-    outline.hidden = true;
-    box.classList.add("is-open");
-    msg.textContent = "";
-  };
-  document.getElementById("gift-here").addEventListener("click", () => {
-    dialog.close();
-    openHere();
-  });
-  document.getElementById("gift-dialog-title").textContent = `「${post.giftTitle}」`;
-
   let wantClaim = false;
   const claim = async (sdk) => {
     const res = await fetch("/api/posts/" + encodeURIComponent(post.slug) + "/gift", {
@@ -69,11 +51,10 @@
       sdk.login();
       throw new Error("登入後就會寄給你");
     }
-    if (!res.ok) throw new Error(out.error || "沒領到，再試一次");
-    giftMd = out.md || "";
+    if (!res.ok) throw new Error(out.error || "沒寄出去，再試一次");
     msg.textContent = "";
     if (dialog.showModal) dialog.showModal();
-    else openHere();
+    else location.href = "/me#inbox";
   };
 
   btn.addEventListener("click", async () => {
@@ -83,7 +64,7 @@
       if (!sdk) throw new Error("會員系統連不上，晚點再試");
       if (!sdk.user) {
         wantClaim = true;
-        msg.textContent = "登入後就會寄給你。";
+        msg.textContent = "登入後就會寄到你的會員信箱。";
         sdk.login();
         return;
       }
@@ -95,13 +76,11 @@
     }
   });
 
-  /* 捲到附近才載入登入 SDK；按了領取才去登入的人，登入完直接寄 */
+  /* 捲到附近才載入登入 SDK；按了下載才去登入的人，登入完直接寄 */
   const start = () =>
     loadSdk().then((sdk) => {
       if (!sdk) return;
-      btn.textContent = sdk.user ? "免費領取" : "登入，免費領取";
       sdk.onAuthChange((user) => {
-        btn.textContent = user ? "免費領取" : "登入，免費領取";
         if (user && wantClaim) {
           wantClaim = false;
           claim(sdk).catch((err) => { msg.textContent = err.message; });
