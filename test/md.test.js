@@ -21,6 +21,14 @@ test("[文字](#筆記)＝打開筆記彈窗的連結", () => {
   );
 });
 
+test("| 表格 |：第一列是表頭、第二列 --- 分隔，格子裡可以用粗體", () => {
+  assert.strictEqual(
+    renderMd("| 指標 | 數字 |\n|---|---:|\n| **停留** | 311 秒 |\n| 頁數 | 2.26 |"),
+    '<div class="po-table"><table><thead><tr><th>指標</th><th class="num">數字</th></tr></thead>' +
+      '<tbody><tr><td><strong>停留</strong></td><td class="num">311 秒</td></tr><tr><td>頁數</td><td class="num">2.26</td></tr></tbody></table></div>'
+  );
+});
+
 test("開頭、結尾的空行不留空白", () => {
   assert.strictEqual(renderMd("\n\n\n一\n\n\n"), "<p>一</p>");
 });

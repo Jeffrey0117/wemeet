@@ -27,10 +27,27 @@ const renderMd = (src) => {
     if (quote) out.push("<blockquote>" + quote.map(inline).join("<br>") + "</blockquote>");
     quote = null;
   };
+  // 表格：| a | b | 一列一行；第二列 |---|---:| 是分隔（:結尾＝靠右，給數字用）
+  let table = null;
+  const cells = (row) => row.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+  const flushTable = () => {
+    if (!table) return;
+    const [head, sep, ...rows] = table;
+    const right = sep && /^\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?$/.test(sep) ? cells(sep).map((c) => c.endsWith(":")) : [];
+    const body = sep && right.length ? rows : [sep, ...rows].filter(Boolean);
+    const cell = (tag, c, i) => `<${tag}${right[i] ? ' class="num"' : ""}>${inline(c)}</${tag}>`;
+    out.push(
+      '<div class="po-table"><table><thead><tr>' + cells(head).map((c, i) => cell("th", c, i)).join("") + "</tr></thead><tbody>" +
+        body.map((r) => "<tr>" + cells(r).map((c, i) => cell("td", c, i)).join("") + "</tr>").join("") +
+        "</tbody></table></div>"
+    );
+    table = null;
+  };
   const flushAll = () => {
     flushPara();
     flushList();
     flushQuote();
+    flushTable();
   };
   const GAP = '<div class="po-gap"></div>';
   let blanks = 0;
@@ -44,6 +61,14 @@ const renderMd = (src) => {
     // 連續兩個以上空行：多留一段空白（呼吸感），內容中間才放
     if (blanks >= 2 && out.length && out[out.length - 1] !== GAP) out.push(GAP);
     blanks = 0;
+    if (line.startsWith("|")) {
+      flushPara();
+      flushList();
+      flushQuote();
+      (table = table || []).push(line);
+      return;
+    }
+    flushTable();
     // [[筆記]]：文章裡的筆記卡（post-gift.js 填內容；沒筆記的文章就不顯示）
     if (line === "[[筆記]]") {
       flushAll();

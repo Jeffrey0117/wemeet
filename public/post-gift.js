@@ -1,5 +1,5 @@
 // 文章的筆記：
-// - 文章裡 [[筆記]] 的地方畫一張筆記卡（標題、目錄、馬賽克、我要下載）
+// - 文章裡 [[筆記]] 的地方畫一張筆記卡（標題、目錄、我要領取）
 // - 卡片按鈕或 [文字](#筆記) 連結 → 彈窗：標題＋馬賽克，「我要領取」「不用了」
 // - 我要領取 → 沒登入先登入（沒會員可註冊）→ 寄到會員中心的信箱 → 換成「已寄出」畫面
 (() => {
@@ -25,11 +25,7 @@
     const ol = mk("ol", "po-gift-outline");
     (post.giftOutline || []).forEach((h) => ol.appendChild(mk("li", null, h)));
     if (ol.children.length) card.appendChild(ol);
-    const lock = mk("div", "po-gift-lock");
-    lock.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 5; i += 1) lock.appendChild(mk("i"));
-    card.appendChild(lock);
-    const btn = mk("button", "btn btn-primary", "我要下載");
+    const btn = mk("button", "btn btn-primary", "我要領取");
     btn.type = "button";
     btn.setAttribute("data-gift-open", "");
     card.appendChild(btn);

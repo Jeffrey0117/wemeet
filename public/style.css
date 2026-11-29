@@ -1936,7 +1936,30 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 }
 .po-body hr { border: none; border-top: 1px solid var(--cream-deep); margin: 2rem 0; }
 .po-body a { color: var(--fizz); font-weight: 700; }
-.po-img { margin: 0 0 1.4rem; }
+.po-img { margin: 2.6rem 0 2.6rem; }
+
+/* 文章裡的表格 */
+.po-table { margin: 1.4rem 0 2.6rem; overflow-x: auto; background: #fff; border: 1px solid var(--cream-deep); padding: 0.4rem 1.2rem 0.6rem; }
+.po-table table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.55; }
+.po-table th { text-align: left; font-size: 0.78rem; letter-spacing: 0.08em; color: var(--cola-soft); font-weight: 700; padding: 0.8rem 0.9rem 0.6rem 0; border-bottom: 2px solid #1f1410; white-space: nowrap; }
+.po-table td { padding: 0.85rem 0.9rem 0.85rem 0; border-bottom: 1px solid #efe8de; vertical-align: top; }
+.po-table tr:last-child td { border-bottom: 0; }
+.po-table td:first-child { white-space: nowrap; font-weight: 700; }
+.po-table td:first-child strong { color: #c1622f; }
+.po-table .num { text-align: right; padding-right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.po-table td.num { font-weight: 900; font-size: 1.1rem; color: #c1622f; }
+/* 手機：每一列變成一小塊——名稱和數字一行，說明在下面 */
+@media (max-width: 600px) {
+  .po-table { padding: 0.2rem 1rem; }
+  .po-table thead { display: none; }
+  .po-table table, .po-table tbody { display: block; }
+  .po-table tr { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 0.8rem; padding: 0.9rem 0; border-bottom: 1px solid #efe8de; }
+  .po-table tr:last-child { border-bottom: 0; }
+  .po-table td { padding: 0; border: 0; }
+  .po-table td:first-child { grid-column: 1; grid-row: 1; font-size: 1rem; }
+  .po-table td.num { grid-column: 2; grid-row: 1; font-size: 1rem; }
+  .po-table td:not(:first-child):not(.num) { grid-column: 1 / -1; font-size: 0.86rem; color: var(--cola-soft); }
+}
 .po-img img { width: 100%; display: block; }
 .po-img figcaption { text-align: center; font-size: 0.82rem; color: var(--cola-soft); margin-top: 0.5rem; }
 
