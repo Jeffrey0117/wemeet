@@ -2191,11 +2191,11 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .wr-play { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--caramel); color: #fff; font-size: 0.8rem; cursor: pointer; }
 .wr-play:hover { background: var(--fizz-dark); }
 .wr-play:disabled { opacity: 0.6; cursor: wait; }
-.wr-marquee { flex: 1; overflow: hidden; white-space: nowrap; font-size: 0.86rem; color: var(--cola); }
+.wr-marquee { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 0.86rem; color: var(--cola); }
 .wr-marquee span { display: inline-block; padding-left: 100%; animation: wr-scroll 14s linear infinite; animation-play-state: paused; }
 .wr-player.is-playing .wr-marquee span { animation-play-state: running; }
 @keyframes wr-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-.wr-yt { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.wr-yt { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 .wr-stats { display: grid; gap: 0.4rem; font-size: 0.92rem; }
 .wr-stats p { display: flex; justify-content: space-between; align-items: baseline; margin: 0; padding: 0.35rem 0.2rem; border-bottom: 1px dashed var(--cream-deep); }
 .wr-stats b { font-size: 1.15rem; color: var(--caramel); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }

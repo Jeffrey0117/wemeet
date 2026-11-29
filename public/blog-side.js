@@ -51,8 +51,11 @@
   const marquee = mk("div", "wr-marquee");
   marquee.appendChild(mk("span", null, `♪ ${SONG.title}　　♪ ${SONG.title}　　`));
   player.append(playBtn, marquee);
+  // 播放器本人藏起來（YouTube 會把裡面那格換成 iframe，所以外面多包一層）
   const ytHost = mk("div", "wr-yt");
-  ytHost.id = "wr-yt";
+  const ytTarget = mk("div");
+  ytTarget.id = "wr-yt";
+  ytHost.appendChild(ytTarget);
   music.append(player, ytHost);
 
   let yt = null;
