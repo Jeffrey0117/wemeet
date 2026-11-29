@@ -2205,3 +2205,6 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .wr-face span { max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wr-face:hover span { color: var(--caramel); }
 @media (prefers-reduced-motion: reduce) { .wr-marquee span { animation: none; padding-left: 0; } }
+
+.bj-side { grid-template-columns: minmax(0, 1fr); }
+.bj-side > * { min-width: 0; }
