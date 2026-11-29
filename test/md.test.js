@@ -10,10 +10,14 @@ test("連續兩個以上空行＝多留一段呼吸的空白，只放一個", ()
   assert.strictEqual(renderMd("一\n\n\n強\n\n\n\n二"), '<p>一</p><div class="po-gap"></div><p>強</p><div class="po-gap"></div><p>二</p>');
 });
 
-test("[[我要下載]] 一行＝打開筆記彈窗的按鈕", () => {
+test("[[筆記]] 一行＝文章裡的筆記卡（內容由 post-gift.js 填）", () => {
+  assert.strictEqual(renderMd("想學嗎？\n\n[[筆記]]"), '<p>想學嗎？</p><div class="po-gift" data-gift-card hidden></div>');
+});
+
+test("[文字](#筆記)＝打開筆記彈窗的連結", () => {
   assert.strictEqual(
-    renderMd("想學嗎？\n\n[[我要下載]]"),
-    '<p>想學嗎？</p><p class="po-cta"><button type="button" class="btn btn-primary" data-gift-open>我要下載</button></p>'
+    renderMd("送給大家，[下載連結在這](#筆記)"),
+    '<p>送給大家，<a href="#gift" class="po-gift-link" data-gift-open>下載連結在這</a></p>'
   );
 });
 

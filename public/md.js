@@ -2,9 +2,10 @@
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/* 行內語法：先 escape 再換 — 連結 [文](http://…)、粗體 **x** */
+/* 行內語法：先 escape 再換 — 連結 [文](http://…)、筆記連結 [文](#筆記)、粗體 **x** */
 const inline = (s) =>
   s
+    .replace(/\[([^\]]+)\]\(#筆記\)/g, '<a href="#gift" class="po-gift-link" data-gift-open>$1</a>')
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 
@@ -43,10 +44,10 @@ const renderMd = (src) => {
     // 連續兩個以上空行：多留一段空白（呼吸感），內容中間才放
     if (blanks >= 2 && out.length && out[out.length - 1] !== GAP) out.push(GAP);
     blanks = 0;
-    // [[我要下載]]：打開文章筆記的彈窗（post-gift.js 接手；沒筆記的文章會藏起來）
-    if (line === "[[我要下載]]") {
+    // [[筆記]]：文章裡的筆記卡（post-gift.js 填內容；沒筆記的文章就不顯示）
+    if (line === "[[筆記]]") {
       flushAll();
-      out.push('<p class="po-cta"><button type="button" class="btn btn-primary" data-gift-open>我要下載</button></p>');
+      out.push('<div class="po-gift" data-gift-card hidden></div>');
       return;
     }
     const img = line.match(/^!\[([^\]]*)\]\((https?:[^)\s]+)\)$/);

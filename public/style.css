@@ -1970,9 +1970,12 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .gift-dialog [hidden] { display: none !important; }
 .gift-x { position: absolute; top: 0.4rem; right: 0.6rem; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: var(--cola-soft); cursor: pointer; padding: 0.3rem; }
 
-/* 文章裡的「我要下載」 */
-.po-cta { text-align: center; margin: 1.6rem 0 2rem; }
-.po-cta .btn { border-radius: 4px; padding: 0.85rem 2.4rem; }
+.gift-dialog-text { color: var(--cola-soft); font-size: 0.92rem; margin: -0.4rem 0 1.4rem; }
+.gift-dialog-actions { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
+
+/* 文章裡的筆記卡、筆記連結 */
+.po-body .po-gift { margin: 2rem 0 2.4rem; }
+.po-gift-link { color: #c1622f; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .po-gift-msg { font-size: 0.88rem; color: var(--cola-soft); margin: 0.6rem 0 0; }
 .po-gift-msg:empty { display: none; }
 .po-gift-body { border-top: 1px solid var(--cream-deep); margin-top: 0.4rem; padding-top: 1rem; }
