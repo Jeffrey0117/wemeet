@@ -35,7 +35,7 @@
   const eventsLink = mk("a", "bj-btn", "看最近的小聚 →");
   eventsLink.href = "/#events";
   const meLink = mk("a", "bj-btn bj-btn-ghost", "關於我");
-  meLink.href = "/#founder";
+  meLink.href = "/about";
   aboutBtns.append(eventsLink, meLink);
   aboutBody.appendChild(aboutBtns);
   about.appendChild(aboutBody);

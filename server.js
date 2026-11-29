@@ -901,6 +901,10 @@ const sendSitemap = (res) => {
   res.end(sitemapXml(publicPosts()));
 };
 
+// 關於我：網址放 .env 的 ABOUT_QUICKKY_URL（例：Quickky 個人頁網址）
+const { createAbout } = require("./src/about");
+const aboutPage = createAbout({ quickkyUrl: ENV.ABOUT_QUICKKY_URL || "" });
+
 // 文章的「會員免費領」＋會員信箱（邏輯在 src/post-gift.js）
 const GIFT_CLAIMS_PATH = path.join(DATA_DIR, "gift-claims.json");
 const readGiftClaims = () => readJsonFile(GIFT_CLAIMS_PATH, []);
@@ -1417,6 +1421,11 @@ const handleRequest = (req, res) => {
     return;
   }
   if (postGift(req, res, pathname)) return;
+  // 關於我：Jeffrey 的 Quickky 名片和卡片（src/about.js）
+  if (req.method === "GET" && pathname === "/api/about") {
+    aboutPage.load().then((data) => sendJson(res, data ? 200 : 503, data || { error: "暫時拿不到資料" }));
+    return;
+  }
   if (req.method === "GET" && pathname === "/api/posts") {
     sendJson(res, 200, { posts: publicPosts() });
     return;
@@ -1620,6 +1629,10 @@ const handleRequest = (req, res) => {
   }
   if (pathname === "/blog" || pathname === "/blog/") {
     sendFile(res, path.join(PUBLIC_DIR, "blog.html"));
+    return;
+  }
+  if (pathname === "/about" || pathname === "/about/") {
+    sendFile(res, path.join(PUBLIC_DIR, "about.html"));
     return;
   }
   const mBlog = pathname.match(/^\/blog\/([a-z0-9-]{1,80})$/);
