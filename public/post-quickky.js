@@ -4,7 +4,7 @@
 (() => {
   const slot = document.querySelector("[data-quickky]");
   if (!slot) return;
-  const PEEK = 400;
+  const PEEK = 470;
 
   const mk = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -23,7 +23,9 @@
   const btn = mk("button", "btn btn-primary btn-shine shine-once", "登入就能看完整的我");
   btn.type = "button";
   lock.appendChild(btn);
-  slot.append(frame, lock);
+  const peek = mk("div", "po-qk-peek");
+  peek.append(frame, mk("div", "po-qk-fade"));
+  slot.append(peek, lock);
   slot.classList.add("is-locked");
 
   const dialog = document.getElementById("qk-card-dialog");
@@ -36,6 +38,7 @@
     unlocked = true;
     slot.classList.remove("is-locked");
     lock.remove();
+    peek.querySelector(".po-qk-fade").remove();
     frame.style.height = lastHeight + "px";
   };
 
