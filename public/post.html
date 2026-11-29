@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="/logo-icon.png?v=__BUILD__">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="canonical" href="https://wemeet.pipee.tw/blog">
   <script type="application/ld+json">null</script>
   <link rel="stylesheet" href="/style.css?v=__BUILD__">
@@ -41,8 +41,12 @@
 <main class="bj-main po-wrap">
   <article>
     <header class="po-head">
+      <a class="bj-badge" id="po-kicker"></a>
       <h1 class="po-title" id="po-title"></h1>
-      <div class="bj-meta"><a class="bj-badge" id="po-kicker"></a><span>Jeffrey</span><span id="po-date"></span></div>
+      <div class="po-byline">
+        <img class="po-avatar" src="/media/jeffrey.jpg?v=__BUILD__" alt="Jeffrey" width="56" height="56">
+        <div class="po-byline-text"><a class="po-author" href="/blog">Jeffrey</a><span id="po-date"></span></div>
+      </div>
     </header>
     <figure class="po-cover" id="po-cover-wrap" hidden>
       <img id="po-cover" alt="">
@@ -81,10 +85,25 @@
 <aside class="bj-side" id="bj-side"></aside>
 </div>
 
-<footer class="footer">
-  <p class="footer-logo"><img class="nav-logo-img" src="/logo-icon.png?v=__BUILD__" alt=""> Chill Club 揪可樂</p>
-  <p>台中｜做自己的輕鬆小聚</p>
-  <p class="footer-tiny">© 2026 Chill Club 揪可樂</p>
+<!-- 文章結束：相關文章 -->
+<section class="po-more" id="po-more" hidden>
+  <h2 class="po-more-title">相關文章</h2>
+  <div class="po-more-grid" id="po-more-grid"></div>
+</section>
+
+<footer class="ft">
+  <div class="ft-top">
+    <a class="ft-logo" href="/"><img src="/logo-icon.png?v=__BUILD__" alt=""> Chill Club 揪可樂</a>
+    <div class="ft-cols">
+      <div><p class="ft-h">小聚</p><a href="/#events">近期活動</a><a href="/#mailbox">投稿給揪可樂</a></div>
+      <div><p class="ft-h">部落格</p><a href="/blog">全部文章</a><a href="/blog?c=%E6%8A%80%E8%A1%93">技術</a></div>
+      <div><p class="ft-h">會員</p><a href="/me">會員中心</a><a href="/me#inbox">我的信箱</a></div>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <p>© 2026 Chill Club 揪可樂・台中</p>
+    <p class="ft-follow">追蹤我們 <a href="https://www.instagram.com/we_i_meet" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
 </footer>
 
 <script>window.__POST__ = null</script>

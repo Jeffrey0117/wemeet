@@ -53,9 +53,41 @@ const loadNextEvent = async () => {
 };
 
 
+/* 文章結束：相關文章（同分類優先，再補最新的），最多 3 篇 */
+const loadMore = async (post) => {
+  try {
+    const { posts = [] } = await (await fetch("/api/posts")).json();
+    const others = posts.filter((p) => p.slug !== post.slug);
+    const picks = [
+      ...others.filter((p) => p.category && p.category === post.category),
+      ...others.filter((p) => !p.category || p.category !== post.category),
+    ].slice(0, 3);
+    if (!picks.length) return;
+    const grid = $("po-more-grid");
+    picks.forEach((p) => {
+      const card = el("a", "po-more-card");
+      card.href = "/blog/" + encodeURIComponent(p.slug);
+      if (p.cover) {
+        const img = el("img", "po-more-img");
+        img.src = p.cover;
+        img.alt = "";
+        img.loading = "lazy";
+        card.appendChild(img);
+      }
+      const body = el("div", "po-more-body");
+      body.appendChild(el("p", "po-more-name", p.title));
+      body.appendChild(el("p", "po-more-meta", `Jeffrey・${fmtDate(p.createdAt)}`));
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+    $("po-more").hidden = false;
+  } catch (err) {}
+};
+
 if (window.__POST__) {
   render(window.__POST__);
   loadNextEvent();
+  loadMore(window.__POST__);
 } else {
   location.href = "/blog";
 }
