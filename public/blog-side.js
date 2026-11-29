@@ -28,11 +28,16 @@
   avatar.loading = "lazy";
   aboutBody.appendChild(avatar);
   aboutBody.appendChild(mk("p", "bj-about-lead", "揪可樂，台中第一質感小聚。"));
-  aboutBody.appendChild(mk("p", null, "嗨，我是 Jeffrey，從台北來台中的揪可樂創辦人。就算是 i 人，也能揪在一起快樂。"));
+  aboutBody.appendChild(mk("p", null, "嗨，我是 Jeffrey，從台北來台中的揪可樂創辦人。"));
+  aboutBody.appendChild(mk("p", null, "就算是 i 人，也能揪在一起快樂。"));
   aboutBody.appendChild(mk("p", null, "這個網站記錄所有揪可樂的過程。"));
-  const aboutLink = mk("a", "bj-btn", "看最近的小聚 →");
-  aboutLink.href = "/#events";
-  aboutBody.appendChild(aboutLink);
+  const aboutBtns = mk("div", "bj-about-btns");
+  const eventsLink = mk("a", "bj-btn", "看最近的小聚 →");
+  eventsLink.href = "/#events";
+  const meLink = mk("a", "bj-btn bj-btn-ghost", "關於我");
+  meLink.href = "/#founder";
+  aboutBtns.append(eventsLink, meLink);
+  aboutBody.appendChild(aboutBtns);
   about.appendChild(aboutBody);
 
   const nextBox = box("下一場小聚");

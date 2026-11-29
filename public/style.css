@@ -50,7 +50,7 @@ a { color: var(--fizz); }
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--cream-deep);
 }
-.nav-logo { font-size: 1.25rem; color: var(--cola); text-decoration: none; }
+.nav-logo { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.3rem; color: var(--cola); text-decoration: none; }
 .nav-sub {
   font-family: var(--font-body);
   font-size: 0.78rem;
@@ -1878,6 +1878,9 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
   font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em; padding: 0.5rem 1rem; border-radius: 2px;
 }
 .bj-btn:hover { background: var(--fizz-dark); }
+.bj-about-btns { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.bj-btn-ghost { background: transparent; color: var(--caramel); box-shadow: inset 0 0 0 1.5px var(--caramel); }
+.bj-btn-ghost:hover { background: var(--caramel); color: #fff; }
 
 /* 列表：一篇一段 */
 .bj-item { padding-bottom: 2.2rem; margin-bottom: 2.2rem; border-bottom: 1px solid var(--cream-deep); }
