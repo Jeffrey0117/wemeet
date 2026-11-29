@@ -2087,3 +2087,37 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
   .bj-banner { padding: 2.2rem 1rem 2rem; }
   .po-cover img { max-height: 280px; }
 }
+
+/* 全站選單（跟首頁同一個樣子；首頁那份在 home.css） */
+.hv-nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: #f6f1ea; border-bottom: 1px solid #ddd2c4;
+  padding: 0.7rem max(20px, calc((100% - 1140px) / 2));
+  font-family: "Noto Sans TC", sans-serif; color: #1f1410;
+}
+.hv-logo { display: flex; align-items: baseline; gap: 0.5rem; font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.2rem; text-decoration: none; letter-spacing: 0.06em; color: #1f1410; }
+.hv-logo img { width: 30px; height: 30px; border-radius: 50%; align-self: center; }
+.hv-logo-sub { font-family: "Noto Sans TC", sans-serif; font-weight: 500; font-size: 0.78rem; letter-spacing: 0.08em; color: #6b5a50; padding-left: 0.6rem; border-left: 1px solid #ddd2c4; }
+.hv-nav-links { display: flex; gap: 1.8rem; }
+.hv-nav-links a { text-decoration: none; font-weight: 500; font-size: 0.95rem; letter-spacing: 0.06em; color: #1f1410; }
+.hv-nav-links a:hover { color: #c1622f; }
+.hv-nav-right { display: flex; align-items: center; gap: 0.8rem; }
+.hv-nav .hv-pill { display: inline-block; background: #c1622f; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.08em; padding: 0.5rem 1.1rem; border-radius: 4px; }
+.hv-nav .hv-pill:hover { background: #a5521f; }
+@media (max-width: 900px) {
+  .hv-nav { flex-wrap: wrap; row-gap: 0.4rem; padding-bottom: 0.4rem; }
+  .hv-nav-links { order: 3; width: 100%; gap: 1.6rem; overflow-x: auto; scrollbar-width: none; padding: 0.25rem 0 0.2rem; white-space: nowrap; }
+  .hv-nav-links::-webkit-scrollbar { display: none; }
+  .hv-nav-links a { font-size: 0.88rem; letter-spacing: 0.02em; }
+}
+@media (max-width: 600px) {
+  .hv-nav-links { gap: 0.9rem; justify-content: space-between; }
+  .hv-logo-sub { display: none; }
+}
+
+.ft-brand { display: grid; gap: 0.9rem; justify-items: start; }
+.ft-tag { font-family: "Noto Serif TC", serif; font-weight: 900; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.35; margin: 1rem 0 0; color: #f6f1ea; }
+.ft-tag-sub { margin: 0; color: #e8ddd0; font-size: 0.98rem; }
+.ft-signup { display: inline-block; background: #c1622f; color: #fff !important; font-weight: 700; letter-spacing: 0.08em; padding: 0.75rem 1.5rem; border-radius: 4px; margin-top: 0.4rem; }
+.ft-signup:hover { background: #a5521f; }
