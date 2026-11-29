@@ -12,49 +12,6 @@
   const WEEK = ["日", "一", "二", "三", "四", "五", "六"];
   const currentSlug = (location.pathname.match(/^\/blog\/([a-z0-9-]+)/) || [])[1] || "";
 
-  /* 文章頁：側欄精簡、跟著捲（文字卡＋分類標籤）；最新文章改在文末「相關文章」 */
-  if (currentSlug) {
-    side.classList.add("bj-side--post");
-    const head = (text) => side.appendChild(mk("h2", "bj-side-h", text));
-    const card = (href, title, desc, tag) => {
-      const a = mk("a", "bj-card");
-      a.href = href;
-      a.appendChild(mk("b", null, title));
-      if (desc) a.appendChild(mk("p", null, desc));
-      if (tag) a.appendChild(mk("span", "bj-card-tag", tag));
-      return a;
-    };
-    head("一起來小聚");
-    const cards = mk("div", "bj-cards");
-    cards.appendChild(card("/", "Chill Club 揪可樂", "台中第一的質感小聚。一場 8 個人，一個人來也沒差。", "台中小聚"));
-    side.appendChild(cards);
-    fetch("/api/events")
-      .then((r) => r.json())
-      .then(({ events = [] }) => {
-        const next = events.find((e) => !e.past && e.status === "open");
-        if (!next) return;
-        const d = new Date(next.date + "T00:00:00");
-        const when = Number.isNaN(d.getTime()) ? next.date : `${d.getMonth() + 1}/${d.getDate()}（週${WEEK[d.getDay()]}）`;
-        cards.insertBefore(card("/e/" + encodeURIComponent(next.id), next.title, `${when}・${next.time || ""}`, "下一場小聚"), cards.firstChild);
-      })
-      .catch(() => {});
-    fetch("/api/posts")
-      .then((r) => r.json())
-      .then(({ posts = [] }) => {
-        const cats = [...new Set(posts.map((p) => p.category).filter(Boolean))];
-        if (!cats.length) return;
-        head("文章分類");
-        const pills = mk("div", "bj-pills");
-        cats.forEach((c) => {
-          const a = mk("a", null, c);
-          a.href = "/blog?c=" + encodeURIComponent(c);
-          pills.appendChild(a);
-        });
-        side.appendChild(pills);
-      })
-      .catch(() => {});
-    return;
-  }
 
   const box = (title) => {
     const wrap = mk("section", "bj-box");
@@ -65,13 +22,14 @@
 
   const about = box("關於揪可樂");
   const aboutBody = mk("div", "bj-about");
-  const logo = mk("img", "bj-about-logo");
-  logo.src = "/logo.png";
-  logo.alt = "Chill Club 揪可樂";
-  logo.loading = "lazy";
-  aboutBody.appendChild(logo);
-  aboutBody.appendChild(mk("p", null, "嗨，我是揪編 Jeffrey。在台中辦一場 8 個人左右的小聚：讀書會、英文聊天、創業小聚、桌遊吃飯。"));
-  aboutBody.appendChild(mk("p", null, "就算是 i 人，也能揪在一起快樂。"));
+  const avatar = mk("img", "bj-about-logo");
+  avatar.src = "/media/jeffrey.jpg?v=2";
+  avatar.alt = "Jeffrey";
+  avatar.loading = "lazy";
+  aboutBody.appendChild(avatar);
+  aboutBody.appendChild(mk("p", "bj-about-lead", "揪可樂，台中第一質感小聚。"));
+  aboutBody.appendChild(mk("p", null, "嗨，我是 Jeffrey，從台北來台中的揪可樂創辦人。就算是 i 人，也能揪在一起快樂。"));
+  aboutBody.appendChild(mk("p", null, "這個網站記錄所有揪可樂的過程。"));
   const aboutLink = mk("a", "bj-btn", "看最近的小聚 →");
   aboutLink.href = "/#events";
   aboutBody.appendChild(aboutLink);
@@ -133,4 +91,18 @@
 
   loadNext().catch(() => {});
   loadPosts().catch(() => {});
+
+  /* 跟著捲：側欄比畫面高時，捲到側欄底就停住（底部對齊畫面）；比畫面矮就貼在選單下面 */
+  const NAV = 84;
+  const pin = () => {
+    if (window.innerWidth <= 880) {
+      side.style.top = "";
+      return;
+    }
+    side.style.top = Math.min(NAV, window.innerHeight - side.offsetHeight - 24) + "px";
+  };
+  side.classList.add("bj-side--pin");
+  window.addEventListener("resize", pin);
+  new ResizeObserver(pin).observe(side);
+  pin();
 })();

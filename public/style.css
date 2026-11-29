@@ -1896,7 +1896,8 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
   background: var(--cream-deep); color: var(--cola-soft); text-align: center; padding: 0.7rem; margin-bottom: 1.1rem;
 }
 .bj-about { font-size: 0.92rem; line-height: 1.85; display: grid; gap: 0.7rem; justify-items: start; }
-.bj-about-logo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; justify-self: center; }
+.bj-about-lead { font-weight: 700; }
+.bj-about-logo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; justify-self: center; }
 .bj-next { display: grid; gap: 0.3rem; text-decoration: none; color: inherit; font-size: 0.9rem; border: 1px solid var(--cream-deep); padding: 1rem; }
 .bj-next b { font-size: 1rem; color: var(--cola); }
 .bj-next span { color: var(--cola-soft); }
@@ -1912,21 +1913,9 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .bj-cats a { color: var(--fizz); text-decoration: none; font-size: 0.92rem; }
 .bj-cats a:hover { text-decoration: underline; }
 
-/* 文章頁的側欄：跟著捲，文字卡＋分類標籤 */
-.bj-side--post { position: sticky; top: 84px; gap: 0; align-self: start; }
-.bj-side-h { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.3rem; margin: 0 0 1rem; color: var(--cola); }
-.bj-side-h ~ .bj-side-h { margin-top: 2.4rem; }
-.bj-cards { display: grid; gap: 1rem; }
-.bj-card { display: grid; gap: 0.5rem; padding: 1.2rem 1.3rem; border: 1px solid #d9cfc2; border-radius: 4px; text-decoration: none; color: var(--cola); }
-.bj-card:hover { border-color: #c1622f; }
-.bj-card b { font-size: 1.05rem; line-height: 1.45; }
-.bj-card p { font-size: 0.9rem; line-height: 1.6; margin: 0; }
-.bj-card-tag { font-size: 0.78rem; letter-spacing: 0.1em; color: var(--cola-soft); }
-.bj-card-tag::before { content: "▲"; color: #c1622f; font-size: 0.7rem; margin-right: 0.4rem; }
-.bj-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.bj-pills a { background: #ece4d8; color: var(--cola); text-decoration: none; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 999px; }
-.bj-pills a:hover { background: #e2d6c6; }
-@media (max-width: 880px) { .bj-side--post { position: static; } }
+/* 側欄跟著捲（top 由 blog-side.js 算） */
+.bj-side--pin { position: sticky; align-self: start; }
+@media (max-width: 880px) { .bj-side--pin { position: static; } }
 
 /* 文章頁 */
 .po-head { margin-bottom: 1.8rem; }
@@ -1958,14 +1947,16 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .ft { background: #2a1a14; color: #f6f1ea; padding: 4.4rem max(24px, calc((100% - 1140px) / 2)) 2.6rem; }
 .ft a { color: #f6f1ea; text-decoration: none; }
 .ft a:hover { color: #f0a77c; }
-.ft-top { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 2.4rem; align-items: start; }
+.ft-top { display: grid; grid-template-columns: 1fr 2fr; gap: 2.4rem; align-items: start; }
+.ft-right { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+.ft-news { max-width: 460px; }
 .ft-logo { display: inline-flex; align-items: center; gap: 0.7rem; font-family: "Noto Serif TC", serif; font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1; }
 .ft-logo img { width: clamp(44px, 6vw, 60px); height: auto; border-radius: 50%; }
 .ft-news-h { font-size: 1.45rem; font-weight: 700; margin: 0 0 0.6rem; }
 .ft-news p:not(.ft-news-h) { font-size: 1rem; line-height: 1.7; margin: 0; color: #e8ddd0; }
 .ft-join { justify-self: start; display: inline-block; background: #f0d6c4; color: #2a1a14 !important; font-weight: 700; padding: 0.75rem 1.8rem; border-radius: 999px; white-space: nowrap; }
 .ft-join:hover { background: #f6e3d6; }
-.ft-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 4.4rem; padding-left: calc((100% - 0px) * 0.3); }
+.ft-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 4.4rem; margin-left: calc((100% - 2.4rem) / 3 + 2.4rem); }
 .ft-h { font-weight: 700; font-size: 1.15rem; margin: 0 0 1rem; }
 .ft-cols a { display: block; margin-bottom: 0.85rem; font-size: 1rem; color: #e8ddd0; }
 .ft-bottom { display: flex; justify-content: space-between; align-items: end; gap: 1.6rem; flex-wrap: wrap; margin-top: 4.4rem; font-size: 0.95rem; color: #e8ddd0; }
@@ -1974,7 +1965,8 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .ft-follow a { font-size: 1.02rem; }
 @media (max-width: 900px) {
   .ft-top { grid-template-columns: 1fr; gap: 1.4rem; }
-  .ft-cols { padding-left: 0; grid-template-columns: repeat(2, 1fr); margin-top: 3rem; }
+  .ft-cols { margin-left: 0; grid-template-columns: repeat(2, 1fr); margin-top: 3rem; }
+  .ft-right { flex-direction: column; gap: 1.2rem; }
 }
 .po-cover { margin: 0 0 1.8rem; }
 .po-cover img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
@@ -2001,11 +1993,11 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 
 /* 文章裡的表格：最普通的那種，原本底色、黑字、細線 */
 .po-table { margin: 1.2rem 0 2.4rem; overflow-x: auto; }
-.po-table table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.6; color: #1f1410; }
+.po-table table { width: auto; margin: 0 auto; border-collapse: collapse; font-size: 0.95rem; line-height: 1.6; color: #1f1410; }
 .po-table th, .po-table td { text-align: left; padding: 0.6rem 0.8rem; border: 1px solid #1f1410; vertical-align: top; }
 .po-table th { font-weight: 700; }
 .po-table .num { text-align: right; white-space: nowrap; }
-.po-img img { width: 100%; display: block; }
+.po-img img { width: auto; max-width: min(100%, 600px); display: block; margin: 0 auto; }
 .po-img figcaption { text-align: center; font-size: 0.82rem; color: var(--cola-soft); margin-top: 0.5rem; }
 
 .po-gap { height: 1.8rem; }
@@ -2042,7 +2034,7 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .gift-dialog-actions { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
 
 /* 文章裡的筆記卡、筆記連結 */
-.po-body .po-gift { margin: 2rem 0 2.4rem; }
+.po-body .po-gift { max-width: 520px; margin: 2.4rem auto 2.8rem; border: 0; border-radius: 12px; background: #fffdf8; box-shadow: 0 1px 2px rgba(42, 26, 20, 0.08), 0 12px 32px rgba(42, 26, 20, 0.14); padding: 2rem 1.8rem 1.8rem; }
 .po-gift-link { color: #c1622f; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .po-gift-msg { font-size: 0.88rem; color: var(--cola-soft); margin: 0.6rem 0 0; }
 .po-gift-msg:empty { display: none; }
