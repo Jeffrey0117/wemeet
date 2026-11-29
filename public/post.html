@@ -61,13 +61,15 @@
   <dialog class="gift-dialog" id="gift-dialog">
     <button class="gift-x" type="button" data-gift-close aria-label="關閉">×</button>
     <div id="gd-ask">
-      <p class="po-gift-kicker">會員限定</p>
+      <p class="po-gift-kicker" id="gd-kicker">會員限定</p>
       <p class="gift-dialog-head" id="gd-title"></p>
+      <p class="gift-dialog-who" id="gd-who">登入就能領，沒有會員可以直接註冊</p>
       <div class="po-gift-lock" aria-hidden="true">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
-      <button class="btn btn-primary gift-cta btn-shine" id="gd-yes" type="button" autofocus>我要領取</button>
-      <button class="gift-skip" type="button" data-gift-close>不用了，謝謝</button>
+      <button class="btn btn-primary gift-cta btn-shine" id="gd-yes" type="button" autofocus>登入並領取</button>
+      <a class="btn btn-primary gift-cta" id="gd-inbox" href="/me#inbox" hidden>去信箱看</a>
+      <button class="gift-skip" id="gd-skip" type="button" data-gift-close>不用了，謝謝</button>
       <p class="po-gift-msg" id="gd-msg"></p>
     </div>
     <div id="gd-done" hidden>

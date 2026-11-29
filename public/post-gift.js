@@ -28,6 +28,7 @@
     const btn = mk("button", "btn btn-primary btn-shine shine-once", "我要領取");
     btn.type = "button";
     btn.setAttribute("data-gift-open", "");
+    btn.setAttribute("data-gift-card-btn", "");
     card.appendChild(btn);
     card.hidden = false;
     // 卡片捲進畫面時，按鈕上的光掃一次
@@ -46,6 +47,40 @@
   const done = document.getElementById("gd-done");
   const yes = document.getElementById("gd-yes");
   const msg = document.getElementById("gd-msg");
+  const kicker = document.getElementById("gd-kicker");
+  const who = document.getElementById("gd-who");
+  const inboxBtn = document.getElementById("gd-inbox");
+  const skip = document.getElementById("gd-skip");
+
+  /* 三種狀態：沒登入／已登入還沒領／已經領過 */
+  const state = { user: null, nickname: "", claimed: false };
+  const renderState = () => {
+    const claimed = Boolean(state.user && state.claimed);
+    kicker.textContent = claimed ? "已在你的信箱" : "會員限定";
+    if (!state.user) who.textContent = "登入就能領，沒有會員可以直接註冊";
+    else if (claimed) who.textContent = "你已經領過了，隨時可以去信箱下載";
+    else who.textContent = state.nickname ? `以 ${state.nickname} 的身分領取，會寄到你的會員信箱` : "會寄到你的會員信箱";
+    yes.textContent = state.user ? "我要領取" : "登入並領取";
+    yes.hidden = claimed;
+    inboxBtn.hidden = !claimed;
+    skip.hidden = claimed;
+    document.querySelectorAll("[data-gift-card-btn]").forEach((b) => {
+      b.textContent = claimed ? "已領取・去信箱看" : "我要領取";
+    });
+  };
+  const authed = (sdk, path) => fetch(path, { headers: { Authorization: "Bearer " + sdk.getToken() } }).then((r) => (r.ok ? r.json() : null));
+  const refreshState = async (sdk) => {
+    state.user = sdk && sdk.user ? sdk.user : null;
+    state.nickname = "";
+    state.claimed = false;
+    if (state.user) {
+      const [me, gifts] = await Promise.all([authed(sdk, "/api/me").catch(() => null), authed(sdk, "/api/me/gifts").catch(() => null)]);
+      state.nickname = (me && me.member && me.member.nickname) || "";
+      state.claimed = Boolean(gifts && (gifts.gifts || []).some((g) => g.slug === post.slug));
+    }
+    renderState();
+  };
+  renderState();
   document.getElementById("gd-title").textContent = post.giftTitle;
   document.getElementById("gd-done-text").textContent = `「${post.giftTitle}」放在會員中心的信箱，到那裡下載。`;
 
@@ -111,6 +146,8 @@
     const out = await res.json().catch(() => ({}));
     if (out.needLogin) return goLogin(sdk);
     if (!res.ok) throw new Error(out.error || "沒寄出去，再試一次");
+    state.claimed = true;
+    renderState();
     show("done");
   };
 
@@ -136,7 +173,9 @@
   // 先載好登入，按「我要領取」時不用等；為了領取去登入的人，登入完直接寄
   loadSdk().then((sdk) => {
     if (!sdk) return;
+    refreshState(sdk).catch(() => {});
     sdk.onAuthChange((user) => {
+      refreshState(sdk).catch(() => {});
       if (user && wantClaim) {
         wantClaim = false;
         claim(sdk).catch(fail);

@@ -2227,3 +2227,5 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-brand img { width: 64px; height: 64px; object-fit: contain; display: block; }
 .po-brand span { font-family: "Noto Sans TC", "Helvetica Neue", Arial, sans-serif; font-weight: 900; font-size: 0.82rem; letter-spacing: 0.14em; color: #1f1410; white-space: nowrap; }
 @media (max-width: 600px) { .po-brands { gap: 1.6rem 1rem; } .po-brand { width: 88px; } .po-brand img { width: 52px; height: 52px; } }
+.gift-dialog-who { color: var(--cola-soft); font-size: 0.9rem; margin: -0.6rem 0 1.2rem; }
+.gift-dialog [hidden] { display: none !important; }
