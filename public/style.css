@@ -1912,6 +1912,22 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .bj-cats a { color: var(--fizz); text-decoration: none; font-size: 0.92rem; }
 .bj-cats a:hover { text-decoration: underline; }
 
+/* 文章頁的側欄：跟著捲，文字卡＋分類標籤 */
+.bj-side--post { position: sticky; top: 84px; gap: 0; align-self: start; }
+.bj-side-h { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.3rem; margin: 0 0 1rem; color: var(--cola); }
+.bj-side-h ~ .bj-side-h { margin-top: 2.4rem; }
+.bj-cards { display: grid; gap: 1rem; }
+.bj-card { display: grid; gap: 0.5rem; padding: 1.2rem 1.3rem; border: 1px solid #d9cfc2; border-radius: 4px; text-decoration: none; color: var(--cola); }
+.bj-card:hover { border-color: #c1622f; }
+.bj-card b { font-size: 1.05rem; line-height: 1.45; }
+.bj-card p { font-size: 0.9rem; line-height: 1.6; margin: 0; }
+.bj-card-tag { font-size: 0.78rem; letter-spacing: 0.1em; color: var(--cola-soft); }
+.bj-card-tag::before { content: "▲"; color: #c1622f; font-size: 0.7rem; margin-right: 0.4rem; }
+.bj-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.bj-pills a { background: #ece4d8; color: var(--cola); text-decoration: none; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 999px; }
+.bj-pills a:hover { background: #e2d6c6; }
+@media (max-width: 880px) { .bj-side--post { position: static; } }
+
 /* 文章頁 */
 .po-head { margin-bottom: 1.8rem; }
 .po-head .bj-badge { display: inline-block; margin-bottom: 0.9rem; }
@@ -1925,34 +1941,40 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-author:hover { text-decoration: underline; }
 .po-byline-text span { color: var(--cola-soft); font-size: 0.86rem; }
 
-/* 文章結束：相關文章 */
-.po-more { margin: 3.4rem 0 0; padding: 2.6rem max(20px, calc((100% - 1140px) / 2)) 3.4rem; border-top: 1px solid var(--cream-deep); }
-.po-more-title { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: clamp(1.5rem, 3.4vw, 2rem); margin: 0 0 1.4rem; }
-.po-more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
-.po-more-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--cream-deep); text-decoration: none; color: inherit; transition: border-color 0.15s; }
+/* 文章結束：相關文章（換一個底色，跟文章分開） */
+.po-more { margin: 3.4rem 0 0; padding: 3.4rem max(20px, calc((100% - 1140px) / 2)) 4.2rem; background: #ede5d9; }
+.po-more-title { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.2rem); margin: 0 0 1.6rem; }
+.po-more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.po-more-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #ddd2c4; border-radius: 4px; overflow: hidden; text-decoration: none; color: inherit; transition: border-color 0.15s; }
 .po-more-card:hover { border-color: #c1622f; }
 .po-more-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-.po-more-body { padding: 1.1rem 1.2rem 1.3rem; }
-.po-more-name { font-weight: 700; font-size: 1.05rem; line-height: 1.5; margin: 0 0 0.5rem; }
-.po-more-meta { font-size: 0.84rem; color: var(--cola-soft); margin: 0; }
+.po-more-body { padding: 1.2rem 1.4rem 1.4rem; }
+.po-more-name { font-weight: 700; font-size: 1.08rem; line-height: 1.5; margin: 0 0 0.5rem; }
+.po-more-meta { font-size: 0.86rem; color: var(--cola-soft); margin: 0; }
 @media (max-width: 900px) { .po-more-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .po-more-grid { grid-template-columns: 1fr; } }
 
-/* 頁尾：左邊 logo，右邊分欄連結，下面版權＋追蹤 */
-.ft { border-top: 1px solid var(--cream-deep); padding: 3rem max(20px, calc((100% - 1140px) / 2)) 2.2rem; color: var(--cola); }
-.ft-top { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
-.ft-logo { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.35rem; font-weight: 700; color: var(--cola); text-decoration: none; align-self: start; }
-.ft-logo img { width: 34px; height: 34px; }
-.ft-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
-.ft-h { font-weight: 700; margin: 0 0 0.8rem; }
-.ft-cols a { display: block; color: var(--cola-soft); text-decoration: none; margin-bottom: 0.55rem; font-size: 0.94rem; }
-.ft-cols a:hover, .ft-follow a:hover { color: #c1622f; }
-.ft-bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2.6rem; padding-top: 1.2rem; border-top: 1px solid var(--cream-deep); font-size: 0.86rem; color: var(--cola-soft); }
+/* 頁尾：深色、大塊——左邊大 logo，右邊加入會員；下面四欄連結；最底版權＋追蹤 */
+.ft { background: #2a1a14; color: #f6f1ea; padding: 4.4rem max(24px, calc((100% - 1140px) / 2)) 2.6rem; }
+.ft a { color: #f6f1ea; text-decoration: none; }
+.ft a:hover { color: #f0a77c; }
+.ft-top { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 2.4rem; align-items: start; }
+.ft-logo { display: inline-flex; align-items: center; gap: 0.7rem; font-family: "Noto Serif TC", serif; font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1; }
+.ft-logo img { width: clamp(44px, 6vw, 60px); height: auto; border-radius: 50%; }
+.ft-news-h { font-size: 1.45rem; font-weight: 700; margin: 0 0 0.6rem; }
+.ft-news p:not(.ft-news-h) { font-size: 1rem; line-height: 1.7; margin: 0; color: #e8ddd0; }
+.ft-join { justify-self: start; display: inline-block; background: #f0d6c4; color: #2a1a14 !important; font-weight: 700; padding: 0.75rem 1.8rem; border-radius: 999px; white-space: nowrap; }
+.ft-join:hover { background: #f6e3d6; }
+.ft-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 4.4rem; padding-left: calc((100% - 0px) * 0.3); }
+.ft-h { font-weight: 700; font-size: 1.15rem; margin: 0 0 1rem; }
+.ft-cols a { display: block; margin-bottom: 0.85rem; font-size: 1rem; color: #e8ddd0; }
+.ft-bottom { display: flex; justify-content: space-between; align-items: end; gap: 1.6rem; flex-wrap: wrap; margin-top: 4.4rem; font-size: 0.95rem; color: #e8ddd0; }
 .ft-bottom p { margin: 0; }
-.ft-follow a { color: var(--cola); font-weight: 700; text-decoration: none; margin-left: 0.4rem; }
-@media (max-width: 700px) {
-  .ft-top { grid-template-columns: 1fr; }
-  .ft-cols { grid-template-columns: repeat(3, 1fr); }
+.ft-follow .ft-h { font-size: 1.4rem; margin-bottom: 0.6rem; }
+.ft-follow a { font-size: 1.02rem; }
+@media (max-width: 900px) {
+  .ft-top { grid-template-columns: 1fr; gap: 1.4rem; }
+  .ft-cols { padding-left: 0; grid-template-columns: repeat(2, 1fr); margin-top: 3rem; }
 }
 .po-cover { margin: 0 0 1.8rem; }
 .po-cover img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
@@ -1977,28 +1999,12 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-body a { color: var(--fizz); font-weight: 700; }
 .po-img { margin: 2.6rem 0 2.6rem; }
 
-/* 文章裡的表格 */
-.po-table { margin: 1.4rem 0 2.6rem; overflow-x: auto; background: #fff; border: 1px solid var(--cream-deep); padding: 0.4rem 1.2rem 0.6rem; }
-.po-table table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.55; }
-.po-table th { text-align: left; font-size: 0.78rem; letter-spacing: 0.08em; color: var(--cola-soft); font-weight: 700; padding: 0.8rem 0.9rem 0.6rem 0; border-bottom: 2px solid #1f1410; white-space: nowrap; }
-.po-table td { padding: 0.85rem 0.9rem 0.85rem 0; border-bottom: 1px solid #efe8de; vertical-align: top; }
-.po-table tr:last-child td { border-bottom: 0; }
-.po-table td:first-child { white-space: nowrap; font-weight: 700; }
-.po-table td:first-child strong { color: #c1622f; }
-.po-table .num { text-align: right; padding-right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.po-table td.num { font-weight: 900; font-size: 1.1rem; color: #c1622f; }
-/* 手機：每一列變成一小塊——名稱和數字一行，說明在下面 */
-@media (max-width: 600px) {
-  .po-table { padding: 0.2rem 1rem; }
-  .po-table thead { display: none; }
-  .po-table table, .po-table tbody { display: block; }
-  .po-table tr { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 0.8rem; padding: 0.9rem 0; border-bottom: 1px solid #efe8de; }
-  .po-table tr:last-child { border-bottom: 0; }
-  .po-table td { padding: 0; border: 0; }
-  .po-table td:first-child { grid-column: 1; grid-row: 1; font-size: 1rem; }
-  .po-table td.num { grid-column: 2; grid-row: 1; font-size: 1rem; }
-  .po-table td:not(:first-child):not(.num) { grid-column: 1 / -1; font-size: 0.86rem; color: var(--cola-soft); }
-}
+/* 文章裡的表格：最普通的那種，原本底色、黑字、細線 */
+.po-table { margin: 1.2rem 0 2.4rem; overflow-x: auto; }
+.po-table table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.6; color: #1f1410; }
+.po-table th, .po-table td { text-align: left; padding: 0.6rem 0.8rem; border: 1px solid #1f1410; vertical-align: top; }
+.po-table th { font-weight: 700; }
+.po-table .num { text-align: right; white-space: nowrap; }
 .po-img img { width: 100%; display: block; }
 .po-img figcaption { text-align: center; font-size: 0.82rem; color: var(--cola-soft); margin-top: 0.5rem; }
 
