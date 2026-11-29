@@ -869,8 +869,10 @@ const publicPosts = () =>
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 
 // /blog/{slug}：文章頁 — 注入專屬 OG 與文章資料
+// 「關於我」用同一個文章頁：網址代號 about 那篇，草稿也照樣顯示（草稿＝不進部落格列表）
+const ABOUT_SLUG = "about";
 const sendPostHtml = (req, res, slug) => {
-  const post = readJsonFile(POSTS_PATH, []).find((p) => p.slug === slug && p.published);
+  const post = readJsonFile(POSTS_PATH, []).find((p) => p.slug === slug && (p.published || slug === ABOUT_SLUG));
   const file = path.join(PUBLIC_DIR, "post.html");
   if (!post || !fs.existsSync(file)) {
     res.writeHead(302, { Location: "/blog" });
@@ -882,7 +884,7 @@ const sendPostHtml = (req, res, slug) => {
   const img = post.cover
     ? (post.cover.startsWith("http") ? post.cover : "https://wemeet.pipee.tw" + post.cover)
     : "https://wemeet.pipee.tw/og.png";
-  const pageUrl = "https://wemeet.pipee.tw/blog/" + encodeURIComponent(post.slug);
+  const pageUrl = post.slug === ABOUT_SLUG ? "https://wemeet.pipee.tw/about" : "https://wemeet.pipee.tw/blog/" + encodeURIComponent(post.slug);
   html = html
     .replace(/<title>[^<]*<\/title>/, () => `<title>${escHtml(post.title)}｜Chill Club 揪可樂</title>`)
     .replace(/<meta name="description" content="[^"]*"/, () => `<meta name="description" content="${escHtml(desc)}"`)
@@ -1636,7 +1638,7 @@ const handleRequest = (req, res) => {
     return;
   }
   if (pathname === "/about" || pathname === "/about/") {
-    sendFile(res, path.join(PUBLIC_DIR, "about.html"));
+    sendPostHtml(req, res, ABOUT_SLUG);
     return;
   }
   const mBlog = pathname.match(/^\/blog\/([a-z0-9-]{1,80})$/);

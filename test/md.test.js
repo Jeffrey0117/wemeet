@@ -29,6 +29,10 @@ test("| 表格 |：第一列是表頭、第二列 --- 分隔，格子裡可以�
   );
 });
 
+test("[[Quickky]] 一行＝放 Quickky 卡的位置（內容由 post-quickky.js 填）", () => {
+  assert.strictEqual(renderMd("看完整的我\n\n[[Quickky]]"), '<p>看完整的我</p><div class="po-qk" data-quickky hidden></div>');
+});
+
 test("開頭、結尾的空行不留空白", () => {
   assert.strictEqual(renderMd("\n\n\n一\n\n\n"), "<p>一</p>");
 });

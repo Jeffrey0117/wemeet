@@ -70,6 +70,12 @@ const renderMd = (src) => {
     }
     flushTable();
     // [[筆記]]：文章裡的筆記卡（post-gift.js 填內容；沒筆記的文章就不顯示）
+    // [[Quickky]]：放 Quickky 卡（會員解鎖，post-quickky.js 接手）
+    if (line === "[[Quickky]]") {
+      flushAll();
+      out.push('<div class="po-qk" data-quickky hidden></div>');
+      return;
+    }
     if (line === "[[筆記]]") {
       flushAll();
       out.push('<div class="po-gift" data-gift-card hidden></div>');
