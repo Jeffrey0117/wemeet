@@ -227,6 +227,7 @@
           <span class="muted">切換天數會同步「數據總覽」的統計</span>
         </div>
       </div>
+      <div class="card"><h2>各頁停留（真的在看的秒數，中位數）</h2><div class="table-scroll" id="tr-pages"></div></div>
       <div class="card"><h2>每日瀏覽</h2><div class="table-scroll" id="tr-daily"></div></div>
       <div class="card"><h2>流量來源</h2><div class="table-scroll" id="tr-referrers"></div></div>
       <div class="card"><h2>CTA 點擊</h2><div class="table-scroll" id="tr-ctas"></div></div>
@@ -964,15 +965,16 @@ const loadStats = async () => {
       tiles.appendChild(div);
     };
     tile("瀏覽次數", d.views || 0);
-    tile("不重複訪客", d.sessions || 0);
-    tile("平均停留", (d.avgDwellSeconds || 0) + " 秒");
+    tile("不重複訪客", d.visitors || d.sessions || 0);
+    tile("回訪訪客", d.returningVisitors || 0);
+    tile("停留中位數", d.engagedSessions ? (d.medianEngagedSeconds || 0) + " 秒" : "累積中");
     tile("平均滑動深度", (d.avgMaxScroll || 0) + "%");
     if (d.devices && (d.devices.mobile || d.devices.desktop)) {
       tile("手機訪客", d.devices.mobile || 0);
       tile("桌機訪客", d.devices.desktop || 0);
     }
     renderTraffic(d);
-    $("st-detail").textContent = "每日、來源、CTA、區塊與防濫用明細在左側「流量分析」分頁。";
+    $("st-detail").textContent = "停留從 11/29 起只算真的在看的秒數（放著不動不算），取中位數；開過後台的裝置不會被算進去。各頁停留、來源、CTA 在左側「流量分析」。";
     setMsg("st-msg", "", true);
   } catch (err) {
     setMsg("st-msg", err.message, false);
@@ -1001,6 +1003,8 @@ const fillTable = (id, headers, rows) => {
 };
 
 const renderTraffic = (d) => {
+  fillTable("tr-pages", ["頁面", "瀏覽", "訪客", "停留中位數"],
+    (d.pages || []).map((p) => [p.path || "/", p.views ?? 0, p.sessions ?? 0, (p.medianSeconds ?? 0) + " 秒"]));
   fillTable("tr-daily", ["日期", "瀏覽", "訪客"],
     (d.daily || []).slice().reverse().map((x) => [String(x.date || "").slice(5), x.views ?? 0, x.sessions ?? 0]));
   fillTable("tr-referrers", ["來源", "瀏覽"],
@@ -1156,6 +1160,7 @@ $("load-btn").addEventListener("click", async () => {
   try {
     const data = await api("/api/admin/overview");
     localStorage.setItem("wemeet_admin_token", token());
+    localStorage.setItem("adman_optout", "1");
     render(data);
     setMsg("auth-msg", "已載入 ✓", true);
   } catch (err) {
@@ -1347,6 +1352,8 @@ document.querySelector('[data-panel="p-blog"]').addEventListener("click", () => 
 });
 
 const saved = localStorage.getItem("wemeet_admin_token");
+// 站主的裝置不算進流量統計（AdMan 追蹤器看到這個就不記）
+if (saved) localStorage.setItem("adman_optout", "1");
 if (saved) {
   $("token").value = saved;
   $("load-btn").click();
