@@ -903,6 +903,11 @@ const sendSitemap = (res) => {
   res.end(sitemapXml(publicPosts()));
 };
 
+// 人氣統計（src/hits.js）
+const { addHit, countsOf } = require("./src/hits");
+const HITS_PATH = path.join(DATA_DIR, "hits.json");
+const hitSeen = new Map();
+
 // 關於我：網址放 .env 的 ABOUT_QUICKKY_URL（例：Quickky 個人頁網址）
 const { createAbout } = require("./src/about");
 const aboutPage = createAbout({ quickkyUrl: ENV.ABOUT_QUICKKY_URL || "" });
@@ -1571,6 +1576,22 @@ const handleRequest = (req, res) => {
     return;
   }
   // 首頁 Chill 友牆：opt-in 且有連卡的會員，只露暱稱/自介/卡片
+  // 人氣統計（部落格側欄，學無名）：POST 算一次造訪（同一個 IP 30 分鐘內只算一次），GET 只看
+  if (pathname === "/api/hits" && (req.method === "GET" || req.method === "POST")) {
+    const day = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
+    const state = readJsonFile(HITS_PATH, { total: 0, days: {} });
+    const ip = clientIp(req);
+    const fresh = req.method === "POST" && !(hitSeen.get(ip) > Date.now() - 30 * 60 * 1000);
+    if (!fresh) {
+      sendJson(res, 200, countsOf(state, day));
+      return;
+    }
+    hitSeen.set(ip, Date.now());
+    if (hitSeen.size > 5000) hitSeen.clear();
+    const next = addHit(state, day);
+    writeJsonAtomic(HITS_PATH, next, () => sendJson(res, 200, countsOf(next, day)));
+    return;
+  }
   if (req.method === "GET" && pathname === "/api/wall") {
     const members = Object.values(readJsonFile(MEMBERS_PATH, {}))
       .filter((m) => m.showOnWall === true && m.quickkyUrl)

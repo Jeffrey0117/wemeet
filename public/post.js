@@ -91,3 +91,9 @@ if (window.__POST__) {
 } else {
   location.href = "/blog";
 }
+
+/* [[揭密]] 的表格：點一列，那一列的答案打開 */
+document.addEventListener("click", (e) => {
+  const row = e.target.closest && e.target.closest(".po-table--reveal tbody tr");
+  if (row) row.classList.add("is-revealed");
+});

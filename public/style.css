@@ -2178,3 +2178,30 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-body a.po-app b { color: var(--cola); font-weight: 700; }
 .po-body a.po-app:hover b { color: #c1622f; }
 .po-body a.po-app .po-app-text span { font-weight: 400; color: var(--cola-soft); }
+
+/* [[揭密]] 的表格：最後一欄糊掉，點那一列才看得到 */
+.po-reveal-hint { text-align: center; font-size: 0.82rem; letter-spacing: 0.12em; color: #c1622f; font-weight: 700; margin: 0.4rem 0 0.4rem; }
+.po-table--reveal tbody tr { cursor: pointer; }
+.po-table--reveal tbody td:last-child { filter: blur(6px); user-select: none; transition: filter 0.35s ease; }
+.po-table--reveal tbody tr:hover td:last-child { filter: blur(4px); }
+.po-table--reveal tbody tr.is-revealed td:last-child { filter: none; user-select: auto; }
+
+/* 側欄・學無名小站：背景音樂、人氣統計、誰來我家 */
+.wr-player { display: flex; align-items: center; gap: 0.7rem; border: 1px solid var(--cream-deep); background: #fffdf8; padding: 0.55rem 0.7rem; }
+.wr-play { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--caramel); color: #fff; font-size: 0.8rem; cursor: pointer; }
+.wr-play:hover { background: var(--fizz-dark); }
+.wr-play:disabled { opacity: 0.6; cursor: wait; }
+.wr-marquee { flex: 1; overflow: hidden; white-space: nowrap; font-size: 0.86rem; color: var(--cola); }
+.wr-marquee span { display: inline-block; padding-left: 100%; animation: wr-scroll 14s linear infinite; animation-play-state: paused; }
+.wr-player.is-playing .wr-marquee span { animation-play-state: running; }
+@keyframes wr-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.wr-yt { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.wr-stats { display: grid; gap: 0.4rem; font-size: 0.92rem; }
+.wr-stats p { display: flex; justify-content: space-between; align-items: baseline; margin: 0; padding: 0.35rem 0.2rem; border-bottom: 1px dashed var(--cream-deep); }
+.wr-stats b { font-size: 1.15rem; color: var(--caramel); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.wr-faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem 0.5rem; }
+.wr-face { display: grid; justify-items: center; gap: 0.25rem; text-decoration: none; color: var(--cola-soft); font-size: 0.72rem; }
+.wr-face img { width: 52px; height: 52px; object-fit: cover; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--cream-deep); }
+.wr-face span { max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wr-face:hover span { color: var(--caramel); }
+@media (prefers-reduced-motion: reduce) { .wr-marquee span { animation: none; padding-left: 0; } }

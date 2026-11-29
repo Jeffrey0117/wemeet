@@ -29,6 +29,7 @@ const renderMd = (src) => {
   };
   // 表格：| a | b | 一列一行；第二列 |---|---:| 是分隔（:結尾＝靠右，給數字用）
   let table = null;
+  let reveal = false; // 前一行寫了 [[揭密]]：下一個表格最後一欄糊掉，點了才看得到
   const cells = (row) => row.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
   const flushTable = () => {
     if (!table) return;
@@ -36,12 +37,14 @@ const renderMd = (src) => {
     const right = sep && /^\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?$/.test(sep) ? cells(sep).map((c) => c.endsWith(":")) : [];
     const body = sep && right.length ? rows : [sep, ...rows].filter(Boolean);
     const cell = (tag, c, i) => `<${tag}${right[i] ? ' class="num"' : ""}>${inline(c)}</${tag}>`;
+    if (reveal) out.push('<p class="po-reveal-hint">點一下格子揭密</p>');
     out.push(
-      '<div class="po-table"><table><thead><tr>' + cells(head).map((c, i) => cell("th", c, i)).join("") + "</tr></thead><tbody>" +
+      `<div class="po-table${reveal ? " po-table--reveal" : ""}"><table><thead><tr>` + cells(head).map((c, i) => cell("th", c, i)).join("") + "</tr></thead><tbody>" +
         body.map((r) => "<tr>" + cells(r).map((c, i) => cell("td", c, i)).join("") + "</tr>").join("") +
         "</tbody></table></div>"
     );
     table = null;
+    reveal = false;
   };
   const flushAll = () => {
     flushPara();
@@ -70,6 +73,11 @@ const renderMd = (src) => {
     }
     flushTable();
     // [[筆記]]：文章裡的筆記卡（post-gift.js 填內容；沒筆記的文章就不顯示）
+    if (line === "[[揭密]]") {
+      flushAll();
+      reveal = true;
+      return;
+    }
     // [[作品]]：作品清單（logo＋名字＋一句話，post-apps.js 接手）
     if (line === "[[作品]]") {
       flushAll();

@@ -40,6 +40,113 @@
   aboutBody.appendChild(aboutBtns);
   about.appendChild(aboutBody);
 
+  /* ---------- 學無名小站：背景音樂、人氣統計、誰來我家 ---------- */
+  const SONG = { id: "m7d4HgGp30s", title: "頑童MJ116【速命道 Red Line】" };
+
+  const music = box("背景音樂");
+  const player = mk("div", "wr-player");
+  const playBtn = mk("button", "wr-play", "▶");
+  playBtn.type = "button";
+  playBtn.setAttribute("aria-label", "播放");
+  const marquee = mk("div", "wr-marquee");
+  marquee.appendChild(mk("span", null, `♪ ${SONG.title}　　♪ ${SONG.title}　　`));
+  player.append(playBtn, marquee);
+  const ytHost = mk("div", "wr-yt");
+  ytHost.id = "wr-yt";
+  music.append(player, ytHost);
+
+  let yt = null;
+  let playing = false;
+  const setPlaying = (on) => {
+    playing = on;
+    playBtn.textContent = on ? "❚❚" : "▶";
+    playBtn.setAttribute("aria-label", on ? "暫停" : "播放");
+    player.classList.toggle("is-playing", on);
+  };
+  // 第一次按播放才載入 YouTube（不拖慢頁面，瀏覽器也不准沒按就放有聲音的）
+  const loadYt = () =>
+    new Promise((resolve) => {
+      if (window.YT && window.YT.Player) return resolve();
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (prev) prev();
+        resolve();
+      };
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    });
+  playBtn.addEventListener("click", async () => {
+    if (yt) {
+      if (playing) yt.pauseVideo();
+      else yt.playVideo();
+      return;
+    }
+    playBtn.disabled = true;
+    await loadYt();
+    yt = new window.YT.Player("wr-yt", {
+      width: 1,
+      height: 1,
+      videoId: SONG.id,
+      playerVars: { autoplay: 1, loop: 1, playlist: SONG.id, playsinline: 1 },
+      events: {
+        onReady: (e) => {
+          playBtn.disabled = false;
+          e.target.playVideo();
+        },
+        onStateChange: (e) => setPlaying(e.data === 1),
+      },
+    });
+  });
+
+  const stats = box("人氣統計");
+  const statsBody = mk("div", "wr-stats");
+  const todayNum = mk("b", null, "—");
+  const totalNum = mk("b", null, "—");
+  const statLine = (label, num) => {
+    const p = mk("p");
+    p.append(mk("span", null, label), num);
+    return p;
+  };
+  statsBody.append(statLine("今日人氣", todayNum), statLine("累積人氣", totalNum));
+  stats.appendChild(statsBody);
+  // 同一次瀏覽只算一次（換頁不重算）
+  const counted = sessionStorage.getItem("wemeet_hit") === "1";
+  fetch("/api/hits", counted ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (!d) return;
+      sessionStorage.setItem("wemeet_hit", "1");
+      todayNum.textContent = Number(d.today).toLocaleString();
+      totalNum.textContent = Number(d.total).toLocaleString();
+    })
+    .catch(() => {});
+
+  const visitors = box("誰來我家");
+  visitors.hidden = true;
+  const faces = mk("div", "wr-faces");
+  visitors.appendChild(faces);
+  fetch("/api/wall")
+    .then((r) => r.json())
+    .then(({ wall = [] }) => {
+      const list = wall.filter((m) => m.avatarUrl).slice(0, 12);
+      list.forEach((m) => {
+        const a = mk("a", "wr-face");
+        a.href = m.quickkyUrl;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.title = m.nickname || "";
+        const img = mk("img");
+        img.src = m.avatarUrl;
+        img.alt = m.nickname || "";
+        img.loading = "lazy";
+        a.append(img, mk("span", null, m.nickname || ""));
+        faces.appendChild(a);
+      });
+      visitors.hidden = !list.length;
+    })
+    .catch(() => {});
+
   const nextBox = box("下一場小聚");
   nextBox.hidden = true;
   const latestBox = box("最新文章");

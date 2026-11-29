@@ -37,6 +37,15 @@ test("[[作品]] 一行＝作品清單的位置（內容由 post-apps.js 填）"
   assert.strictEqual(renderMd("[[作品]]"), '<div class="po-apps" data-apps hidden></div>');
 });
 
+test("[[揭密]] 放在表格前一行：表格最後一欄糊掉，點了才看得到", () => {
+  assert.strictEqual(
+    renderMd("[[揭密]]\n| 數字 | 是什麼 |\n|---|---|\n| 11.5 萬 | IG 粉絲 |"),
+    '<p class="po-reveal-hint">點一下格子揭密</p><div class="po-table po-table--reveal"><table><thead><tr><th>數字</th><th>是什麼</th></tr></thead>' +
+      "<tbody><tr><td>11.5 萬</td><td>IG 粉絲</td></tr></tbody></table></div>"
+  );
+  assert.ok(!renderMd("| a |\n|---|\n| b |").includes("reveal"));
+});
+
 test("開頭、結尾的空行不留空白", () => {
   assert.strictEqual(renderMd("\n\n\n一\n\n\n"), "<p>一</p>");
 });
