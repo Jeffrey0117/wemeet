@@ -1940,6 +1940,14 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-img img { width: 100%; display: block; }
 .po-img figcaption { text-align: center; font-size: 0.82rem; color: var(--cola-soft); margin-top: 0.5rem; }
 
+/* 文末：會員免費領 */
+.po-gift { margin-top: 2.6rem; border: 1px solid var(--cream-deep); background: #fffdf8; padding: 1.4rem 1.5rem; }
+.po-gift-kicker { font-size: 0.8rem; letter-spacing: 0.14em; color: #c1622f; font-weight: 700; margin: 0 0 0.3rem; }
+.po-gift-title { font-size: 1.15rem; font-weight: 700; margin: 0 0 1rem; }
+.po-gift-msg { font-size: 0.88rem; color: var(--cola-soft); margin: 0.6rem 0 0; }
+.po-gift-msg:empty { display: none; }
+.po-gift-body { border-top: 1px solid var(--cream-deep); margin-top: 0.4rem; padding-top: 1rem; }
+
 /* 文末：下一場小聚 */
 .po-next { margin-top: 2.6rem; }
 .po-next-kicker {

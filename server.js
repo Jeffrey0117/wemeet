@@ -5,6 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { fillPostHtml, sitemapXml } = require("./src/post-page");
+const { cleanGift, withoutGift, createGiftRoute } = require("./src/post-gift");
 
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -864,7 +865,7 @@ const requireAdmin = (req, res) => {
 const publicPosts = () =>
   readJsonFile(POSTS_PATH, [])
     .filter((p) => p.published)
-    .map(({ md, ...meta }) => meta)
+    .map(({ md, giftMd, ...meta }) => meta)
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 
 // /blog/{slug}：文章頁 — 注入專屬 OG 與文章資料
@@ -889,7 +890,7 @@ const sendPostHtml = (req, res, slug) => {
     .replace(/<meta property="og:description" content="[^"]*"/, () => `<meta property="og:description" content="${escHtml(desc)}"`)
     .replace(/<meta property="og:image" content="[^"]*"/, () => `<meta property="og:image" content="${escHtml(img)}"`)
     .replace(/<meta property="og:url" content="[^"]*"/, () => `<meta property="og:url" content="${escHtml(pageUrl)}"`)
-    .replace("window.__POST__ = null", () => "window.__POST__ = " + JSON.stringify(post).replace(/</g, "\\u003c"));
+    .replace("window.__POST__ = null", () => "window.__POST__ = " + JSON.stringify(withoutGift(post)).replace(/</g, "\\u003c"));
   html = fillPostHtml(html, post, { pageUrl, desc });
   res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
   res.end(html);
@@ -899,6 +900,9 @@ const sendSitemap = (res) => {
   res.writeHead(200, { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" });
   res.end(sitemapXml(publicPosts()));
 };
+
+// 文章的「登入會員就能領」（邏輯在 src/post-gift.js）
+const postGift = createGiftRoute({ readPosts: () => readJsonFile(POSTS_PATH, []), getUser: lmuUser, sendJson });
 
 /* ---------- 揪可樂信箱（邏輯在 src/mailbox.js） ---------- */
 
@@ -954,6 +958,7 @@ const handleAdmin = (req, res, pathname) => {
         cover: cleanStr(p.cover, 300),
         excerpt: cleanStr(p.excerpt, 300),
         md: String(p.md == null ? "" : p.md).slice(0, 60000),
+        ...cleanGift(p),
         published: p.published === true,
         createdAt: (existing && existing.createdAt) || new Date().toISOString(),
         updatedAt: new Date().toISOString(),
@@ -1389,6 +1394,7 @@ const handleRequest = (req, res) => {
     handleAttendees(res, mAtt[1]);
     return;
   }
+  if (postGift(req, res, pathname)) return;
   if (req.method === "GET" && pathname === "/api/posts") {
     sendJson(res, 200, { posts: publicPosts() });
     return;

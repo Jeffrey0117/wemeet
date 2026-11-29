@@ -290,6 +290,8 @@
           </div>
           <input type="text" id="po-excerpt" maxlength="300" placeholder="摘要（列表與分享卡用，一兩句）" style="padding:0.5rem 0.7rem; border:1.5px solid #f3e7d3; border-radius:10px">
           <textarea id="po-md" spellcheck="false" placeholder="內文 markdown：## 標題、### 小標、**粗體**、- 列表、> 引用、![圖說](圖片網址)、[文字](連結)、--- 分隔線"></textarea>
+          <input type="text" id="po-gift-title" maxlength="60" placeholder="登入會員能領的東西：名稱（選填，例：網站停留時間檢查表）" style="padding:0.5rem 0.7rem; border:1.5px solid #f3e7d3; border-radius:10px">
+          <textarea id="po-gift-md" spellcheck="false" placeholder="登入會員能領的內容（markdown，跟內文同樣寫法；名稱和內容都填才會出現）" style="min-height:140px"></textarea>
           <div style="display:flex; gap:0.7rem; align-items:center; flex-wrap:wrap">
             <button class="btn" id="po-save-draft" type="button">存草稿</button>
             <button class="btn primary" id="po-publish" type="button">發佈</button>
@@ -1288,13 +1290,15 @@ const fillPostEditor = (p) => {
   $("po-cover").value = p.cover || "";
   $("po-excerpt").value = p.excerpt || "";
   $("po-md").value = p.md || "";
+  $("po-gift-title").value = p.giftTitle || "";
+  $("po-gift-md").value = p.giftMd || "";
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
 
 const resetPostEditor = () => {
   editingPostId = "";
   $("po-editor-title").textContent = "寫新文章";
-  ["po-title", "po-slug", "po-category", "po-cover", "po-excerpt", "po-md"].forEach((id) => { $(id).value = ""; });
+  ["po-title", "po-slug", "po-category", "po-cover", "po-excerpt", "po-md", "po-gift-title", "po-gift-md"].forEach((id) => { $(id).value = ""; });
 };
 
 const savePost = async (published) => {
@@ -1310,6 +1314,8 @@ const savePost = async (published) => {
     cover: $("po-cover").value.trim(),
     excerpt: $("po-excerpt").value.trim(),
     md: $("po-md").value,
+    giftTitle: $("po-gift-title").value.trim(),
+    giftMd: $("po-gift-md").value,
     published: published == null ? !!(existing && existing.published) : published,
   };
   try {
