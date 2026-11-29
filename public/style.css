@@ -2160,3 +2160,17 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-qk-lock-text { font-weight: 700; margin: 0 0 0.6rem; }
 .po-qk-lock .btn { border-radius: 4px; padding: 0.8rem 2rem; }
 .po-qk-lock .po-gift-kicker { margin-bottom: 0.2rem; }
+
+/* 文章裡的作品清單：兩欄，logo＋名字＋一句話 */
+.po-body .po-apps { margin: 1.4rem 0 2.6rem; }
+.po-apps-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; border-top: 1px solid var(--cream-deep); }
+.po-app { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.9rem 0; border-bottom: 1px solid var(--cream-deep); text-decoration: none; color: var(--cola); }
+.po-app:hover b { color: #c1622f; }
+.po-app-icon { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 10px; background: #fffdf8; border: 1px solid var(--cream-deep); display: grid; place-items: center; overflow: hidden; }
+.po-app-icon img { width: 34px; height: 34px; object-fit: contain; display: block; }
+.po-app-text { display: grid; gap: 0.15rem; min-width: 0; }
+.po-app-text b { font-size: 1rem; line-height: 1.4; }
+.po-app-text span { font-size: 0.86rem; line-height: 1.55; color: var(--cola-soft); }
+.po-body a.po-apps-more { display: inline-block; margin-top: 1rem; color: #c1622f; font-weight: 700; text-decoration: none; }
+.po-body a.po-apps-more:hover { text-decoration: underline; }
+@media (max-width: 600px) { .po-apps-grid { grid-template-columns: 1fr; } }

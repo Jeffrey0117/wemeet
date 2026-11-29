@@ -33,6 +33,10 @@ test("[[Quickky]] 一行＝放 Quickky 卡的位置（內容由 post-quickky.js 
   assert.strictEqual(renderMd("看完整的我\n\n[[Quickky]]"), '<p>看完整的我</p><div class="po-qk" data-quickky hidden></div>');
 });
 
+test("[[作品]] 一行＝作品清單的位置（內容由 post-apps.js 填）", () => {
+  assert.strictEqual(renderMd("[[作品]]"), '<div class="po-apps" data-apps hidden></div>');
+});
+
 test("開頭、結尾的空行不留空白", () => {
   assert.strictEqual(renderMd("\n\n\n一\n\n\n"), "<p>一</p>");
 });
