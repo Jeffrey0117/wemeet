@@ -6,7 +6,15 @@
   const btn = document.getElementById("po-gift-btn");
   const msg = document.getElementById("po-gift-msg");
   const body = document.getElementById("po-gift-body");
+  const outline = document.getElementById("po-gift-outline");
+  const lock = document.getElementById("po-gift-lock");
   document.getElementById("po-gift-title").textContent = post.giftTitle;
+  (post.giftOutline || []).forEach((h) => {
+    const li = document.createElement("li");
+    li.textContent = h;
+    outline.appendChild(li);
+  });
+  outline.hidden = !outline.children.length;
   box.hidden = false;
 
   let sdkPromise = null;
@@ -44,11 +52,14 @@
     body.innerHTML = renderMd(out.md || "");
     body.hidden = false;
     btn.hidden = true;
+    lock.hidden = true;
+    outline.hidden = true;
+    box.classList.add("is-open");
     msg.textContent = "";
   };
 
   const showUser = (user) => {
-    btn.textContent = user ? "領取" : "登入就能領";
+    btn.textContent = user ? "打開" : "登入，免費領取";
   };
 
   btn.addEventListener("click", async () => {

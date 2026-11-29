@@ -1941,9 +1941,20 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-img figcaption { text-align: center; font-size: 0.82rem; color: var(--cola-soft); margin-top: 0.5rem; }
 
 /* 文末：會員免費領 */
-.po-gift { margin-top: 2.6rem; border: 1px solid var(--cream-deep); background: #fffdf8; padding: 1.4rem 1.5rem; }
-.po-gift-kicker { font-size: 0.8rem; letter-spacing: 0.14em; color: #c1622f; font-weight: 700; margin: 0 0 0.3rem; }
-.po-gift-title { font-size: 1.15rem; font-weight: 700; margin: 0 0 1rem; }
+.po-gift { margin-top: 3rem; border: 1px solid #1f1410; background: #fffdf8; padding: 2rem 1.8rem 1.8rem; text-align: center; }
+.po-gift.is-open { text-align: left; }
+.po-gift-kicker { display: inline-block; font-size: 0.75rem; letter-spacing: 0.2em; color: #c1622f; font-weight: 700; border: 1px solid #c1622f; padding: 0.2rem 0.7rem; margin: 0 0 1rem; }
+.po-gift-title { font-family: "Noto Serif TC", serif; font-size: clamp(1.3rem, 3.4vw, 1.65rem); font-weight: 700; line-height: 1.4; margin: 0 0 0.5rem; }
+.po-gift-lead { font-size: 0.92rem; color: var(--cola-soft); margin: 0 0 1.4rem; }
+.po-gift-outline { list-style: none; margin: 0 auto 1.2rem; padding: 0; max-width: 420px; text-align: left; border-top: 1px solid var(--cream-deep); }
+.po-gift-outline li { padding: 0.65rem 0.2rem; border-bottom: 1px solid var(--cream-deep); font-weight: 500; }
+.po-gift-lock { position: relative; max-width: 420px; margin: 0 auto 1.4rem; display: grid; gap: 0.55rem; padding: 0.4rem 0; }
+.po-gift-lock i { display: block; height: 0.7rem; border-radius: 3px; background: #e8dfd3; filter: blur(2px); }
+.po-gift-lock i:nth-child(2n) { width: 82%; }
+.po-gift-lock i:nth-child(3n) { width: 64%; }
+.po-gift-lock b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.85rem; letter-spacing: 0.14em; color: #1f1410; }
+.po-gift-lock b { text-shadow: 0 0 8px #fffdf8, 0 0 8px #fffdf8; }
+.po-gift .btn { border-radius: 4px; padding: 0.8rem 2rem; }
 .po-gift-msg { font-size: 0.88rem; color: var(--cola-soft); margin: 0.6rem 0 0; }
 .po-gift-msg:empty { display: none; }
 .po-gift-body { border-top: 1px solid var(--cream-deep); margin-top: 0.4rem; padding-top: 1rem; }

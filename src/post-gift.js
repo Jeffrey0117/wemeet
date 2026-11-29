@@ -11,8 +11,17 @@ const cleanGift = (p) => {
   return giftTitle && giftMd.trim() ? { giftTitle, giftMd } : { ...EMPTY };
 };
 
-// 公開的文章資料：拿掉禮物內容，只留標題（前端用來顯示「登入就能領」）
-const withoutGift = ({ giftMd, ...rest }) => rest;
+// 禮物的目錄：內容裡的 ## 大標，像課程大綱一樣先給人看
+const outlineOf = (md) =>
+  String(md || "")
+    .split(/\r?\n/)
+    .map((line) => line.trim().match(/^##\s+(.+)$/))
+    .filter(Boolean)
+    .map((m) => m[1].slice(0, 80))
+    .slice(0, 12);
+
+// 公開的文章資料：拿掉禮物內容，只留標題和目錄（前端用來顯示「登入就能領」）
+const withoutGift = ({ giftMd, ...rest }) => ({ ...rest, giftOutline: outlineOf(giftMd) });
 
 // GET /api/posts/{slug}/gift
 const createGiftRoute = ({ readPosts, getUser, sendJson }) => (req, res, pathname) => {

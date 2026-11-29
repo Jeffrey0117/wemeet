@@ -29,6 +29,14 @@ test("給大家看的文章不帶禮物內容，只留標題", () => {
   assert.strictEqual(JSON.stringify(pub).includes("第一條"), false);
 });
 
+test("公開的只有目錄（禮物裡的標題），沒有內文", () => {
+  const pub = withoutGift({ slug: "x", giftTitle: "入門包", giftMd: "## 01｜六個指標\n說明文字\n### 小標不算\n## 02｜檢查表\n- 秘密那條" });
+  assert.deepStrictEqual(pub.giftOutline, ["01｜六個指標", "02｜檢查表"]);
+  assert.strictEqual(JSON.stringify(pub).includes("秘密那條"), false);
+  assert.strictEqual(JSON.stringify(pub).includes("說明文字"), false);
+  assert.deepStrictEqual(withoutGift({ slug: "y" }).giftOutline, []);
+});
+
 test("沒登入：401 要登入，拿不到內容", () => {
   const res = fakeRes();
   assert.strictEqual(route(null)({ method: "GET" }, res, "/api/posts/dwell/gift"), true);
