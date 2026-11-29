@@ -1858,8 +1858,8 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .bj-banner-sub { font-size: 0.8rem; letter-spacing: 0.14em; margin-top: 0.7rem; opacity: 0.92; }
 
 .bj-wrap {
-  max-width: 1440px; margin: 0 auto; padding: 2.8rem clamp(1.2rem, 3vw, 2.4rem) 4rem;
-  display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(2.4rem, 4vw, 4.4rem); align-items: start;
+  max-width: 1140px; margin: 0 auto; padding: 2.8rem 1.4rem 4rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 3.4rem; align-items: start;
 }
 .bj-main { min-width: 0; }
 .bl-empty { text-align: center; color: var(--cola-soft); padding: 2rem 0; }
@@ -1881,7 +1881,7 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 
 /* 列表：一篇一段 */
 .bj-item { padding-bottom: 2.2rem; margin-bottom: 2.2rem; border-bottom: 1px solid var(--cream-deep); }
-.bj-item-title { font-family: var(--font-body); font-weight: 400; font-size: 1.3rem; line-height: 1.6; letter-spacing: 0.02em; margin-bottom: 0.8rem; }
+.bj-item-title { font-family: var(--font-body); font-weight: 900; font-size: 1.45rem; line-height: 1.5; letter-spacing: 0.02em; margin-bottom: 0.8rem; }
 .bj-item-title a { color: var(--cola); text-decoration: none; }
 .bj-item-title a:hover { color: var(--caramel); }
 .bj-item-cover { display: block; margin: 1.1rem 0; }
@@ -1931,7 +1931,7 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-byline-text span { color: var(--cola-soft); font-size: 0.86rem; }
 
 /* 文章結束：相關文章（換一個底色，跟文章分開） */
-.po-more { margin: 3.4rem 0 0; padding: 3.4rem max(clamp(1.2rem, 3vw, 2.4rem), calc((100% - 1440px) / 2 + 2.4rem)) 4.2rem; background: #ede5d9; }
+.po-more { margin: 3.4rem 0 0; padding: 3.4rem max(20px, calc((100% - 1140px) / 2 + 1.4rem)) 4.2rem; background: #ede5d9; }
 .po-more-title { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.2rem); margin: 0 0 1.6rem; }
 .po-more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
 .po-more-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #ddd2c4; border-radius: 4px; overflow: hidden; text-decoration: none; color: inherit; transition: border-color 0.15s; }
@@ -1944,7 +1944,7 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 @media (max-width: 600px) { .po-more-grid { grid-template-columns: 1fr; } }
 
 /* 頁尾：深色、大塊——左邊大 logo，右邊加入會員；下面四欄連結；最底版權＋追蹤 */
-.ft { background: #2a1a14; color: #f6f1ea; padding: 4.4rem max(24px, calc((100% - 1640px) / 2)) 2.6rem; }
+.ft { background: #2a1a14; color: #f6f1ea; padding: 4.4rem max(24px, calc((100% - 1320px) / 2)) 2.6rem; }
 .ft a { color: #f6f1ea; text-decoration: none; }
 .ft a:hover { color: #f0a77c; }
 .ft-top { display: grid; grid-template-columns: 1fr 2fr; gap: 2.4rem; align-items: start; }
@@ -1961,8 +1961,9 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .ft-cols a { display: block; margin-bottom: 0.85rem; font-size: 1rem; color: #e8ddd0; }
 .ft-bottom { display: flex; justify-content: space-between; align-items: end; gap: 1.6rem; flex-wrap: wrap; margin-top: 4.4rem; font-size: 0.95rem; color: #e8ddd0; }
 .ft-bottom p { margin: 0; }
-.ft-follow .ft-h { font-size: 1.4rem; margin-bottom: 0.6rem; }
-.ft-follow a { font-size: 1.02rem; }
+.ft-follow .ft-h { font-size: 1.4rem; margin-bottom: 0.7rem; }
+.ft-social { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
+.ft-social a, .ft-social span { font-size: 1.02rem; color: #f6f1ea; }
 @media (max-width: 900px) {
   .ft-top { grid-template-columns: 1fr; gap: 1.4rem; }
   .ft-cols { margin-left: 0; grid-template-columns: repeat(2, 1fr); margin-top: 3rem; }
