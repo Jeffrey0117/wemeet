@@ -315,3 +315,16 @@ h2 {
 .ft-tag-sub { margin: 0; color: #e8ddd0; font-size: 0.98rem; }
 .ft-signup { display: inline-block; background: #c1622f; color: #fff !important; font-weight: 700; letter-spacing: 0.08em; padding: 0.75rem 1.5rem; border-radius: 4px; margin-top: 0.4rem; }
 .ft-signup:hover { background: #a5521f; }
+
+/* 頁尾排法：左欄（logo＋台中很大）直立一整條；右邊上面加入會員、下面四欄連結，不留空白 */
+.ft { display: grid; grid-template-columns: 1fr 2fr; column-gap: 2.4rem; }
+.ft-top { display: contents; }
+.ft-brand { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+.ft-right { grid-column: 2; grid-row: 1; }
+.ft .ft-cols { grid-column: 2; grid-row: 2; margin-left: 0; margin-top: 3.2rem; }
+.ft-bottom { grid-column: 1 / -1; grid-row: 3; }
+@media (max-width: 900px) {
+  .ft { grid-template-columns: 1fr; }
+  .ft-brand, .ft-right, .ft .ft-cols, .ft-bottom { grid-column: 1; grid-row: auto; }
+  .ft-right { margin-top: 2.4rem; }
+}
