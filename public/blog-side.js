@@ -48,7 +48,9 @@
   const player = mk("div", "wr-player");
   const lcd = mk("div", "wr-lcd");
   const marquee = mk("div", "wr-marquee");
-  marquee.appendChild(mk("span", null, `♪ ${SONG.title}　　♪ ${SONG.title}　　`));
+  // 沒播放：歌名定住＋（未播放）；播放中：跑馬燈
+  marquee.appendChild(mk("span", "wr-idle", `♪ ${SONG.title}（未播放）`));
+  marquee.appendChild(mk("span", "wr-run", `♪ ${SONG.title}　　♪ ${SONG.title}　　`));
   lcd.appendChild(marquee);
   const controls = mk("div", "wr-controls");
   const playBtn = mk("button", "wr-play", "▶");
