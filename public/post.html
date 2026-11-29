@@ -50,25 +50,18 @@
     <div class="po-body" id="po-body"></div>
   </article>
 
-  <aside class="po-gift" id="po-gift" hidden>
-    <p class="po-gift-kicker">會員限定・不公開</p>
-    <p class="po-gift-title" id="po-gift-title"></p>
-    <ol class="po-gift-outline" id="po-gift-outline"></ol>
-    <div class="po-gift-lock" aria-hidden="true">
-      <i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <button class="btn btn-primary" id="po-gift-btn" type="button">我要下載</button>
-    <p class="po-gift-msg" id="po-gift-msg"></p>
-  </aside>
-
+  <!-- 文章筆記的彈窗：沒登入先給看標題＋馬賽克，登入後寄到信箱 -->
   <dialog class="gift-dialog" id="gift-dialog">
-    <p class="po-gift-kicker">已寄出</p>
-    <p class="gift-dialog-head">已經寄到你的會員信箱</p>
-    <p class="gift-dialog-title" id="gift-dialog-title"></p>
-    <p class="gift-dialog-text">到會員中心的信箱下載。</p>
-    <div class="gift-dialog-actions">
-      <a class="btn btn-primary" href="/me#inbox">去信箱下載</a>
+    <button class="gift-x" type="button" data-gift-close aria-label="關閉">×</button>
+    <p class="po-gift-kicker" id="gd-kicker">會員限定</p>
+    <p class="gift-dialog-head" id="gd-title"></p>
+    <p class="gift-dialog-sent" id="gd-sent" hidden>已經寄到你的會員信箱</p>
+    <div class="po-gift-lock" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
     </div>
+    <button class="btn btn-primary" id="gd-btn" type="button" autofocus>我要下載</button>
+    <a class="btn btn-primary" id="gd-inbox" href="/me#inbox" hidden>點我去信箱</a>
+    <p class="po-gift-msg" id="gd-msg"></p>
   </dialog>
 
   <aside class="po-next" id="po-next" hidden>

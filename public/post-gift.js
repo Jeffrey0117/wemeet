@@ -1,21 +1,35 @@
-// 文章底下的筆記：按「我要下載」→ 沒登入先登入（沒會員就註冊）→ 寄到會員中心的信箱 → 彈窗告訴他去信箱下載。
+// 文章裡的「我要下載」→ 筆記彈窗。
+// 沒登入：給看標題＋馬賽克，按「登入就能下載」（沒會員可以註冊）→ 登入完直接寄。
+// 已登入：直接寄到會員中心的信箱，彈窗換成「已經寄到你的會員信箱」＋「點我去信箱」。
 (() => {
   const post = window.__POST__;
-  const box = document.getElementById("po-gift");
-  if (!post || !post.giftTitle || !box) return;
-  const btn = document.getElementById("po-gift-btn");
-  const msg = document.getElementById("po-gift-msg");
-  const outline = document.getElementById("po-gift-outline");
+  const openers = Array.from(document.querySelectorAll("[data-gift-open]"));
   const dialog = document.getElementById("gift-dialog");
-  document.getElementById("po-gift-title").textContent = post.giftTitle;
-  document.getElementById("gift-dialog-title").textContent = `「${post.giftTitle}」`;
-  (post.giftOutline || []).forEach((h) => {
-    const li = document.createElement("li");
-    li.textContent = h;
-    outline.appendChild(li);
+  if (!post || !post.giftTitle || !dialog) {
+    openers.forEach((b) => b.closest(".po-cta")?.remove());
+    return;
+  }
+  const btn = document.getElementById("gd-btn");
+  const msg = document.getElementById("gd-msg");
+  document.getElementById("gd-title").textContent = post.giftTitle;
+
+  const showSent = () => {
+    document.getElementById("gd-kicker").textContent = "已寄出";
+    document.getElementById("gd-sent").hidden = false;
+    btn.hidden = true;
+    document.getElementById("gd-inbox").hidden = false;
+    msg.textContent = "";
+  };
+  const open = () => {
+    if (!dialog.open) {
+      if (dialog.showModal) dialog.showModal();
+      else dialog.setAttribute("open", "");
+    }
+  };
+  dialog.querySelector("[data-gift-close]").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
   });
-  outline.hidden = !outline.children.length;
-  box.hidden = false;
 
   let sdkPromise = null;
   const loadSdk = () => {
@@ -40,61 +54,68 @@
   };
 
   let wantClaim = false;
+  // 登入視窗要蓋在最上面：先關掉彈窗，登入完再打開
+  const goLogin = (sdk) => {
+    wantClaim = true;
+    dialog.close();
+    sdk.login();
+  };
+
   const claim = async (sdk) => {
     const res = await fetch("/api/posts/" + encodeURIComponent(post.slug) + "/gift", {
       method: "POST",
       headers: { Authorization: "Bearer " + sdk.getToken() },
     });
     const out = await res.json().catch(() => ({}));
-    if (out.needLogin) {
-      wantClaim = true;
-      sdk.login();
-      throw new Error("登入後就會寄給你");
-    }
+    if (out.needLogin) return goLogin(sdk);
     if (!res.ok) throw new Error(out.error || "沒寄出去，再試一次");
-    msg.textContent = "";
-    if (dialog.showModal) dialog.showModal();
-    else location.href = "/me#inbox";
+    showSent();
+    open();
   };
 
-  btn.addEventListener("click", async () => {
+  const run = async () => {
     btn.disabled = true;
+    msg.textContent = "";
     try {
       const sdk = await loadSdk();
       if (!sdk) throw new Error("會員系統連不上，晚點再試");
-      if (!sdk.user) {
-        wantClaim = true;
-        msg.textContent = "登入後就會寄到你的會員信箱。";
-        sdk.login();
-        return;
-      }
+      if (!sdk.user) return goLogin(sdk);
       await claim(sdk);
     } catch (err) {
       msg.textContent = err.message;
+      open();
     } finally {
       btn.disabled = false;
     }
-  });
+  };
 
-  /* 捲到附近才載入登入 SDK；按了下載才去登入的人，登入完直接寄 */
-  const start = () =>
-    loadSdk().then((sdk) => {
-      if (!sdk) return;
-      sdk.onAuthChange((user) => {
-        if (user && wantClaim) {
-          wantClaim = false;
-          claim(sdk).catch((err) => { msg.textContent = err.message; });
-        }
-      });
+  // 文章裡的按鈕：已登入直接寄；沒登入先打開彈窗給他看
+  openers.forEach((b) =>
+    b.addEventListener("click", async () => {
+      const sdk = await loadSdk();
+      if (sdk && sdk.user) {
+        open();
+        run();
+        return;
+      }
+      btn.textContent = "登入就能下載";
+      open();
+    })
+  );
+  btn.addEventListener("click", run);
+
+  loadSdk().then((sdk) => {
+    if (!sdk) return;
+    btn.textContent = sdk.user ? "我要下載" : "登入就能下載";
+    sdk.onAuthChange((user) => {
+      btn.textContent = user ? "我要下載" : "登入就能下載";
+      if (user && wantClaim) {
+        wantClaim = false;
+        claim(sdk).catch((err) => {
+          msg.textContent = err.message;
+          open();
+        });
+      }
     });
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((x) => x.isIntersecting)) return;
-      io.disconnect();
-      start();
-    }, { rootMargin: "600px 0px" });
-    io.observe(box);
-  } else {
-    start();
-  }
+  });
 })();

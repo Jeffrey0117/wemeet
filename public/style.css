@@ -1960,13 +1960,19 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-gift [hidden] { display: none !important; }
 
 /* 領取成功的彈窗 */
-.gift-dialog { position: fixed; inset: 0; margin: auto; height: fit-content; border: 1px solid #1f1410; background: #fffdf8; padding: 2rem 1.8rem; max-width: min(440px, calc(100% - 2rem)); text-align: center; }
+.gift-dialog { position: fixed; inset: 0; margin: auto; height: fit-content; border: 1px solid #1f1410; background: #fffdf8; padding: 2.4rem 2rem 2rem; width: min(460px, calc(100% - 2rem)); text-align: center; }
 .gift-dialog::backdrop { background: rgba(31, 20, 16, 0.55); }
-.gift-dialog-head { font-family: "Noto Serif TC", serif; font-size: 1.45rem; font-weight: 700; margin: 0 0 0.4rem; }
-.gift-dialog-title { font-weight: 700; margin: 0 0 0.4rem; }
-.gift-dialog-text { color: var(--cola-soft); font-size: 0.92rem; margin: 0 0 1.4rem; }
-.gift-dialog-actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
-.gift-dialog .btn { border-radius: 4px; }
+.gift-dialog-head { font-family: "Noto Serif TC", serif; font-size: clamp(1.5rem, 5vw, 1.9rem); font-weight: 900; line-height: 1.35; margin: 0 0 1.2rem; text-wrap: balance; }
+.gift-x:focus:not(:focus-visible) { outline: none; }
+.gift-dialog-sent { font-weight: 700; color: #c1622f; margin: -0.6rem 0 1.2rem; }
+.gift-dialog .po-gift-lock { margin: 0 auto 1.6rem; }
+.gift-dialog .btn { border-radius: 4px; padding: 0.8rem 2.2rem; }
+.gift-dialog [hidden] { display: none !important; }
+.gift-x { position: absolute; top: 0.4rem; right: 0.6rem; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: var(--cola-soft); cursor: pointer; padding: 0.3rem; }
+
+/* 文章裡的「我要下載」 */
+.po-cta { text-align: center; margin: 1.6rem 0 2rem; }
+.po-cta .btn { border-radius: 4px; padding: 0.85rem 2.4rem; }
 .po-gift-msg { font-size: 0.88rem; color: var(--cola-soft); margin: 0.6rem 0 0; }
 .po-gift-msg:empty { display: none; }
 .po-gift-body { border-top: 1px solid var(--cream-deep); margin-top: 0.4rem; padding-top: 1rem; }
