@@ -1955,6 +1955,16 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-gift-lock b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.85rem; letter-spacing: 0.14em; color: #1f1410; }
 .po-gift-lock b { text-shadow: 0 0 8px #fffdf8, 0 0 8px #fffdf8; }
 .po-gift .btn { border-radius: 4px; padding: 0.8rem 2rem; }
+.po-gift [hidden] { display: none !important; }
+
+/* 領取成功的彈窗 */
+.gift-dialog { position: fixed; inset: 0; margin: auto; height: fit-content; border: 1px solid #1f1410; background: #fffdf8; padding: 2rem 1.8rem; max-width: min(440px, calc(100% - 2rem)); text-align: center; }
+.gift-dialog::backdrop { background: rgba(31, 20, 16, 0.55); }
+.gift-dialog-head { font-family: "Noto Serif TC", serif; font-size: 1.45rem; font-weight: 700; margin: 0 0 0.4rem; }
+.gift-dialog-title { font-weight: 700; margin: 0 0 0.4rem; }
+.gift-dialog-text { color: var(--cola-soft); font-size: 0.92rem; margin: 0 0 1.4rem; }
+.gift-dialog-actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+.gift-dialog .btn { border-radius: 4px; }
 .po-gift-msg { font-size: 0.88rem; color: var(--cola-soft); margin: 0.6rem 0 0; }
 .po-gift-msg:empty { display: none; }
 .po-gift-body { border-top: 1px solid var(--cream-deep); margin-top: 0.4rem; padding-top: 1rem; }

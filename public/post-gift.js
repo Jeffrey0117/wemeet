@@ -39,17 +39,11 @@
     return sdkPromise;
   };
 
-  const claim = async (sdk) => {
-    const res = await fetch("/api/posts/" + encodeURIComponent(post.slug) + "/gift", {
-      headers: { Authorization: "Bearer " + sdk.getToken() },
-    });
-    const out = await res.json().catch(() => ({}));
-    if (out.needLogin) {
-      sdk.login();
-      throw new Error("登入後再按一次就能領");
-    }
-    if (!res.ok) throw new Error(out.error || "沒領到，再試一次");
-    body.innerHTML = renderMd(out.md || "");
+  /* 領取成功的彈窗：已寄到會員信箱 */
+  const dialog = document.getElementById("gift-dialog");
+  let giftMd = "";
+  const openHere = () => {
+    body.innerHTML = renderMd(giftMd);
     body.hidden = false;
     btn.hidden = true;
     lock.hidden = true;
@@ -57,9 +51,29 @@
     box.classList.add("is-open");
     msg.textContent = "";
   };
+  document.getElementById("gift-here").addEventListener("click", () => {
+    dialog.close();
+    openHere();
+  });
+  document.getElementById("gift-dialog-title").textContent = `「${post.giftTitle}」`;
 
-  const showUser = (user) => {
-    btn.textContent = user ? "打開" : "登入，免費領取";
+  let wantClaim = false;
+  const claim = async (sdk) => {
+    const res = await fetch("/api/posts/" + encodeURIComponent(post.slug) + "/gift", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + sdk.getToken() },
+    });
+    const out = await res.json().catch(() => ({}));
+    if (out.needLogin) {
+      wantClaim = true;
+      sdk.login();
+      throw new Error("登入後就會寄給你");
+    }
+    if (!res.ok) throw new Error(out.error || "沒領到，再試一次");
+    giftMd = out.md || "";
+    msg.textContent = "";
+    if (dialog.showModal) dialog.showModal();
+    else openHere();
   };
 
   btn.addEventListener("click", async () => {
@@ -68,7 +82,8 @@
       const sdk = await loadSdk();
       if (!sdk) throw new Error("會員系統連不上，晚點再試");
       if (!sdk.user) {
-        msg.textContent = "登入後就會自動打開。";
+        wantClaim = true;
+        msg.textContent = "登入後就會寄給你。";
         sdk.login();
         return;
       }
@@ -80,15 +95,17 @@
     }
   });
 
-  /* 捲到附近才載入登入 SDK；已經登入的人自動打開 */
+  /* 捲到附近才載入登入 SDK；按了領取才去登入的人，登入完直接寄 */
   const start = () =>
     loadSdk().then((sdk) => {
       if (!sdk) return;
-      showUser(sdk.user);
-      if (sdk.user) claim(sdk).catch(() => {});
+      btn.textContent = sdk.user ? "免費領取" : "登入，免費領取";
       sdk.onAuthChange((user) => {
-        showUser(user);
-        if (user && body.hidden) claim(sdk).catch((err) => { msg.textContent = err.message; });
+        btn.textContent = user ? "免費領取" : "登入，免費領取";
+        if (user && wantClaim) {
+          wantClaim = false;
+          claim(sdk).catch((err) => { msg.textContent = err.message; });
+        }
       });
     });
   if ("IntersectionObserver" in window) {

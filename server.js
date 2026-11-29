@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { fillPostHtml, sitemapXml } = require("./src/post-page");
-const { cleanGift, withoutGift, createGiftRoute } = require("./src/post-gift");
+const { cleanGift, withoutGift, giftNotices, createGiftRoutes } = require("./src/post-gift");
 
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -901,8 +901,16 @@ const sendSitemap = (res) => {
   res.end(sitemapXml(publicPosts()));
 };
 
-// 文章的「登入會員就能領」（邏輯在 src/post-gift.js）
-const postGift = createGiftRoute({ readPosts: () => readJsonFile(POSTS_PATH, []), getUser: lmuUser, sendJson });
+// 文章的「會員免費領」＋會員信箱（邏輯在 src/post-gift.js）
+const GIFT_CLAIMS_PATH = path.join(DATA_DIR, "gift-claims.json");
+const readGiftClaims = () => readJsonFile(GIFT_CLAIMS_PATH, []);
+const postGift = createGiftRoutes({
+  readPosts: () => readJsonFile(POSTS_PATH, []),
+  readClaims: readGiftClaims,
+  writeClaims: (next, cb) => writeJsonAtomic(GIFT_CLAIMS_PATH, next, cb),
+  getUser: lmuUser,
+  sendJson,
+});
 
 /* ---------- 揪可樂信箱（邏輯在 src/mailbox.js） ---------- */
 
@@ -1481,7 +1489,7 @@ const handleRequest = (req, res) => {
         }
         return list;
       });
-    const all = [...broadcast, ...personal]
+    const all = [...broadcast, ...personal, ...giftNotices(readGiftClaims(), payload.sub)]
       .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
       .slice(0, 30);
     const me = readJsonFile(MEMBERS_PATH, {})[payload.sub];

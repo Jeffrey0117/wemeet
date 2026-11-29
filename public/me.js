@@ -177,6 +177,7 @@ const loadMember = async () => {
   const { member } = await res.json();
   fillForm(member);
   setState("member");
+  if (window.loadInbox) window.loadInbox();
   try {
     const sr = await fetch("/api/me/signups", { headers: lmuAuthHeaders() });
     if (sr.ok) renderMySignups((await sr.json()).signups || []);

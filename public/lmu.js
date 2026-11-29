@@ -92,8 +92,9 @@ const initNavAuth = () => {
         return;
       }
       list.forEach((n) => {
-        const item = document.createElement("div");
+        const item = document.createElement(n.href ? "a" : "div");
         item.className = "notice-item";
+        if (n.href) item.href = n.href;
         const t = document.createElement("strong");
         t.textContent = n.title;
         const b = document.createElement("p");

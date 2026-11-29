@@ -1,6 +1,8 @@
-// 文章的「登入會員就能領」：禮物內容只放在伺服器，登入會員來拿才給，不會跟著文章頁一起送出去。
+// 文章的「會員免費領」：禮物內容只放在伺服器。會員按領取 → 記一筆、寄到會員中心的信箱（站內），
+// 之後在會員中心隨時打開看。
 const MAX_GIFT_TITLE = 60;
 const MAX_GIFT_MD = 20000;
+const MAX_CLAIMS = 20000;
 
 const EMPTY = { giftTitle: "", giftMd: "" };
 
@@ -20,24 +22,71 @@ const outlineOf = (md) =>
     .map((m) => m[1].slice(0, 80))
     .slice(0, 12);
 
-// 公開的文章資料：拿掉禮物內容，只留標題和目錄（前端用來顯示「登入就能領」）
+// 公開的文章資料：拿掉禮物內容，只留標題和目錄
 const withoutGift = ({ giftMd, ...rest }) => ({ ...rest, giftOutline: outlineOf(giftMd) });
 
-// GET /api/posts/{slug}/gift
-const createGiftRoute = ({ readPosts, getUser, sendJson }) => (req, res, pathname) => {
-  const m = pathname.match(/^\/api\/posts\/([a-z0-9-]{1,80})\/gift$/);
-  if (!m || req.method !== "GET") return false;
-  const post = readPosts().find((p) => p.slug === m[1] && p.published);
-  if (!post || !post.giftTitle || !post.giftMd) {
-    sendJson(res, 404, { error: "這篇沒有可以領的東西" });
-    return true;
-  }
-  if (!getUser(req)) {
-    sendJson(res, 401, { error: "登入會員就能領", needLogin: true });
-    return true;
-  }
-  sendJson(res, 200, { title: post.giftTitle, md: post.giftMd });
-  return true;
-};
+/* ---------- 領取紀錄（= 會員信箱裡的信） ---------- */
 
-module.exports = { cleanGift, withoutGift, createGiftRoute };
+const addClaim = (claims, { sub, slug, title }, now) =>
+  claims.some((c) => c.sub === sub && c.slug === slug)
+    ? claims
+    : [...claims, { sub, slug, title, claimedAt: now }].slice(-MAX_CLAIMS);
+
+const claimsOf = (claims, sub) =>
+  claims.filter((c) => c.sub === sub).sort((a, b) => String(b.claimedAt).localeCompare(String(a.claimedAt)));
+
+// 鈴鐺通知：每領一份就一則
+const giftNotices = (claims, sub) =>
+  claimsOf(claims, sub).map((c) => ({
+    id: "gf-" + c.slug,
+    title: "你領的東西寄到了",
+    body: `「${c.title}」放在會員中心的信箱，隨時回來看。`,
+    href: "/me#inbox",
+    createdAt: c.claimedAt,
+    kind: "personal",
+  }));
+
+const giftOf = (posts, slug) => posts.find((p) => p.slug === slug && p.published && p.giftTitle && p.giftMd);
+
+/* ---------- 路由 ----------
+   POST /api/posts/{slug}/gift  會員領取：寄到信箱，回傳內容
+   GET  /api/me/gifts           我的信箱：領過的每一份（內容用文章目前的版本） */
+const createGiftRoutes = ({ readPosts, readClaims, writeClaims, getUser, sendJson, now = () => new Date().toISOString() }) =>
+  (req, res, pathname) => {
+    const m = pathname.match(/^\/api\/posts\/([a-z0-9-]{1,80})\/gift$/);
+    if (m && req.method === "POST") {
+      const post = giftOf(readPosts(), m[1]);
+      if (!post) {
+        sendJson(res, 404, { error: "這篇沒有可以領的東西" });
+        return true;
+      }
+      const user = getUser(req);
+      if (!user) {
+        sendJson(res, 401, { error: "登入會員就能領", needLogin: true });
+        return true;
+      }
+      const claims = readClaims();
+      const next = addClaim(claims, { sub: user.sub, slug: post.slug, title: post.giftTitle }, now());
+      const reply = () => sendJson(res, 200, { title: post.giftTitle, md: post.giftMd, mailed: true });
+      if (next === claims) reply();
+      else writeClaims(next, (err) => (err ? sendJson(res, 500, { error: "沒寄出去，再試一次" }) : reply()));
+      return true;
+    }
+    if (pathname === "/api/me/gifts" && req.method === "GET") {
+      const user = getUser(req);
+      if (!user) {
+        sendJson(res, 401, { error: "unauthorized" });
+        return true;
+      }
+      const posts = readPosts();
+      const gifts = claimsOf(readClaims(), user.sub).map((c) => {
+        const post = giftOf(posts, c.slug);
+        return { slug: c.slug, title: post ? post.giftTitle : c.title, claimedAt: c.claimedAt, md: post ? post.giftMd : "" };
+      });
+      sendJson(res, 200, { gifts });
+      return true;
+    }
+    return false;
+  };
+
+module.exports = { cleanGift, withoutGift, outlineOf, addClaim, claimsOf, giftNotices, createGiftRoutes };
