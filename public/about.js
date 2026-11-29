@@ -1,59 +1,41 @@
-// 關於我：Jeffrey 在 Quickky 的名片、自介卡、其他卡片，用官網自己的樣子排
+// 關於我：把 Jeffrey 的 Quickky 個人頁（嵌入版）整塊放進來。
+// 框的高度跟著 Quickky 回報的長；點卡片在這頁的彈窗裡開。
 (() => {
-  const $ = (id) => document.getElementById(id);
-  const mk = (tag, className, text) => {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text != null) node.textContent = text;
-    return node;
-  };
+  const frame = document.getElementById("ab-qk");
+  const dialog = document.getElementById("ab-card-dialog");
+  const cardFrame = document.getElementById("ab-card-frame");
+  if (!frame) return;
+  let origin = "";
 
-  // Quickky 的卡片內容是 markdown，只排文字和圖片（其他種類的區塊留給 Quickky 本身）
-  const renderBlocks = (blocks) =>
-    (blocks || [])
-      .map((b) => {
-        if (b.type === "text" && b.content) return renderMd(String(b.content));
-        if (b.type === "image" && /^https:\/\//.test(b.url || "")) return renderMd(`![](${b.url})`);
-        return "";
-      })
-      .join("");
+  const withEmbed = (url) => url + (url.includes("?") ? "&" : "?") + "embed=1";
 
-  const card = (c) => {
-    const a = mk("a", "ab-card");
-    a.href = c.url;
-    a.target = "_blank";
-    a.rel = "noopener";
-    if (c.image) {
-      const img = mk("img", "ab-card-img");
-      img.src = c.image;
-      img.alt = "";
-      img.loading = "lazy";
-      a.appendChild(img);
+  window.addEventListener("message", (e) => {
+    if (!origin || e.origin !== origin || !e.data || typeof e.data !== "object") return;
+    if (e.data.type === "quickky:height" && e.data.h > 0) {
+      frame.style.height = Math.ceil(e.data.h) + "px";
     }
-    const body = mk("div", "ab-card-body");
-    body.appendChild(mk("p", "ab-card-title", `${c.emoji ? c.emoji + " " : ""}${c.title}`));
-    if (c.excerpt) body.appendChild(mk("p", "ab-card-text", c.excerpt));
-    a.appendChild(body);
-    return a;
+    if (e.data.type === "quickky:open" && typeof e.data.url === "string" && e.data.url.startsWith(origin + "/")) {
+      cardFrame.src = e.data.url;
+      if (dialog.showModal) dialog.showModal();
+      else window.open(e.data.url, "_blank", "noopener");
+    }
+  });
+
+  const close = () => {
+    dialog.close();
+    cardFrame.src = "about:blank";
   };
+  dialog.querySelector("[data-close]").addEventListener("click", close);
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) close();
+  });
 
   fetch("/api/about")
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
-      if (!data) return;
-      const { profile, intro, cards, quickkyUrl } = data;
-      if (profile.displayName) $("ab-real").textContent = profile.displayName;
-      if (profile.bio) $("ab-bio").textContent = profile.bio;
-      if (intro) {
-        $("ab-intro-title").textContent = `${intro.emoji ? intro.emoji + " " : ""}${intro.title}`;
-        $("ab-intro-body").innerHTML = renderBlocks(intro.blocks);
-        $("ab-intro").hidden = false;
-      }
-      if (cards && cards.length) {
-        cards.forEach((c) => $("ab-cards").appendChild(card(c)));
-        $("ab-quickky").href = quickkyUrl;
-        $("ab-cards-wrap").hidden = false;
-      }
+      if (!data || !data.quickkyUrl) return;
+      origin = new URL(data.quickkyUrl).origin;
+      frame.src = withEmbed(data.quickkyUrl);
     })
     .catch(() => {});
 })();

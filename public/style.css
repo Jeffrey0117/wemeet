@@ -2135,29 +2135,16 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
   .ft-right { margin-top: 2.4rem; }
 }
 
-/* 關於我：置中單欄，右邊不放東西 */
-.ab-wrap { max-width: 680px; margin: 0 auto; padding: 3.6rem 20px 4.4rem; color: #1f1410; }
-.ab-head { text-align: center; margin-bottom: 2.8rem; }
-.ab-avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 1.2rem; }
-.ab-name { font-family: "Noto Sans TC", sans-serif; font-weight: 900; font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.2; margin: 0; }
-.ab-name span { font-weight: 500; font-size: 1rem; color: #6b5a50; margin-left: 0.6rem; letter-spacing: 0.08em; }
-.ab-name span:empty { display: none; }
-.ab-role { font-weight: 700; margin: 0.8rem 0 0.3rem; }
-.ab-bio { color: #6b5a50; margin: 0; }
-.ab-bio:empty { display: none; }
-.ab-intro { border-top: 1px solid #ddd2c4; padding-top: 2.2rem; }
-.ab-intro-title, .ab-section-title { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.5rem; margin: 0 0 1.2rem; }
-.ab-cards { margin-top: 3.2rem; border-top: 1px solid #ddd2c4; padding-top: 2.2rem; }
-.ab-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.ab-card { display: flex; flex-direction: column; background: #fffdf8; border-radius: 10px; overflow: hidden; text-decoration: none; color: #1f1410; box-shadow: 0 1px 2px rgba(42, 26, 20, 0.08), 0 6px 18px rgba(42, 26, 20, 0.08); transition: transform 0.15s, box-shadow 0.15s; }
-.ab-card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(42, 26, 20, 0.08), 0 10px 26px rgba(42, 26, 20, 0.14); }
-.ab-card-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-.ab-card-body { padding: 1rem 1.1rem 1.1rem; }
-.ab-card-title { font-weight: 700; margin: 0 0 0.35rem; line-height: 1.5; }
-.ab-card-text { font-size: 0.88rem; line-height: 1.65; color: #6b5a50; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.ab-quickky { display: inline-block; margin-top: 1.2rem; color: #c1622f; font-weight: 700; text-decoration: none; }
-.ab-quickky:hover { text-decoration: underline; }
-.ab-cta { text-align: center; margin-top: 3rem; }
+/* 關於我：置中單欄，中間是嵌進來的 Quickky */
+.ab-wrap { max-width: 520px; margin: 0 auto; padding: 3.6rem 20px 4.4rem; color: #1f1410; }
+.ab-head { text-align: center; margin-bottom: 2.2rem; }
+.ab-name { font-family: "Noto Sans TC", sans-serif; font-weight: 900; font-size: clamp(2.2rem, 7vw, 3rem); line-height: 1.15; margin: 0; }
+.ab-role { font-weight: 700; margin: 0.7rem 0 0; color: #6b5a50; }
+.ab-qk iframe { display: block; width: 100%; height: 640px; border: 0; background: transparent; }
+.ab-cta { text-align: center; margin-top: 2.6rem; }
 .ab-cta .hv-pill { display: inline-block; background: #c1622f; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.08em; padding: 0.85rem 1.8rem; border-radius: 4px; }
 .ab-cta .hv-pill:hover { background: #a5521f; }
-@media (max-width: 600px) { .ab-cards-grid { grid-template-columns: 1fr; } }
+.ab-card-dialog { position: fixed; inset: 0; margin: auto; width: min(560px, calc(100% - 1.6rem)); height: min(88vh, 900px); padding: 0; border: 0; background: #f5f5f0; border-radius: 8px; overflow: hidden; }
+.ab-card-dialog::backdrop { background: rgba(31, 20, 16, 0.6); }
+.ab-card-dialog iframe { width: 100%; height: 100%; border: 0; display: block; }
+.ab-card-dialog .gift-x { z-index: 2; background: #fff; border-radius: 50%; width: 36px; height: 36px; top: 0.6rem; right: 0.6rem; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }

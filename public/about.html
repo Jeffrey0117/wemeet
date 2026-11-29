@@ -36,27 +36,24 @@
 
 <main class="ab-wrap">
   <header class="ab-head">
-    <img class="ab-avatar" id="ab-avatar" src="/media/jeffrey.jpg?v=__BUILD__" alt="Jeffrey" width="120" height="120">
-    <h1 class="ab-name">Jeffrey<span id="ab-real"></span></h1>
+    <h1 class="ab-name">Jeffrey</h1>
     <p class="ab-role">從台北來台中的揪可樂創辦人</p>
-    <p class="ab-bio" id="ab-bio"></p>
   </header>
 
-  <article class="ab-intro" id="ab-intro" hidden>
-    <h2 class="ab-intro-title" id="ab-intro-title"></h2>
-    <div class="po-body" id="ab-intro-body"></div>
-  </article>
-
-  <section class="ab-cards" id="ab-cards-wrap" hidden>
-    <h2 class="ab-section-title">我的卡片</h2>
-    <div class="ab-cards-grid" id="ab-cards"></div>
-    <a class="ab-quickky" id="ab-quickky" target="_blank" rel="noopener">在 Quickky 看完整的我 →</a>
-  </section>
+  <div class="ab-qk">
+    <iframe id="ab-qk" title="Jeffrey 的 Quickky" scrolling="no"></iframe>
+  </div>
 
   <div class="ab-cta">
     <a class="hv-pill" href="/#events">看最近的小聚</a>
   </div>
 </main>
+
+<!-- 點 Quickky 裡的卡片：在這裡開，不把人帶走 -->
+<dialog class="ab-card-dialog" id="ab-card-dialog">
+  <button class="gift-x" type="button" data-close aria-label="關閉">×</button>
+  <iframe id="ab-card-frame" title="卡片"></iframe>
+</dialog>
 
 <footer class="ft">
   <div class="ft-top">
@@ -89,7 +86,6 @@
   </div>
 </footer>
 
-<script src="/md.js?v=__BUILD__"></script>
 <script src="/about.js?v=__BUILD__"></script>
 </body>
 </html>
