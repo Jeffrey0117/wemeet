@@ -33,7 +33,14 @@
   fetch("/api/about")
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
-      if (!data || !data.quickkyUrl) return;
+      if (!data) return;
+      if (data.introMd) {
+        const intro = document.getElementById("ab-intro");
+        intro.innerHTML = renderMd(data.introMd);
+        intro.hidden = false;
+        document.getElementById("ab-qk-label").hidden = false;
+      }
+      if (!data.quickkyUrl) return;
       origin = new URL(data.quickkyUrl).origin;
       frame.src = withEmbed(data.quickkyUrl);
     })

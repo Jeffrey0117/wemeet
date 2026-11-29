@@ -1423,7 +1423,11 @@ const handleRequest = (req, res) => {
   if (postGift(req, res, pathname)) return;
   // 關於我：Jeffrey 的 Quickky 名片和卡片（src/about.js）
   if (req.method === "GET" && pathname === "/api/about") {
-    aboutPage.load().then((data) => sendJson(res, data ? 200 : 503, data || { error: "暫時拿不到資料" }));
+    // 正經自我介紹：後台文章裡網址代號 about 的那篇（留草稿就不會出現在部落格列表）
+    const introPost = readJsonFile(POSTS_PATH, []).find((p) => p.slug === "about");
+    aboutPage.load().then((data) =>
+      sendJson(res, 200, { ...(data || {}), introMd: introPost ? introPost.md || "" : "" })
+    );
     return;
   }
   if (req.method === "GET" && pathname === "/api/posts") {
