@@ -2174,3 +2174,7 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-body a.po-apps-more { display: inline-block; margin-top: 1rem; color: #c1622f; font-weight: 700; text-decoration: none; }
 .po-body a.po-apps-more:hover { text-decoration: underline; }
 @media (max-width: 600px) { .po-apps-grid { grid-template-columns: 1fr; } }
+.po-body a.po-app { color: var(--cola); font-weight: 400; text-decoration: none; }
+.po-body a.po-app b { color: var(--cola); font-weight: 700; }
+.po-body a.po-app:hover b { color: #c1622f; }
+.po-body a.po-app .po-app-text span { font-weight: 400; color: var(--cola-soft); }
