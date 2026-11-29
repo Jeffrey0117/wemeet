@@ -31,12 +31,18 @@ const renderMd = (src) => {
     flushList();
     flushQuote();
   };
+  const GAP = '<div class="po-gap"></div>';
+  let blanks = 0;
   esc(src).split(/\r?\n/).forEach((raw) => {
     const line = raw.trim();
     if (!line) {
       flushAll();
+      blanks += 1;
       return;
     }
+    // 連續兩個以上空行：多留一段空白（呼吸感），內容中間才放
+    if (blanks >= 2 && out.length && out[out.length - 1] !== GAP) out.push(GAP);
+    blanks = 0;
     const img = line.match(/^!\[([^\]]*)\]\((https?:[^)\s]+)\)$/);
     if (img) {
       flushAll();

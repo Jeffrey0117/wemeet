@@ -1940,6 +1940,8 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-img img { width: 100%; display: block; }
 .po-img figcaption { text-align: center; font-size: 0.82rem; color: var(--cola-soft); margin-top: 0.5rem; }
 
+.po-gap { height: 1.8rem; }
+
 /* 文末：會員免費領 */
 .po-gift { margin-top: 3rem; border: 1px solid #1f1410; background: #fffdf8; padding: 2rem 1.8rem 1.8rem; text-align: center; }
 .po-gift.is-open { text-align: left; }
