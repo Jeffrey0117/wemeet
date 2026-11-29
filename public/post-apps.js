@@ -10,7 +10,7 @@
     { name: "ClipCraft", logo: "/brands/clipcraft.svg" },
     { name: "SimPPT", logo: "/brands/simppt.svg" },
     { name: "Note2", logo: "/brands/note2.png" },
-    { name: "Pipeer", logo: "/brands/pipeer.png" },
+    { name: "Pipeer", logo: "/brands/pipeer.png?v=2" },
   ];
 
   const wall = document.createElement("div");
