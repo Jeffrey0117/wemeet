@@ -38,22 +38,30 @@
   let member = false;
   const players = [];
 
-  /* ---------- 職人 ---------- */
-  const mentorCard = (m) => {
-    const card = mk("div", "sl-mentor");
+  /* ---------- 職人：以人為本，一位職人一大塊，他的課放在他下面 ---------- */
+  const mentorBlock = (m, courses) => {
+    const block = mk("section", "sl-mentor");
+    block.id = "mentor-" + m.id;
+    const head = mk("div", "sl-mentor-head");
     const img = mk("img", "sl-avatar");
     img.src = m.avatar || "/logo-icon.png";
     img.alt = m.name;
-    img.loading = "lazy";
     const body = mk("div", "sl-mentor-body");
-    body.append(mk("span", "sl-role", m.role || "職人"), mk("b", null, m.name));
-    if (m.intro) body.appendChild(mk("p", null, m.intro));
+    body.append(mk("span", "sl-role", m.role || "職人"), mk("h2", "sl-name", m.name));
+    if (m.intro) body.appendChild(mk("p", "sl-intro", m.intro));
     const links = mk("div", "sl-links");
-    if (m.youtube) links.appendChild(link("sl-link", "YouTube 頻道", m.youtube));
-    if (m.classroo) links.appendChild(link("sl-link", "進階課程（classroo）", m.classroo));
+    if (m.youtube) links.appendChild(link("sl-link", "YouTube 頻道 →", m.youtube));
+    if (m.classroo) links.appendChild(link("btn btn-primary sl-more", "進階課程 →", m.classroo));
     if (links.children.length) body.appendChild(links);
-    card.append(img, body);
-    return card;
+    head.append(img, body);
+    block.appendChild(head);
+    if (courses.length) {
+      block.appendChild(mk("p", "sl-courses-h", `${m.name} 的免費課程`));
+      const list = mk("div", "sl-courses");
+      courses.forEach((c) => list.appendChild(courseBlock(c)));
+      block.appendChild(list);
+    }
+    return block;
   };
 
   /* ---------- 課程：會員才看得到影片 ---------- */
@@ -98,12 +106,6 @@
     if (c.tag) body.appendChild(mk("span", "sl-tag", c.tag));
     body.appendChild(mk("h3", null, c.title));
     if (c.desc) body.appendChild(mk("p", null, c.desc));
-    const who = mk("div", "sl-by");
-    const av = mk("img");
-    av.src = c.mentor.avatar || "/logo-icon.png";
-    av.alt = "";
-    who.append(av, mk("span", null, `${c.mentor.name}・${c.mentor.role || "職人"}`));
-    body.appendChild(who);
     if (c.classroo) body.appendChild(link("btn btn-ghost sl-more", "進階課程 →", c.classroo));
     art.append(box, body);
     return art;
@@ -112,8 +114,7 @@
   fetch("/api/salon")
     .then((r) => r.json())
     .then(({ mentors = [], courses = [] }) => {
-      mentors.forEach((m) => $("sl-mentors").appendChild(mentorCard(m)));
-      courses.forEach((c) => $("sl-courses").appendChild(courseBlock(c)));
+      mentors.forEach((m) => $("sl-mentors").appendChild(mentorBlock(m, courses.filter((c) => c.mentor.id === m.id))));
       if (location.hash) {
         const target = document.querySelector(location.hash);
         if (target) target.scrollIntoView({ block: "start" });
