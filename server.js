@@ -903,6 +903,8 @@ const sendSitemap = (res) => {
   res.end(sitemapXml(publicPosts()));
 };
 
+const { salonView } = require("./src/salon");
+
 // 人氣統計（src/hits.js）
 const { addHit, countsOf } = require("./src/hits");
 const HITS_PATH = path.join(DATA_DIR, "hits.json");
@@ -1576,6 +1578,11 @@ const handleRequest = (req, res) => {
     return;
   }
   // 首頁 Chill 友牆：opt-in 且有連卡的會員，只露暱稱/自介/卡片
+  // 揪可樂沙龍：職人＋免費課程（salon.json → src/salon.js）
+  if (req.method === "GET" && pathname === "/api/salon") {
+    sendJson(res, 200, salonView(readJsonFile(path.join(ROOT, "salon.json"), {})));
+    return;
+  }
   // 人氣統計（部落格側欄，學無名）：POST 算一次造訪（同一個 IP 30 分鐘內只算一次），GET 只看
   if (pathname === "/api/hits" && (req.method === "GET" || req.method === "POST")) {
     const day = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
@@ -1656,6 +1663,10 @@ const handleRequest = (req, res) => {
   }
   if (pathname === "/blog" || pathname === "/blog/") {
     sendFile(res, path.join(PUBLIC_DIR, "blog.html"));
+    return;
+  }
+  if (pathname === "/salon" || pathname === "/salon/") {
+    sendFile(res, path.join(PUBLIC_DIR, "salon.html"));
     return;
   }
   if (pathname === "/about" || pathname === "/about/") {

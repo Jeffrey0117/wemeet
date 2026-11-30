@@ -1,0 +1,36 @@
+{
+  "_說明": "揪可樂沙龍的職人和課程。新增職人／課程就加在這裡。playlist 是 YouTube 播放清單的 list= 那段；cover 是拿來當封面的那支影片 id；classroo 填職人在 classroo 的店或課程網址（留空就不顯示進階課程按鈕）。收費都在 classroo，揪可樂不碰。",
+  "mentors": [
+    {
+      "id": "tech-craft",
+      "name": "技術職人流",
+      "role": "技術職人",
+      "avatar": "/salon/tech-craft.jpg",
+      "intro": "從 HTML 到 Git、Node.js，帶新手一步一步寫程式。",
+      "youtube": "https://www.youtube.com/@wewellmakeit2342",
+      "classroo": ""
+    }
+  ],
+  "courses": [
+    {
+      "id": "html",
+      "mentor": "tech-craft",
+      "title": "HTML 其實很簡單（但沒人這樣教）",
+      "tag": "免費課程",
+      "playlist": "PLWKkJjMbR6ac",
+      "cover": "K6RVZxDZD7Q",
+      "desc": "從認識網頁開始，把 HTML 一次講清楚。",
+      "classroo": ""
+    },
+    {
+      "id": "code-starter",
+      "mentor": "tech-craft",
+      "title": "新手也能搞程式：是誰說工程師才能寫程式的？",
+      "tag": "免費課程",
+      "playlist": "PLckfuKIE7xGA",
+      "cover": "D17gkLzC2aY",
+      "desc": "從安裝 Git、Node.js 開始，新手也能寫出第一個程式。",
+      "classroo": ""
+    }
+  ]
+}

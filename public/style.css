@@ -2229,3 +2229,40 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 @media (max-width: 600px) { .po-brands { gap: 1.6rem 1rem; } .po-brand { width: 88px; } .po-brand img { width: 52px; height: 52px; } }
 .gift-dialog-who { color: var(--cola-soft); font-size: 0.9rem; margin: -0.6rem 0 1.2rem; }
 .gift-dialog [hidden] { display: none !important; }
+
+/* 揪可樂沙龍 */
+.sl-page { background: var(--cream); }
+.sl-hero { text-align: center; padding: 4rem 20px 2.6rem; }
+.sl-kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.24em; color: #c1622f; margin: 0 0 0.8rem; }
+.sl-title { font-family: "Noto Serif TC", serif; font-weight: 900; font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0; color: #1f1410; }
+.sl-lead { color: var(--cola-soft); margin: 1rem 0 0; line-height: 1.9; }
+.sl-wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 4.4rem; }
+.sl-section { margin-top: 2.6rem; }
+.sl-h { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.5rem; margin: 0 0 1.2rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--cream-deep); }
+.sl-mentors { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+.sl-mentor { display: flex; gap: 1rem; align-items: flex-start; background: #fffdf8; border: 1px solid var(--cream-deep); border-radius: 10px; padding: 1.2rem; }
+.sl-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+.sl-mentor-body { display: grid; gap: 0.25rem; min-width: 0; }
+.sl-role { font-size: 0.75rem; letter-spacing: 0.14em; color: #c1622f; font-weight: 700; }
+.sl-mentor-body b { font-size: 1.1rem; }
+.sl-mentor-body p { margin: 0.2rem 0 0; font-size: 0.9rem; color: var(--cola-soft); line-height: 1.7; }
+.sl-links { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 0.4rem; }
+.sl-link { font-size: 0.86rem; font-weight: 700; color: #c1622f; text-decoration: none; }
+.sl-link:hover { text-decoration: underline; }
+.sl-courses { display: grid; gap: 2rem; }
+.sl-course { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.6rem; align-items: start; }
+.sl-player { position: relative; aspect-ratio: 16 / 9; background: #1f1410; border-radius: 8px; overflow: hidden; }
+.sl-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sl-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(3px) brightness(0.55); transform: scale(1.05); }
+.sl-lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; text-align: center; color: #fff; padding: 1rem; }
+.sl-lock .po-gift-kicker { color: #fff; border-color: rgba(255, 255, 255, 0.7); margin: 0; }
+.sl-lock .btn { border-radius: 4px; padding: 0.75rem 1.8rem; }
+.sl-lock-note { margin: 0; font-size: 0.8rem; opacity: 0.85; }
+.sl-course-body { display: grid; gap: 0.5rem; justify-items: start; }
+.sl-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: #fff; background: #c1622f; padding: 0.15rem 0.6rem; border-radius: 3px; }
+.sl-course-body h3 { font-size: 1.3rem; font-weight: 900; line-height: 1.45; margin: 0; }
+.sl-course-body p { margin: 0; color: var(--cola-soft); line-height: 1.8; }
+.sl-by { display: flex; align-items: center; gap: 0.5rem; font-size: 0.86rem; color: var(--cola-soft); margin-top: 0.3rem; }
+.sl-by img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+.sl-more { border-radius: 4px; margin-top: 0.4rem; }
+@media (max-width: 760px) { .sl-course { grid-template-columns: 1fr; gap: 1rem; } }

@@ -73,7 +73,7 @@ h2 {
 .hv-stats span { color: var(--ink-soft); font-size: 0.92rem; font-weight: 500; letter-spacing: 0.08em; }
 
 /* 每段共用：一條細線分隔，不換底色 */
-.hv-founder, .hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-mail, .hv-faq, .hv-final { padding: 4.5rem var(--gutter); border-top: 1px solid var(--line); }
+.hv-founder, .hv-how, .hv-events, .hv-kinds, .hv-wall, .hv-salon, .hv-mail, .hv-faq, .hv-final { padding: 4.5rem var(--gutter); border-top: 1px solid var(--line); }
 
 /* 怎麼參加 */
 .hv-how-cards { max-width: var(--wrap); margin: 2.2rem auto 2.6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6rem; }
@@ -328,3 +328,17 @@ h2 {
   .ft-brand, .ft-right, .ft .ft-cols, .ft-bottom { grid-column: 1; grid-row: auto; }
   .ft-right { margin-top: 2.4rem; }
 }
+
+/* 首頁：揪可樂沙龍 */
+.hv-salon { text-align: center; }
+.hv-salon h2 { text-align: center; font-size: clamp(1.9rem, 4.6vw, 3.1rem); font-weight: 900; }
+.hv-salon-lead { max-width: 34em; margin: 0.4rem auto 2rem; color: var(--ink-soft); line-height: 1.9; }
+.hv-salon-grid { max-width: var(--wrap); margin: 0 auto 2.2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6rem; text-align: left; }
+.hv-salon-card { flex: 0 1 340px; text-decoration: none; color: var(--ink); }
+.hv-salon-pic { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #1f1410; }
+.hv-salon-pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+.hv-salon-card:hover .hv-salon-pic img { transform: scale(1.03); }
+.hv-salon-tag { position: absolute; left: 0.7rem; top: 0.7rem; background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; padding: 0.2rem 0.6rem; border-radius: 3px; }
+.hv-salon-card h3 { font-size: 1.1rem; font-weight: 900; line-height: 1.5; margin-top: 0.8rem; }
+.hv-salon-by { font-size: 0.88rem; color: var(--ink-soft); margin-top: 0.2rem; }
+@media (max-width: 600px) { .hv-salon-card { flex-basis: 100%; } }
