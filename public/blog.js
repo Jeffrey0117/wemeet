@@ -1,4 +1,4 @@
-// 揪可樂誌：文章列表（部落格式：標題 → 分類/作者/日期 → 大圖 → 摘要 → 繼續閱讀）
+// 揪可樂誌：文章列表（雜誌排法：最新一篇整寬大卡，其他兩篇一排；圖 → 頭像/日期/分類 → 粗標題 → 摘要）
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -12,40 +12,52 @@ const fmtDate = (iso) => {
 };
 
 const metaRow = (p) => {
-  const row = el("div", "bj-meta");
+  const row = el("div", "mg-meta");
+  const who = el("span", "mg-who");
+  const av = el("img", "mg-avatar");
+  av.src = "/media/jeffrey.jpg";
+  av.alt = "";
+  who.append(av, el("span", null, "Jeffrey"));
+  row.append(who, el("span", null, fmtDate(p.createdAt)));
   if (p.category) {
-    const badge = el("a", "bj-badge", p.category);
-    badge.href = "/blog?c=" + encodeURIComponent(p.category);
-    row.appendChild(badge);
+    const cat = el("a", "mg-cat", p.category);
+    cat.href = "/blog?c=" + encodeURIComponent(p.category);
+    row.appendChild(cat);
   }
-  row.appendChild(el("span", null, "Jeffrey"));
-  row.appendChild(el("span", null, fmtDate(p.createdAt)));
   return row;
 };
 
-const postItem = (p) => {
+// 沒有封面的文章：用品牌色塊＋logo 頂著，網格不會缺一格
+const coverBox = (p, url, eager) => {
+  const link = el("a", "mg-cover");
+  link.href = url;
+  if (p.cover) {
+    const img = el("img");
+    img.src = p.cover;
+    img.alt = p.title;
+    if (!eager) img.loading = "lazy";
+    link.appendChild(img);
+  } else {
+    link.classList.add("mg-cover--blank");
+    const logo = el("img", "mg-cover-logo");
+    logo.src = "/logo.png";
+    logo.alt = "";
+    link.appendChild(logo);
+  }
+  return link;
+};
+
+const postItem = (p, featured) => {
   const url = "/blog/" + encodeURIComponent(p.slug);
-  const item = el("article", "bj-item");
-  const h = el("h2", "bj-item-title");
+  const item = el("article", featured ? "mg-card mg-card--hero" : "mg-card");
+  item.appendChild(coverBox(p, url, featured));
+  item.appendChild(metaRow(p));
+  const h = el("h2", "mg-title");
   const titleLink = el("a", null, p.title);
   titleLink.href = url;
   h.appendChild(titleLink);
   item.appendChild(h);
-  item.appendChild(metaRow(p));
-  if (p.cover) {
-    const imgLink = el("a", "bj-item-cover");
-    imgLink.href = url;
-    const img = el("img");
-    img.src = p.cover;
-    img.alt = p.title;
-    img.loading = "lazy";
-    imgLink.appendChild(img);
-    item.appendChild(imgLink);
-  }
-  if (p.excerpt) item.appendChild(el("p", "bj-item-excerpt", p.excerpt));
-  const more = el("a", "bj-btn", "繼續閱讀");
-  more.href = url;
-  item.appendChild(more);
+  if (p.excerpt) item.appendChild(el("p", "mg-excerpt", p.excerpt));
   return item;
 };
 
@@ -68,7 +80,13 @@ const load = async () => {
       list.appendChild(el("p", "bl-empty", "第一篇正在路上。"));
       return;
     }
-    shown.forEach((p) => list.appendChild(postItem(p)));
+    const [first, ...rest] = shown;
+    list.appendChild(postItem(first, true));
+    if (rest.length) {
+      const grid = el("div", "mg-grid");
+      rest.forEach((p) => grid.appendChild(postItem(p, false)));
+      list.appendChild(grid);
+    }
   } catch (err) {
     list.textContent = "";
     list.appendChild(el("p", "bl-empty", "載入失敗，重新整理試試"));
