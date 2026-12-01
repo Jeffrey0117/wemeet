@@ -2,7 +2,8 @@
 
 用法：
   python scripts/make-cover.py <背景圖|-> <輸出.jpg> "第一行" "第二行" "最後一行" [--sub "小標"]
-背景圖給 - 就用深咖啡純色底。字型用 Windows 的微軟正黑體。
+背景圖給 - 就用深咖啡純色底。字型：宙黑體 ZevHei TC（可調粗細，SIL OFL；58MB 不進 repo，預設讀拍吧那份，
+換位置用環境變數 COVER_FONT 指定）；找不到就退回 Windows 的微軟正黑體。
 """
 import argparse
 import os
@@ -15,6 +16,18 @@ WHITE = (255, 255, 255)
 FONT_DIR = os.environ.get("COVER_FONT_DIR", "C:/Windows/Fonts")
 BOLD = os.path.join(FONT_DIR, "msjhbd.ttc")
 REGULAR = os.path.join(FONT_DIR, "msjh.ttc")
+ZEVHEI = os.environ.get("COVER_FONT", os.path.expanduser("~/Desktop/code/plottr/remotion/public/fonts/ZevHeiTC-N.ttf"))
+
+
+def font(size, weight=900):
+    """宙黑體指定粗細；沒有就用微軟正黑體（粗細只分 700 以上用粗體）。"""
+    if os.path.exists(ZEVHEI):
+        f = ImageFont.truetype(ZEVHEI, size)
+        f.set_variation_by_axes([weight, 100, 0])
+        return f
+    return ImageFont.truetype(BOLD if weight >= 700 else REGULAR, size)
+
+
 LOGO = os.path.join(os.path.dirname(__file__), "..", "public", "logo.png")
 
 
@@ -32,7 +45,7 @@ def background(path):
 
 def fit_size(draw, text, size, max_w):
     while size > 48:
-        l, _, r, _ = draw.textbbox((0, 0), text, font=ImageFont.truetype(BOLD, size))
+        l, _, r, _ = draw.textbbox((0, 0), text, font=font(size))
         if r - l <= max_w:
             return size
         size -= 4
@@ -42,23 +55,23 @@ def fit_size(draw, text, size, max_w):
 def boxed(draw, text, size, color, top):
     padx, pady = 34, 14
     size = fit_size(draw, text, size, W - 60 - padx * 2 - 60)
-    font = ImageFont.truetype(BOLD, size)
-    l, t, r, b = draw.textbbox((0, 0), text, font=font)
+    f = font(size)
+    l, t, r, b = draw.textbbox((0, 0), text, font=f)
     draw.rectangle([60, top, 60 + (r - l) + padx * 2, top + (b - t) + pady * 2], fill=BOX)
-    draw.text((60 + padx - l, top + pady - t), text, font=font, fill=color)
+    draw.text((60 + padx - l, top + pady - t), text, font=f, fill=color)
     return top + (b - t) + pady * 2
 
 
 def subtitle(draw, text, top):
-    font = ImageFont.truetype(BOLD, 40)
-    l, t, r, b = draw.textbbox((0, 0), text, font=font)
+    f = font(40, 700)
+    l, t, r, b = draw.textbbox((0, 0), text, font=f)
     draw.rectangle([60, top + 14, 66, top + 22 + (b - t)], fill=YELLOW)
-    draw.text((84 - l, top + 18 - t), text, font=font, fill=(235, 235, 235))
+    draw.text((84 - l, top + 18 - t), text, font=f, fill=(235, 235, 235))
 
 
 def badge(layer, draw):
     logo = Image.open(LOGO).convert("RGBA").resize((76, 76), Image.LANCZOS)
-    f1, f2 = ImageFont.truetype(BOLD, 38), ImageFont.truetype(REGULAR, 22)
+    f1, f2 = font(38, 900), font(22, 400)
     name, tagline = "揪可樂", "台中第一質感小聚"
     text_w = max(draw.textbbox((0, 0), name, font=f1)[2], draw.textbbox((0, 0), tagline, font=f2)[2])
     bw, bh = 24 + 76 + 16 + text_w + 26, 104
