@@ -1,4 +1,4 @@
-// 會員中心：LetMeUse 登入 + 會員資料 + Quickky 卡連結
+// 揪咖中心：LetMeUse 登入 + 會員資料 + Quickky 卡連結
 const $ = (id) => document.getElementById(id);
 
 const setState = (name) => {
@@ -63,6 +63,19 @@ const fillForm = (member) => {
   availData = member.availability || {};
   renderAvail();
   renderQuickky(member.quickkyUrl);
+  fillCard(member);
+};
+
+// 揪咖名片：網址、職業、地區、公開與否
+const fillCard = (member) => {
+  $("m-slug").value = member.slug || "";
+  $("m-job").value = member.job || "";
+  $("m-city").value = member.city || "";
+  $("m-card-public").checked = member.cardPublic !== false;
+  $("m-card-ig").checked = member.cardShowIg !== false;
+  const view = $("m-card-view");
+  view.hidden = !(member.slug && member.cardPublic !== false);
+  view.href = "/@" + encodeURIComponent(member.slug || "");
 };
 
 /* ---------- 我的空檔月曆 ---------- */
@@ -199,12 +212,19 @@ const saveMember = async () => {
         quickkyUrl: $("m-quickky").value.trim(),
         showOnWall: $("m-wall").checked,
         availability: availData,
+        slug: $("m-slug").value.trim(),
+        job: $("m-job").value.trim(),
+        city: $("m-city").value.trim(),
+        cardPublic: $("m-card-public").checked,
+        cardShowIg: $("m-card-ig").checked,
+        avatar: (window.letmeuse && window.letmeuse.user && window.letmeuse.user.avatar) || "",
       }),
     });
     const data = await res.json();
     if (res.ok && data.member) {
       setMsg("已儲存 ✓", true);
       renderQuickky(data.member.quickkyUrl);
+      fillCard(data.member);
     } else {
       setMsg(data.error || "儲存失敗，再試一次", false);
     }

@@ -1,7 +1,7 @@
 // 文章的筆記：
 // - 文章裡 [[筆記]] 的地方畫一張筆記卡（標題、目錄、我要領取）
 // - 卡片按鈕或 [文字](#筆記) 連結 → 彈窗：標題＋馬賽克，「我要領取」「不用了」
-// - 我要領取 → 沒登入先登入（沒會員可註冊）→ 寄到會員中心的信箱 → 換成「已寄出」畫面
+// - 我要領取 → 沒登入先登入（沒會員可註冊）→ 寄到揪咖中心的信箱 → 換成「已寄出」畫面
 (() => {
   const post = window.__POST__;
   const cards = Array.from(document.querySelectorAll("[data-gift-card]"));
@@ -82,7 +82,7 @@
   };
   renderState();
   document.getElementById("gd-title").textContent = post.giftTitle;
-  document.getElementById("gd-done-text").textContent = `「${post.giftTitle}」放在會員中心的信箱，到那裡下載。`;
+  document.getElementById("gd-done-text").textContent = `「${post.giftTitle}」放在揪咖中心的信箱，到那裡下載。`;
 
   const show = (view) => {
     ask.hidden = view !== "ask";

@@ -82,7 +82,7 @@
     cover.alt = "";
     cover.loading = "lazy";
     const lock = mk("div", "sl-lock");
-    lock.appendChild(mk("p", "po-gift-kicker", "會員免費看"));
+    lock.appendChild(mk("p", "po-gift-kicker", "揪咖免費看"));
     const btn = mk("button", "btn btn-primary", "登入就能免費看");
     btn.type = "button";
     btn.addEventListener("click", async () => {
@@ -92,7 +92,7 @@
       if (s) s.login();
     });
     lock.appendChild(btn);
-    lock.appendChild(mk("p", "sl-lock-note", "沒有會員可以直接註冊，免費"));
+    lock.appendChild(mk("p", "sl-lock-note", "還不是揪咖？直接註冊，免費"));
     box.append(cover, lock);
   };
 

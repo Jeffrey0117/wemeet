@@ -441,11 +441,11 @@ const wireJoin = () => {
           headers: { "Content-Type": "application/json", ...lmuAuthHeaders() },
           body: JSON.stringify(submittedProfile || {}),
         });
-        $("join-msg").innerHTML = '會員建好了 ✓ 這次報名已掛進你的帳號，<a href="/me">去會員中心看看 →</a>';
+        $("join-msg").innerHTML = '會員建好了 ✓ 這次報名已掛進你的帳號，<a href="/me">去揪咖中心看看 →</a>';
         btn.hidden = true;
         if (window.__wemeetBellRefresh) setTimeout(window.__wemeetBellRefresh, 600);
       } catch (err) {
-        $("join-msg").textContent = "資料同步沒成功，去會員中心補一下就好";
+        $("join-msg").textContent = "資料同步沒成功，去揪咖中心補一下就好";
       }
     }, 800);
   });
@@ -468,8 +468,13 @@ const wireMemberCue = async () => {
   });
   sdk.onAuthChange((user) => {
     cue.hidden = !!user;
-    if (user) prefillFromMember();
+    if (user) {
+      prefillFromMember();
+      resumePendingSignup();
+    }
   });
+  // 嵌在活動頁裡：外層登入完會重載這個表單，回來就接著送出剛剛那筆
+  if (sdk.user) resumePendingSignup();
 };
 wireMemberCue();
 
@@ -564,39 +569,76 @@ const validate = (step) => {
   return "";
 };
 
-const submit = async () => {
+// 2026-12-01 起報名一定要是揪咖：沒登入就先把填好的表單收起來 → 登入/註冊 → 自動送出
+const PENDING_KEY = "wemeet-pending-signup";
+const askLoginThenSubmit = async (payload) => {
+  try {
+    sessionStorage.setItem(PENDING_KEY, JSON.stringify(payload));
+  } catch (err) {}
+  setMsg("最後一步：成為揪咖（登入或註冊），報名就完成了");
+  const embedded = document.documentElement.classList.contains("embed") && window.parent !== window;
+  if (embedded) {
+    window.parent.postMessage({ type: "wemeet-login" }, location.origin);
+    return;
+  }
+  const sdk = await waitForLetMeUse();
+  if (sdk) sdk.login();
+  else setMsg("登入元件載入中，再按一次送出");
+};
+const resumePendingSignup = () => {
+  let pending = null;
+  try {
+    pending = JSON.parse(sessionStorage.getItem(PENDING_KEY) || "null");
+    sessionStorage.removeItem(PENDING_KEY);
+  } catch (err) {}
+  if (pending && window.letmeuse && window.letmeuse.user) submit({ ...pending, avatar: window.letmeuse.user.avatar || "" });
+};
+
+const buildPayload = () => ({
+  eventId: (document.querySelector('input[name="eventId"]:checked') || {}).value || "",
+  name: $("f-name").value.trim(),
+  contact: $("f-contact").value.trim() || $("f-phone").value.trim(),
+  phone: $("f-phone").value.trim(),
+  age: parseInt($("f-age").value, 10) || 0,
+  note: $("f-note").value.trim(),
+  job: $("f-job").value.trim(),
+  city: $("f-city").value.trim(),
+  whyPicks: [...document.querySelectorAll('input[name="why-pick"]:checked')].map((c) => c.value),
+  igHandle: $("f-ig").value.trim(),
+  igFollowed: $("f-followed").checked,
+  gender: (document.querySelector('input[name="gender"]:checked') || {}).value || "",
+  picks: [...document.querySelectorAll('input[name="poll-pick"]:checked')].map((c) =>
+    c.value === "__other__" ? "其他：" + ((($("poll-other-text") || {}).value || "").trim()) : c.value
+  ),
+  preTaskDone: $("f-task") ? $("f-task").checked : false,
+  answer: $("f-answer") ? $("f-answer").value.trim() : "",
+  answers: [...document.querySelectorAll(".f-ask-input")].map((i) => i.value.trim()),
+  photoId: uploadedPhotoId,
+  agreedPayment: $("f-agree-pay").checked,
+  agreedAttend: $("f-agree-attend").checked,
+  avatar: (window.letmeuse && window.letmeuse.user && window.letmeuse.user.avatar) || "",
+});
+
+const submit = async (pendingPayload) => {
   const btn = $("btn-next");
+  const payload = pendingPayload || buildPayload();
+  if (!(window.letmeuse && window.letmeuse.user)) {
+    askLoginThenSubmit(payload);
+    return;
+  }
   btn.disabled = true;
   setMsg("");
   try {
     const res = await fetch("/api/signup", {
       method: "POST",
       headers: { "Content-Type": "application/json", ...lmuAuthHeaders() },
-      body: JSON.stringify({
-        eventId: (document.querySelector('input[name="eventId"]:checked') || {}).value || "",
-        name: $("f-name").value.trim(),
-        contact: $("f-contact").value.trim() || $("f-phone").value.trim(),
-        phone: $("f-phone").value.trim(),
-        age: parseInt($("f-age").value, 10) || 0,
-        note: $("f-note").value.trim(),
-        job: $("f-job").value.trim(),
-        city: $("f-city").value.trim(),
-        whyPicks: [...document.querySelectorAll('input[name="why-pick"]:checked')].map((c) => c.value),
-        igHandle: $("f-ig").value.trim(),
-        igFollowed: $("f-followed").checked,
-        gender: (document.querySelector('input[name="gender"]:checked') || {}).value || "",
-        picks: [...document.querySelectorAll('input[name="poll-pick"]:checked')].map((c) =>
-          c.value === "__other__" ? "其他：" + ((($("poll-other-text") || {}).value || "").trim()) : c.value
-        ),
-        preTaskDone: $("f-task") ? $("f-task").checked : false,
-        answer: $("f-answer") ? $("f-answer").value.trim() : "",
-        answers: [...document.querySelectorAll(".f-ask-input")].map((i) => i.value.trim()),
-        photoId: uploadedPhotoId,
-        agreedPayment: $("f-agree-pay").checked,
-        agreedAttend: $("f-agree-attend").checked,
-      }),
+      body: JSON.stringify(payload),
     });
     const data = await res.json();
+    if (res.status === 401 && data.needLogin) {
+      askLoginThenSubmit(payload);
+      return;
+    }
     if (res.ok && data.success) {
       // 候補：軟文案（不透露額度機制）
       if (data.waitlisted) {

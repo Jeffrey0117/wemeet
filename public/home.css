@@ -365,3 +365,14 @@ h2 {
 @keyframes hv-rb-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes hv-rb-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (max-width: 760px) { .hv-ribbons { height: 160px; } .hv-rb--a { top: 40px; } .hv-rb--b { top: 70px; } .hv-rb-track i { margin: 0 1rem; } }
+
+/* 數字條（揪咖／名片／近 30 天小聚） */
+.kk-pill { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; padding: 0.45rem 1rem; border-radius: 999px; font-size: 0.85rem; background: rgba(42, 26, 20, 0.06); border: 1px solid rgba(42, 26, 20, 0.12); color: #4a3a32; }
+.kk-pill[hidden] { display: none; }
+.kk-pill--dark { background: rgba(20, 12, 8, 0.55); border-color: rgba(255, 255, 255, 0.18); color: #f3ebe0; backdrop-filter: blur(6px); }
+.kk-pill-item { display: inline-flex; align-items: center; gap: 0.3rem; }
+.kk-pill-item b { font-weight: 800; }
+.kk-pill-live { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; }
+.kk-pill-live i { width: 8px; height: 8px; border-radius: 50%; background: #3ecf6e; box-shadow: 0 0 0 3px rgba(62, 207, 110, 0.22); }
+
+.hv-hero-copy .kk-pill { margin-bottom: 0.9rem; }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>會員中心｜Chill Club 揪可樂</title>
+  <title>揪咖中心｜Chill Club 揪可樂</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/png" href="/logo-icon.png?v=__BUILD__">
   <link rel="preconnect" href="https://letmeuse.isnowfriend.com">
@@ -150,7 +150,7 @@
     <a href="/salon">沙龍</a>
     <a href="/blog">部落格</a>
     <a href="/#faq">常見問題</a>
-    <a href="/me">會員中心</a>
+    <a href="/me">揪咖中心</a>
   </div>
   <div class="hv-nav-right"><span id="nav-auth"></span><a class="hv-pill hv-pill-sm" href="/signup">報名</a></div>
 </nav>
@@ -230,7 +230,7 @@
       </aside>
 
       <div class="me-main">
-      <h1>會員中心</h1>
+      <h1>揪咖中心</h1>
       <p class="me-sub" id="member-hello">嗨！</p>
 
       <section class="me-inbox" id="inbox" hidden>
@@ -250,6 +250,23 @@
       <label class="field">自我介紹
         <textarea id="m-bio" maxlength="300" rows="3" placeholder="選填，讓大家先認識你一點點"></textarea>
       </label>
+
+      <section class="me-kc" id="card">
+        <h3>我的揪咖名片</h3>
+        <p class="avail-hint">暱稱、頭貼、職業、地區、自我介紹、IG 會放在這張名片上。小聚現場給人掃一下，就交換好了。</p>
+        <label class="field">名片網址
+          <span class="me-kc-url"><span>wemeet.pipee.tw/@</span><input type="text" id="m-slug" maxlength="30" placeholder="英文小寫或數字" autocapitalize="off" spellcheck="false"></span>
+        </label>
+        <label class="field">職業
+          <input type="text" id="m-job" maxlength="40" placeholder="例：工程師、設計師、接案攝影">
+        </label>
+        <label class="field">住哪一帶
+          <input type="text" id="m-city" maxlength="40" placeholder="例：台中西屯">
+        </label>
+        <label class="wall-toggle"><input type="checkbox" id="m-card-public"> 公開我的名片</label>
+        <label class="wall-toggle"><input type="checkbox" id="m-card-ig"> 名片上放我的 IG</label>
+        <a class="btn btn-ghost me-kc-view" id="m-card-view" href="#" target="_blank" rel="noopener" hidden>看我的名片 →</a>
+      </section>
 
       <div class="my-signups" id="my-signups" hidden>
         <h3>我的報名</h3>

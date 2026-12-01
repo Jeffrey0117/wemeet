@@ -371,6 +371,11 @@ const handleSignup = (req, res) => {
     }
     const events = readJsonFile(EVENTS_PATH, []);
     const memberSub = (lmuUser(req) || {}).sub || null;
+    // 2026-12-01 起報名一定要是揪咖：報名資料同時變成揪咖名片，大家才找得到彼此
+    if (!memberSub) {
+      sendJson(res, 401, { error: "先成為揪咖（登入或註冊）才能報名", needLogin: true });
+      return;
+    }
     const eventPublicInfo = (e) =>
       e
         ? {
@@ -516,19 +521,22 @@ const handleSignup = (req, res) => {
         return;
       }
       // 登入狀態報名 → 回填會員缺的聯絡方式/IG（下次就能秒報名）
+      // 報名資料順手補進揪咖檔案（名片用：暱稱、職業、地區、IG；聯絡方式和年齡只給辦活動用）
       if (entry.memberSub) {
         const members = readJsonFile(MEMBERS_PATH, {});
-        const m = members[entry.memberSub];
-        if (m && (!m.contact || !m.igHandle || !m.age)) {
-          const patched = {
-            ...m,
-            contact: m.contact || contact,
-            igHandle: m.igHandle || igHandle,
-            age: m.age || age,
-            updatedAt: new Date().toISOString(),
-          };
-          writeJsonAtomic(MEMBERS_PATH, { ...members, [entry.memberSub]: patched }, () => {});
-        }
+        const m = members[entry.memberSub] || { sub: entry.memberSub, createdAt: new Date().toISOString() };
+        const patched = withSlug(members, {
+          ...m,
+          nickname: m.nickname || name,
+          contact: m.contact || contact,
+          igHandle: m.igHandle || igHandle,
+          age: m.age || age,
+          job: job || m.job || "",
+          city: city || m.city || "",
+          avatar: m.avatar || cleanAvatarUrl(body.avatar),
+          updatedAt: new Date().toISOString(),
+        });
+        writeJsonAtomic(MEMBERS_PATH, { ...members, [entry.memberSub]: patched }, () => {});
       }
       // 報名成功即揭露該場地點與導航連結（完成畫面用）；候補用軟文案、不給地點
       // heatFrom/heatNote：正取人數到門檻後，完成頁附一行軟提醒（可能分流、名額已保留）
@@ -658,9 +666,17 @@ const handlePulse = async (res) => {
 const QUICKKY_URL_RE = /^https:\/\/quickky\.(isnowfriend\.com|pipee\.tw)\/\S*$/;
 
 // showOnWall 原樣傳回（undefined = 從未表態，前端拿來決定預設勾選）
-const memberPublic = ({ sub, email, name, nickname, contact, igHandle, quickkyUrl, bio, showOnWall, quickkyAvatar, availability, age }) => ({
+const memberPublic = ({ sub, email, name, nickname, contact, igHandle, quickkyUrl, bio, showOnWall, quickkyAvatar, availability, age, slug, job, city, avatar, cardPublic, cardShowIg }) => ({
   sub, email, name, nickname, contact, igHandle, quickkyUrl, bio, showOnWall, quickkyAvatar, availability: availability || {}, age: age || 0,
+  slug: slug || "", job: job || "", city: city || "", avatar: avatar || "", cardPublic: cardPublic !== false, cardShowIg: cardShowIg !== false,
 });
+
+// 揪咖第一次進來就幫他取名片網址（/@名字），之後可在揪咖中心改
+const withSlug = (members, m) => (m.slug ? m : { ...m, slug: kaka.pickSlug(members, m), cardPublic: m.cardPublic !== false });
+const cleanAvatarUrl = (v) => {
+  const url = cleanStr(v, 300);
+  return /^https:\/\/[^\s"'<>]+$/.test(url) ? url : "";
+};
 
 // 從卡片連結去 quickky 撈公開頭貼與自介（撈不到就算了，不擋存檔）
 const fetchQuickkyProfile = async (quickkyUrl) => {
@@ -687,8 +703,14 @@ const handleMe = (req, res) => {
   const existing = members[payload.sub];
 
   if (req.method === "GET") {
-    if (existing) {
+    if (existing && existing.slug) {
       sendJson(res, 200, { member: memberPublic(existing) });
+      return;
+    }
+    if (existing) {
+      const slugged = withSlug(members, existing);
+      writeJsonAtomic(MEMBERS_PATH, { ...members, [payload.sub]: slugged }, () => {});
+      sendJson(res, 200, { member: memberPublic(slugged) });
       return;
     }
     const fresh = {
@@ -702,9 +724,10 @@ const handleMe = (req, res) => {
       bio: "",
       createdAt: new Date().toISOString(),
     };
-    writeJsonAtomic(MEMBERS_PATH, { ...members, [payload.sub]: fresh }, (err) => {
+    const freshSlugged = withSlug(members, fresh);
+    writeJsonAtomic(MEMBERS_PATH, { ...members, [payload.sub]: freshSlugged }, (err) => {
       if (err) sendJson(res, 500, { error: "write failed" });
-      else sendJson(res, 200, { member: memberPublic(fresh) });
+      else sendJson(res, 200, { member: memberPublic(freshSlugged) });
     });
     return;
   }
@@ -730,6 +753,20 @@ const handleMe = (req, res) => {
         return;
       }
       const base = existing || { sub: payload.sub, createdAt: new Date().toISOString() };
+      // 名片網址：有帶才改；格式不對或被別人用了就擋下來說清楚
+      let slug = base.slug || "";
+      if (typeof body.slug === "string" && body.slug.trim()) {
+        const wanted = kaka.cleanSlug(body.slug);
+        if (!kaka.isValidSlug(wanted)) {
+          sendJson(res, 400, { error: "名片網址用英文小寫、數字、- 或 _，2 到 30 個字" });
+          return;
+        }
+        if (!kaka.slugAvailable(members, wanted, payload.sub)) {
+          sendJson(res, 409, { error: "這個名片網址有人用了，換一個" });
+          return;
+        }
+        slug = wanted;
+      }
       (async () => {
         const qk = quickkyUrl ? await fetchQuickkyProfile(quickkyUrl) : { avatarUrl: "", bio: "" };
         const quickkyAvatar = qk.avatarUrl;
@@ -748,11 +785,18 @@ const handleMe = (req, res) => {
           bio: cleanStr(body.bio, 300),
           showOnWall: body.showOnWall === true && !!quickkyUrl,
           availability,
+          slug,
+          job: "job" in body ? cleanStr(body.job, 40) : base.job || "",
+          city: "city" in body ? cleanStr(body.city, 40) : base.city || "",
+          avatar: "avatar" in body ? cleanAvatarUrl(body.avatar) : base.avatar || "",
+          cardPublic: "cardPublic" in body ? body.cardPublic !== false : base.cardPublic !== false,
+          cardShowIg: "cardShowIg" in body ? body.cardShowIg !== false : base.cardShowIg !== false,
           updatedAt: new Date().toISOString(),
         };
         // 撈頭貼期間名冊可能被別的請求改過，重讀避免蓋掉
         const fresh = readJsonFile(MEMBERS_PATH, {});
-        writeJsonAtomic(MEMBERS_PATH, { ...fresh, [payload.sub]: next }, (err) => {
+        const nextSlugged = withSlug(fresh, next);
+        writeJsonAtomic(MEMBERS_PATH, { ...fresh, [payload.sub]: nextSlugged }, (err) => {
           if (err) {
             sendJson(res, 500, { error: "write failed" });
             return;
@@ -771,7 +815,7 @@ const handleMe = (req, res) => {
             });
             if (changed) writeJsonAtomic(SIGNUPS_PATH, adopted, () => {});
           }
-          sendJson(res, 200, { member: memberPublic(next) });
+          sendJson(res, 200, { member: memberPublic(nextSlugged) });
         });
       })();
     });
@@ -904,6 +948,16 @@ const sendSitemap = (res) => {
 };
 
 const { salonView } = require("./src/salon");
+const kaka = require("./src/kaka");
+const { createKakaRoutes } = require("./src/kaka-routes");
+const kakaRoutes = createKakaRoutes({
+  readMembers: () => readJsonFile(MEMBERS_PATH, {}),
+  readSignups: () => readJsonFile(SIGNUPS_PATH, []),
+  readEvents: () => readJsonFile(EVENTS_PATH, []),
+  sendJson,
+  publicDir: PUBLIC_DIR,
+  buildId: () => BUILD_ID,
+});
 
 // 人氣統計（src/hits.js）
 const { addHit, countsOf } = require("./src/hits");
@@ -1343,11 +1397,10 @@ const handleAttendees = (res, evId) => {
     sendJson(res, 200, { names: [], more: 0 });
     return;
   }
-  const names = readJsonFile(SIGNUPS_PATH, [])
-    .filter((s) => s.eventId === evId && !s.waitlisted)
-    .map((s) => cleanStr(s.name, 12))
-    .filter(Boolean);
-  sendJson(res, 200, { names: names.slice(0, 20), more: Math.max(0, names.length - 20) });
+  // 有公開名片的揪咖帶頭貼和名片網址，點了看名片
+  const people = kaka.comingTo(evId, readJsonFile(SIGNUPS_PATH, []), readJsonFile(MEMBERS_PATH, {}));
+  const shown = people.slice(0, 20);
+  sendJson(res, 200, { names: shown.map((p) => p.name), people: shown, more: Math.max(0, people.length - 20) });
 };
 
 // 影音串流：支援 Range（iOS/Safari 播 mp4/mp3 與 seek 必要）
@@ -1579,6 +1632,7 @@ const handleRequest = (req, res) => {
   }
   // 首頁 Chill 友牆：opt-in 且有連卡的會員，只露暱稱/自介/卡片
   // 揪可樂沙龍：職人＋免費課程（salon.json → src/salon.js）
+  if (kakaRoutes(req, res, pathname)) return;
   if (req.method === "GET" && pathname === "/api/salon") {
     sendJson(res, 200, salonView(readJsonFile(path.join(ROOT, "salon.json"), {})));
     return;

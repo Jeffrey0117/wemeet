@@ -359,18 +359,32 @@ const loadAttendees = async (ev) => {
   try {
     const res = await fetch("/api/events/" + encodeURIComponent(ev.id) + "/attendees");
     if (!res.ok) return;
-    const { names = [], more = 0 } = await res.json();
-    if (!names.length) return;
+    const { names = [], people, more = 0 } = await res.json();
+    // 有揪咖名片的人：放頭貼、點了看名片；其他人照舊只有名字
+    const list = Array.isArray(people) ? people : names.map((name) => ({ name, avatar: "", slug: "" }));
+    if (!list.length) return;
     $("ev-attendees").hidden = false;
-    if (ev.past) $("ev-att-label").textContent = "誰來過";
-    $("ev-att-count").textContent = `・${names.length + more} 人`;
+    $("ev-att-label").textContent = ev.past ? "誰來過" : "這場誰要來";
+    $("ev-att-count").textContent = `・${list.length + more} 人`;
     const wall = $("ev-att-wall");
-    names.forEach((name, i) => {
-      const row = el("div", "ev-att");
-      const ava = el("span", "ev-ava", String(name).slice(0, 1).toUpperCase());
-      ava.style.background = AVA_COLORS[i % AVA_COLORS.length];
-      row.appendChild(ava);
-      row.appendChild(el("span", "ev-att-name", name));
+    list.forEach((p, i) => {
+      const row = el(p.slug ? "a" : "div", p.slug ? "ev-att ev-att--card" : "ev-att");
+      if (p.slug) {
+        row.href = "/@" + encodeURIComponent(p.slug);
+        row.title = "看 " + p.name + " 的揪咖名片";
+      }
+      if (p.avatar) {
+        const img = el("img", "ev-ava ev-ava--img");
+        img.src = p.avatar;
+        img.alt = "";
+        img.loading = "lazy";
+        row.appendChild(img);
+      } else {
+        const ava = el("span", "ev-ava", String(p.name).slice(0, 1).toUpperCase());
+        ava.style.background = AVA_COLORS[i % AVA_COLORS.length];
+        row.appendChild(ava);
+      }
+      row.appendChild(el("span", "ev-att-name", p.name));
       wall.appendChild(row);
     });
     if (more > 0) {

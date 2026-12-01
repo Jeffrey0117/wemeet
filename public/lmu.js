@@ -161,7 +161,7 @@ const initNavAuth = () => {
     menu.className = "nav-menu";
     const meLink = document.createElement("a");
     meLink.href = "/me";
-    meLink.textContent = "會員中心";
+    meLink.textContent = "揪咖中心";
     const logout = document.createElement("button");
     logout.type = "button";
     logout.textContent = "登出";
