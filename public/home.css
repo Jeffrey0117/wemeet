@@ -365,4 +365,3 @@ h2 {
 @keyframes hv-rb-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes hv-rb-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (max-width: 760px) { .hv-ribbons { height: 160px; } .hv-rb--a { top: 40px; } .hv-rb--b { top: 70px; } .hv-rb-track i { margin: 0 1rem; } }
-@media (prefers-reduced-motion: reduce) { .hv-rb-track { animation: none; } }
