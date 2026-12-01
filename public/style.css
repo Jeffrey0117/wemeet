@@ -2300,3 +2300,8 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
   .mg-grid { grid-template-columns: 1fr; gap: 2.6rem; margin-top: 2.6rem; }
   .mg-title { font-size: 1.35rem; }
 }
+/* 最新一篇：左圖右字，不佔整寬 */
+.mg-card--hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.6rem; align-items: center; }
+.mg-card--hero .mg-meta { margin-top: 0; }
+.mg-card--hero .mg-excerpt { -webkit-line-clamp: 3; }
+@media (max-width: 760px) { .mg-card--hero { grid-template-columns: 1fr; gap: 0; } .mg-card--hero .mg-meta { margin-top: 1.1rem; } }

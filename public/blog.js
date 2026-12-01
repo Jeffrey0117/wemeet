@@ -51,13 +51,15 @@ const postItem = (p, featured) => {
   const url = "/blog/" + encodeURIComponent(p.slug);
   const item = el("article", featured ? "mg-card mg-card--hero" : "mg-card");
   item.appendChild(coverBox(p, url, featured));
-  item.appendChild(metaRow(p));
+  const body = el("div", "mg-body");
+  body.appendChild(metaRow(p));
   const h = el("h2", "mg-title");
   const titleLink = el("a", null, p.title);
   titleLink.href = url;
   h.appendChild(titleLink);
-  item.appendChild(h);
-  if (p.excerpt) item.appendChild(el("p", "mg-excerpt", p.excerpt));
+  body.appendChild(h);
+  if (p.excerpt) body.appendChild(el("p", "mg-excerpt", p.excerpt));
+  item.appendChild(body);
   return item;
 };
 
