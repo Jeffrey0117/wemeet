@@ -349,3 +349,20 @@ h2 {
 .hv-salon-person h3 { font-size: 1.05rem; font-weight: 900; }
 .hv-salon-intro { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.7; }
 .hv-salon-count { font-size: 0.88rem; font-weight: 700; color: var(--accent); margin-top: 0.3rem; }
+
+/* ---------- 交叉跑馬燈彩帶 ---------- */
+.hv-ribbons { position: relative; height: 210px; overflow: hidden; }
+.hv-rb { position: absolute; left: -5%; width: 110%; overflow: hidden; padding: 0.9rem 0; box-shadow: 0 10px 24px rgba(42, 26, 20, 0.16); }
+.hv-rb--a { top: 58px; background: #2a1a14; color: #f7efe3; transform: rotate(-2.4deg); z-index: 2; }
+.hv-rb--b { top: 92px; background: var(--accent); color: #2a1a14; transform: rotate(2deg); z-index: 1; }
+.hv-rb-track { display: flex; width: max-content; animation: hv-rb-left 38s linear infinite; }
+.hv-rb--b .hv-rb-track { animation-name: hv-rb-right; animation-duration: 44s; }
+.hv-rb-track span { display: inline-flex; align-items: center; }
+.hv-rb-track > span, .hv-rb-dup > span { font-family: var(--serif); font-weight: 900; font-size: clamp(1.5rem, 3.2vw, 2.3rem); letter-spacing: 0.04em; white-space: nowrap; }
+.hv-rb-track i { font-style: normal; margin: 0 1.6rem; font-size: 1.4rem; }
+.hv-rb--a i { color: #e8b04b; }
+.hv-rb--b i { color: #2a1a14; }
+@keyframes hv-rb-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes hv-rb-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (max-width: 760px) { .hv-ribbons { height: 160px; } .hv-rb--a { top: 40px; } .hv-rb--b { top: 70px; } .hv-rb-track i { margin: 0 1rem; } }
+@media (prefers-reduced-motion: reduce) { .hv-rb-track { animation: none; } }
