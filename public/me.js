@@ -52,7 +52,7 @@ const renderQuickkyPreview = async (url) => {
 };
 
 const fillForm = (member) => {
-  $("member-hello").textContent = `嗨，${member.nickname || member.name || "Chill 友"}！`;
+  $("member-hello").textContent = `嗨，${member.nickname || member.name || "揪咖"}！你的名片、報名、信箱都在這裡`;
   $("m-nickname").value = member.nickname || "";
   $("m-contact").value = member.contact || "";
   $("m-ig").value = member.igHandle || "";
@@ -77,6 +77,13 @@ const fillCard = (member) => {
   view.hidden = !(member.slug && member.cardPublic !== false);
   view.href = "/@" + encodeURIComponent(member.slug || "");
   if (window.kakaCardEditor) window.kakaCardEditor.fill(member);
+  // 左欄小名片預覽
+  const lmuAvatar = (window.letmeuse && window.letmeuse.user && window.letmeuse.user.avatar) || "";
+  const avatar = member.quickkyAvatar || member.avatar || lmuAvatar;
+  if (avatar) $("mc-avatar").src = avatar;
+  $("mc-name").textContent = member.nickname || member.name || "揪咖";
+  $("mc-where").textContent = [member.job, member.city].filter(Boolean).join("・");
+  $("mc-url").textContent = member.slug ? "wemeet.pipee.tw/@" + member.slug : "";
 };
 
 /* ---------- 我的空檔月曆 ---------- */
