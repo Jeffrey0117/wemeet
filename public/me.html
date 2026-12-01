@@ -163,8 +163,8 @@
     <!-- 未登入 -->
     <div id="state-guest" class="guest" hidden>
       <div class="big"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="44" height="44"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></div>
-      <h1>加入 Chill 會員</h1>
-      <p class="me-sub">登入後資料只填一次，之後報名免重填，<br>還能建立你的 Quickky 名片卡。</p>
+      <h1>成為揪咖</h1>
+      <p class="me-sub">登入後資料只填一次，之後報名免重填，<br>還有一張自己的揪咖名片，沙龍的課也免費看。</p>
       <button class="btn btn-primary" id="btn-login">登入 / 註冊</button>
     </div>
 
@@ -263,6 +263,25 @@
         <label class="field">住哪一帶
           <input type="text" id="m-city" maxlength="40" placeholder="例：台中西屯">
         </label>
+        <label class="field">我提供
+          <input type="text" id="m-offer" maxlength="80" placeholder="例：網站製作、品牌攝影、英文家教">
+        </label>
+        <label class="field">我在找
+          <input type="text" id="m-seek" maxlength="80" placeholder="例：合作夥伴、找設計師、想認識創業的人">
+        </label>
+        <div class="field">我的連結
+          <div id="kc-links-ed" class="kc-ed-list"></div>
+          <button type="button" class="kc-ed-add" id="kc-link-add">＋ 新增連結</button>
+        </div>
+        <div class="field">作品
+          <div id="kc-works-ed" class="kc-ed-list"></div>
+          <button type="button" class="kc-ed-add" id="kc-work-add">＋ 新增作品</button>
+          <input type="file" id="kc-work-file" accept="image/*" hidden>
+          <p class="me-msg" id="kc-work-msg" role="status" style="text-align:left; margin:0.3rem 0 0"></p>
+        </div>
+        <label class="field">我的 Classroo 店（選填）
+          <input type="text" id="m-classroo" maxlength="300" placeholder="有在 Classroo 賣課或商品就貼網址">
+        </label>
         <label class="wall-toggle"><input type="checkbox" id="m-card-public"> 公開我的名片</label>
         <label class="wall-toggle"><input type="checkbox" id="m-card-ig"> 名片上放我的 IG</label>
         <a class="btn btn-ghost me-kc-view" id="m-card-view" href="#" target="_blank" rel="noopener" hidden>看我的名片 →</a>
@@ -301,6 +320,7 @@
 
 <script src="/lmu.js?v=__BUILD__"></script>
 <script src="/me-inbox.js?v=__BUILD__"></script>
+<script src="/me-card.js?v=__BUILD__"></script>
 <script src="/me.js?v=__BUILD__"></script>
 </body>
 </html>

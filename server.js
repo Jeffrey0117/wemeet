@@ -666,7 +666,8 @@ const handlePulse = async (res) => {
 const QUICKKY_URL_RE = /^https:\/\/quickky\.(isnowfriend\.com|pipee\.tw)\/\S*$/;
 
 // showOnWall 原樣傳回（undefined = 從未表態，前端拿來決定預設勾選）
-const memberPublic = ({ sub, email, name, nickname, contact, igHandle, quickkyUrl, bio, showOnWall, quickkyAvatar, availability, age, slug, job, city, avatar, cardPublic, cardShowIg }) => ({
+const memberPublic = ({ sub, email, name, nickname, contact, igHandle, quickkyUrl, bio, showOnWall, quickkyAvatar, availability, age, slug, job, city, avatar, cardPublic, cardShowIg, links, works, offer, seek, classrooUrl }) => ({
+  links: links || [], works: works || [], offer: offer || "", seek: seek || "", classrooUrl: classrooUrl || "",
   sub, email, name, nickname, contact, igHandle, quickkyUrl, bio, showOnWall, quickkyAvatar, availability: availability || {}, age: age || 0,
   slug: slug || "", job: job || "", city: city || "", avatar: avatar || "", cardPublic: cardPublic !== false, cardShowIg: cardShowIg !== false,
 });
@@ -791,6 +792,11 @@ const handleMe = (req, res) => {
           avatar: "avatar" in body ? cleanAvatarUrl(body.avatar) : base.avatar || "",
           cardPublic: "cardPublic" in body ? body.cardPublic !== false : base.cardPublic !== false,
           cardShowIg: "cardShowIg" in body ? body.cardShowIg !== false : base.cardShowIg !== false,
+          links: "links" in body ? kaka.cleanLinks(body.links) : base.links || [],
+          works: "works" in body ? kaka.cleanWorks(body.works) : base.works || [],
+          offer: "offer" in body ? kaka.cleanLine(body.offer) : base.offer || "",
+          seek: "seek" in body ? kaka.cleanLine(body.seek) : base.seek || "",
+          classrooUrl: "classrooUrl" in body ? kaka.cleanUrl(body.classrooUrl) : base.classrooUrl || "",
           updatedAt: new Date().toISOString(),
         };
         // 撈頭貼期間名冊可能被別的請求改過，重讀避免蓋掉
@@ -957,6 +963,9 @@ const kakaRoutes = createKakaRoutes({
   sendJson,
   publicDir: PUBLIC_DIR,
   buildId: () => BUILD_ID,
+  uploadsDir: UPLOADS_DIR,
+  lmuUser: (req) => lmuUser(req),
+  rateLimited: (req) => rateLimited(clientIp(req)),
 });
 
 // 人氣統計（src/hits.js）

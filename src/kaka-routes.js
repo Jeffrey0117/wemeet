@@ -2,6 +2,7 @@
 // /vendor/qrcode.js（名片上的 QR 碼，qrcode-generator，MIT）。
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 const { cardView, kakaStats } = require("./kaka");
 
 const SITE = "https://wemeet.pipee.tw";
@@ -47,9 +48,76 @@ function createKakaRoutes(deps) {
     res.end(html);
   };
 
+  // 名片作品圖：揪咖登入才能傳，前端先縮到 1200px 再送（data URL），最大 3MB
+  const IMG_MAX = 3 * 1024 * 1024;
+  const uploadWorkImage = (req, res) => {
+    if (!deps.lmuUser(req)) {
+      deps.sendJson(res, 401, { error: "先登入" });
+      return;
+    }
+    if (deps.rateLimited(req)) {
+      deps.sendJson(res, 429, { error: "傳太快了，休息一下再試" });
+      return;
+    }
+    let body = "";
+    let tooLarge = false;
+    req.on("data", (chunk) => {
+      body += chunk;
+      if (body.length > IMG_MAX * 1.4) {
+        tooLarge = true;
+        req.destroy();
+      }
+    });
+    req.on("close", () => {
+      if (tooLarge) deps.sendJson(res, 413, { error: "圖片太大了，換一張" });
+    });
+    req.on("end", () => {
+      if (tooLarge) return;
+      let parsed = {};
+      try {
+        parsed = JSON.parse(body);
+      } catch (err) {
+        deps.sendJson(res, 400, { error: "格式不對" });
+        return;
+      }
+      const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(parsed.data || ""));
+      const buf = m ? Buffer.from(m[2], "base64") : null;
+      if (!buf || !buf.length || buf.length > IMG_MAX) {
+        deps.sendJson(res, 400, { error: "圖片格式不對或太大，換一張" });
+        return;
+      }
+      const ext = m[1] === "png" ? "png" : m[1] === "webp" ? "webp" : "jpg";
+      const id = "kw_" + crypto.randomBytes(10).toString("hex") + "." + ext;
+      fs.writeFile(path.join(deps.uploadsDir, id), buf, (err) => {
+        if (err) deps.sendJson(res, 500, { error: "存檔失敗，再試一次" });
+        else deps.sendJson(res, 200, { image: "/kaka-img/" + id });
+      });
+    });
+  };
+
+  const IMG_TYPES = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
+  const sendWorkImage = (res, file) => {
+    const full = path.join(deps.uploadsDir, file);
+    if (!fs.existsSync(full)) {
+      res.writeHead(404).end();
+      return;
+    }
+    res.writeHead(200, { "Content-Type": IMG_TYPES[file.split(".").pop()], "Cache-Control": "public, max-age=31536000, immutable" });
+    fs.createReadStream(full).pipe(res);
+  };
+
   /** 處理了就回 true。 */
   return (req, res, pathname) => {
+    if (req.method === "POST" && pathname === "/api/me/work-image") {
+      uploadWorkImage(req, res);
+      return true;
+    }
     if (req.method !== "GET" && req.method !== "HEAD") return false;
+    const img = pathname.match(/^\/kaka-img\/(kw_[a-f0-9]{20}\.(?:jpg|png|webp))$/);
+    if (img) {
+      sendWorkImage(res, img[1]);
+      return true;
+    }
     const page = pathname.match(SLUG_PATH_RE);
     if (page) {
       sendCardPage(res, page[1]);

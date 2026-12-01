@@ -42,10 +42,55 @@
   if (card.since) facts.appendChild(mk("span", null, `${card.since.replace("-", " 年 ")} 月成為揪咖`));
   if (facts.children.length) box.appendChild(facts);
 
+  // 商業交流：我提供／我在找
+  if (card.offer || card.seek) {
+    const biz = mk("div", "kc-biz");
+    if (card.offer) {
+      const cell = mk("div", "kc-biz-cell");
+      cell.append(mk("span", "kc-biz-h", "我提供"), mk("p", null, card.offer));
+      biz.appendChild(cell);
+    }
+    if (card.seek) {
+      const cell = mk("div", "kc-biz-cell kc-biz-cell--seek");
+      cell.append(mk("span", "kc-biz-h", "我在找"), mk("p", null, card.seek));
+      biz.appendChild(cell);
+    }
+    box.appendChild(biz);
+  }
+
+  // 連結：一條一顆大按鈕，貼什麼平台就配什麼圖示
+  const icon = window.KAKA_ICONS || (() => "");
+  const linkBtn = (className, kind, text, href) => {
+    const a = link(className, null, href);
+    a.innerHTML = icon(kind);
+    a.appendChild(mk("span", null, text));
+    return a;
+  };
   const links = mk("div", "kc-links");
-  if (card.igHandle) links.appendChild(link("kc-btn", "IG @" + card.igHandle, "https://www.instagram.com/" + encodeURIComponent(card.igHandle)));
-  if (card.quickkyUrl) links.appendChild(link("kc-btn kc-btn--ghost", "看我的 Quickky", card.quickkyUrl));
+  if (card.classrooUrl) links.appendChild(linkBtn("kc-btn kc-btn--shop", "classroo", "我的 Classroo 店", card.classrooUrl));
+  if (card.igHandle) links.appendChild(linkBtn("kc-btn", "instagram", "IG @" + card.igHandle, "https://www.instagram.com/" + encodeURIComponent(card.igHandle)));
+  (card.links || []).forEach((l) => {
+    const isIgDup = card.igHandle && l.kind === "instagram" && l.url.toLowerCase().includes(card.igHandle.toLowerCase());
+    if (!isIgDup) links.appendChild(linkBtn("kc-btn", l.kind, l.label || l.name, l.url));
+  });
+  if (card.quickkyUrl) links.appendChild(linkBtn("kc-btn kc-btn--ghost", "portaly", "看我的 Quickky", card.quickkyUrl));
   if (links.children.length) box.appendChild(links);
+
+  // 作品
+  if (card.works && card.works.length) {
+    box.appendChild(mk("p", "kc-sec-h", "作品"));
+    const grid = mk("div", "kc-works");
+    card.works.forEach((w) => {
+      const item = w.url ? link("kc-work", null, w.url) : mk("div", "kc-work");
+      const img = mk("img");
+      img.src = w.image;
+      img.alt = w.title;
+      img.loading = "lazy";
+      item.append(img, mk("span", "kc-work-title", w.title));
+      grid.appendChild(item);
+    });
+    box.appendChild(grid);
+  }
 
   if (typeof window.qrcode === "function") {
     const qr = window.qrcode(0, "M");

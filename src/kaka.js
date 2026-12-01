@@ -67,6 +67,80 @@ const meetupsOf = (sub, signups, events, today) => {
 
 const hasPublicCard = (m) => Boolean(m && m.slug && m.cardPublic !== false);
 
+/* ---------- 名片上的連結、作品、我提供／我在找 ---------- */
+const MAX_LINKS = 12;
+const MAX_WORKS = 9;
+const WORK_IMG_RE = /^\/kaka-img\/kw_[a-f0-9]{20}\.(jpg|png|webp)$/;
+
+// 貼網址就認得是哪個平台（名片上配對應圖示）
+const PLATFORMS = [
+  [/(^|\.)instagram\.com$/, "instagram", "Instagram"],
+  [/(^|\.)threads\.(net|com)$/, "threads", "Threads"],
+  [/(^|\.)(youtube\.com|youtu\.be)$/, "youtube", "YouTube"],
+  [/(^|\.)(facebook\.com|fb\.com)$/, "facebook", "Facebook"],
+  [/(^|\.)linkedin\.com$/, "linkedin", "LinkedIn"],
+  [/(^|\.)(x\.com|twitter\.com)$/, "x", "X"],
+  [/(^|\.)tiktok\.com$/, "tiktok", "TikTok"],
+  [/(^|\.)github\.com$/, "github", "GitHub"],
+  [/(^|\.)(line\.me|lin\.ee)$/, "line", "LINE"],
+  [/(^|\.)classroo\.tw$/, "classroo", "Classroo"],
+  [/(^|\.)portaly\.cc$/, "portaly", "Portaly"],
+];
+
+const cleanUrl = (raw) => {
+  let url = String(raw || "").trim().replace(/\s+/g, "").slice(0, 300);
+  if (!url) return "";
+  if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+  url = url.replace(/^http:\/\//i, "https://");
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && u.hostname.includes(".") ? u.toString() : "";
+  } catch (err) {
+    return "";
+  }
+};
+
+const platformOf = (url) => {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+    const hit = PLATFORMS.find(([re]) => re.test(host));
+    return hit ? { kind: hit[1], name: hit[2] } : { kind: "web", name: host };
+  } catch (err) {
+    return { kind: "web", name: "" };
+  }
+};
+
+/** 連結清單：只收 https、去重、最多 12 條；label 沒填就用平台名。 */
+const cleanLinks = (raw) => {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of raw.slice(0, 30)) {
+    const url = cleanUrl(item && item.url);
+    if (!url || seen.has(url)) continue;
+    seen.add(url);
+    out.push({ url, label: String((item && item.label) || "").trim().slice(0, 30) });
+    if (out.length >= MAX_LINKS) break;
+  }
+  return out;
+};
+
+/** 作品：圖一定要是揪可樂上傳的（/kaka-img/...），標題必填，網址選填。 */
+const cleanWorks = (raw) => {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .slice(0, 30)
+    .map((w) => ({
+      image: WORK_IMG_RE.test(String((w && w.image) || "")) ? w.image : "",
+      title: String((w && w.title) || "").trim().slice(0, 40),
+      url: cleanUrl(w && w.url),
+    }))
+    .filter((w) => w.image && w.title)
+    .slice(0, MAX_WORKS);
+};
+
+const cleanLine = (v) => String(v || "").trim().replace(/\s+/g, " ").slice(0, 80);
+
 /** 名片頁要的資料；沒有公開名片就 null。 */
 const cardView = (member, signups, events, today) => {
   if (!hasPublicCard(member)) return null;
@@ -79,6 +153,11 @@ const cardView = (member, signups, events, today) => {
     bio: member.bio || member.quickkyBio || "",
     igHandle: member.cardShowIg === false ? "" : String(member.igHandle || "").replace(/^@+/, ""),
     quickkyUrl: member.quickkyUrl || "",
+    classrooUrl: member.classrooUrl || "",
+    offer: member.offer || "",
+    seek: member.seek || "",
+    links: cleanLinks(member.links).map((l) => ({ ...l, ...platformOf(l.url) })),
+    works: cleanWorks(member.works),
     meetups: meetupsOf(member.sub, signups, events, today),
     since: String(member.createdAt || "").slice(0, 7),
   };
@@ -116,4 +195,4 @@ const kakaStats = (members, events, today) => {
   };
 };
 
-module.exports = { cleanSlug, isValidSlug, findBySlug, slugAvailable, pickSlug, avatarOf, meetupsOf, hasPublicCard, cardView, comingTo, kakaStats };
+module.exports = { cleanUrl, platformOf, cleanLinks, cleanWorks, cleanLine, WORK_IMG_RE, cleanSlug, isValidSlug, findBySlug, slugAvailable, pickSlug, avatarOf, meetupsOf, hasPublicCard, cardView, comingTo, kakaStats };

@@ -63,3 +63,36 @@ test("這場誰要來：有名片的給網址，其他只給名字，候補不�
 test("數字條：揪咖數、名片數、近 30 天場次（隱藏的不算）", () => {
   assert.deepStrictEqual(k.kakaStats(members, events, "2026-12-01"), { kakas: 3, cards: 1, events30: 1 });
 });
+
+test("連結：補 https、擋非網址、去重、認平台", () => {
+  const links = k.cleanLinks([
+    { url: "instagram.com/we_i_meet" },
+    { url: "https://instagram.com/we_i_meet" },
+    { url: "javascript:alert(1)" },
+    { url: "http://my.site.tw/work", label: "作品集" },
+    { url: "not a url" },
+  ]);
+  assert.deepStrictEqual(links.map((l) => l.url), ["https://instagram.com/we_i_meet", "https://my.site.tw/work"]);
+  assert.strictEqual(links[1].label, "作品集");
+  assert.strictEqual(k.platformOf("https://www.youtube.com/@x").kind, "youtube");
+  assert.strictEqual(k.platformOf("https://classroo.tw/abc").kind, "classroo");
+  assert.deepStrictEqual(k.platformOf("https://my.site.tw/work"), { kind: "web", name: "my.site.tw" });
+});
+
+test("作品：圖只能是揪可樂上傳的、標題必填", () => {
+  const ok = "/kaka-img/kw_0123456789abcdef0123.jpg";
+  const works = k.cleanWorks([
+    { image: ok, title: "品牌網站", url: "site.tw" },
+    { image: "https://evil.tw/x.jpg", title: "外站圖" },
+    { image: ok, title: "" },
+  ]);
+  assert.deepStrictEqual(works, [{ image: ok, title: "品牌網站", url: "https://site.tw/" }]);
+});
+
+test("名片帶出連結（含平台）、作品、我提供／我在找", () => {
+  const m = { ...members.a, offer: "網站製作", seek: "找設計師", links: [{ url: "https://threads.net/@ming" }], works: [] };
+  const card = k.cardView(m, [], []);
+  assert.strictEqual(card.offer, "網站製作");
+  assert.strictEqual(card.seek, "找設計師");
+  assert.strictEqual(card.links[0].kind, "threads");
+});

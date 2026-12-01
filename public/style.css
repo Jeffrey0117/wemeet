@@ -2352,3 +2352,27 @@ a.ev-att--card:hover { background: #fff3e8; }
 .kk-pill-live i { width: 8px; height: 8px; border-radius: 50%; background: #3ecf6e; box-shadow: 0 0 0 3px rgba(62, 207, 110, 0.22); }
 
 .sl-hero .kk-pill { margin-bottom: 1.4rem; }
+/* 名片：我提供／我在找、連結圖示、作品 */
+.kc-biz { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin-top: 1.4rem; text-align: left; }
+.kc-biz-cell { background: #fff3e8; border-radius: 12px; padding: 0.8rem 1rem; }
+.kc-biz-cell--seek { background: #eef3ee; }
+.kc-biz-h { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; color: #c1622f; }
+.kc-biz-cell--seek .kc-biz-h { color: #4f7a5c; }
+.kc-biz-cell p { margin: 0.25rem 0 0; color: #1f1410; font-weight: 700; line-height: 1.6; }
+.kc-btn { display: flex; align-items: center; justify-content: center; gap: 0.55rem; }
+.kc-btn svg { flex: none; }
+.kc-btn--shop { background: #2a1a14; }
+.kc-sec-h { margin: 1.8rem 0 0.7rem; text-align: left; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em; color: var(--cola-soft); }
+.kc-works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; text-align: left; }
+.kc-work { display: block; text-decoration: none; color: #1f1410; }
+.kc-work img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; background: var(--cream-deep); }
+.kc-work-title { display: block; margin-top: 0.35rem; font-size: 0.88rem; font-weight: 700; }
+/* 揪咖中心：名片連結／作品編輯 */
+.kc-ed-list { display: grid; gap: 0.5rem; margin-top: 0.4rem; }
+.kc-ed-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 0.4rem; align-items: center; }
+.kc-ed-work { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; }
+.kc-ed-work img { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; }
+.kc-ed-work-fields { display: grid; gap: 0.35rem; }
+.kc-ed-remove { background: none; border: 0; color: var(--cola-soft); font-size: 0.82rem; cursor: pointer; }
+.kc-ed-add { margin-top: 0.5rem; background: none; border: 1.5px dashed var(--cream-deep); border-radius: 10px; padding: 0.55rem 1rem; color: #c1622f; font-weight: 700; cursor: pointer; width: 100%; }
+@media (max-width: 560px) { .kc-ed-row { grid-template-columns: 1fr auto; } .kc-ed-row input:nth-child(2) { grid-column: 1; } }

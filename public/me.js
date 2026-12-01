@@ -76,6 +76,7 @@ const fillCard = (member) => {
   const view = $("m-card-view");
   view.hidden = !(member.slug && member.cardPublic !== false);
   view.href = "/@" + encodeURIComponent(member.slug || "");
+  if (window.kakaCardEditor) window.kakaCardEditor.fill(member);
 };
 
 /* ---------- 我的空檔月曆 ---------- */
@@ -218,6 +219,7 @@ const saveMember = async () => {
         cardPublic: $("m-card-public").checked,
         cardShowIg: $("m-card-ig").checked,
         avatar: (window.letmeuse && window.letmeuse.user && window.letmeuse.user.avatar) || "",
+        ...(window.kakaCardEditor ? window.kakaCardEditor.collect() : {}),
       }),
     });
     const data = await res.json();
