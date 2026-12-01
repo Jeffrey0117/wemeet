@@ -77,6 +77,7 @@ const fillCard = (member) => {
   view.hidden = !(member.slug && member.cardPublic !== false);
   view.href = "/@" + encodeURIComponent(member.slug || "");
   if (window.kakaCardEditor) window.kakaCardEditor.fill(member);
+  if (window.loadMyKakas) window.loadMyKakas();
   // 左欄小名片預覽
   const lmuAvatar = (window.letmeuse && window.letmeuse.user && window.letmeuse.user.avatar) || "";
   const avatar = member.quickkyAvatar || member.avatar || lmuAvatar;

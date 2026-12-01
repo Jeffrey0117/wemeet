@@ -4,6 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { cardView, kakaStats } = require("./kaka");
+const links = require("./kaka-links");
 
 const SITE = "https://wemeet.pipee.tw";
 const SLUG_PATH_RE = /^\/@([A-Za-z0-9_-]{2,30})\/?$/;
@@ -14,7 +15,8 @@ const escHtml = (v) =>
 
 /**
  * @param {{ readMembers: () => object, readSignups: () => any[], readEvents: () => any[],
- *           sendJson: Function, publicDir: string, buildId: () => string }} deps
+ *           sendJson: Function, publicDir: string, buildId: () => string, uploadsDir: string,
+ *           lmuUser: Function, rateLimited: Function, readLinks: () => any[], writeLinks: Function }} deps
  */
 function createKakaRoutes(deps) {
   const findCard = (slug) => {
@@ -106,10 +108,98 @@ function createKakaRoutes(deps) {
     fs.createReadStream(full).pipe(res);
   };
 
+  /* ---------- 交換名片（src/kaka-links.js） ---------- */
+  const memberBySlug = (members, slug) => {
+    const want = String(slug || "").toLowerCase();
+    return Object.values(members).find((m) => m && m.slug && m.slug.toLowerCase() === want) || null;
+  };
+
+  // 看名片：登入者是本人或交換過，才多給 LINE
+  const sendCardJson = (req, res, slug) => {
+    const members = deps.readMembers();
+    const owner = memberBySlug(members, slug);
+    const card = owner ? cardView(owner, deps.readSignups(), deps.readEvents()) : null;
+    if (!card) {
+      deps.sendJson(res, 404, { error: "not found" });
+      return;
+    }
+    const viewer = deps.lmuUser(req);
+    const isMe = Boolean(viewer && viewer.sub === owner.sub);
+    const connected = Boolean(viewer && !isMe && links.isConnected(deps.readLinks(), viewer.sub, owner.sub));
+    const extra = isMe || connected ? { lineUrl: links.lineUrl(owner.lineId) } : {};
+    deps.sendJson(res, 200, { card: { ...card, ...extra }, isMe, connected, loggedIn: Boolean(viewer) });
+  };
+
+  const exchange = (req, res, slug) => {
+    const viewer = deps.lmuUser(req);
+    if (!viewer) {
+      deps.sendJson(res, 401, { error: "先成為揪咖才能交換名片", needLogin: true });
+      return;
+    }
+    const members = deps.readMembers();
+    const owner = memberBySlug(members, slug);
+    if (!owner || owner.cardPublic === false) {
+      deps.sendJson(res, 404, { error: "找不到這張名片" });
+      return;
+    }
+    if (owner.sub === viewer.sub) {
+      deps.sendJson(res, 400, { error: "這是你自己的名片" });
+      return;
+    }
+    const current = deps.readLinks();
+    const met = links.metEvent(viewer.sub, owner.sub, deps.readSignups(), deps.readEvents());
+    const next = links.connect(current, viewer.sub, owner.sub, new Date().toISOString(), met);
+    const done = () => deps.sendJson(res, 200, { ok: true, lineUrl: links.lineUrl(owner.lineId) });
+    if (next === current) {
+      done();
+      return;
+    }
+    deps.writeLinks(next, (err) => (err ? deps.sendJson(res, 500, { error: "存檔失敗，再試一次" }) : done()));
+  };
+
+  const myList = (req, res) => {
+    const viewer = deps.lmuUser(req);
+    if (!viewer) {
+      deps.sendJson(res, 401, { error: "unauthorized" });
+      return;
+    }
+    deps.sendJson(res, 200, { kakas: links.myKakas(viewer.sub, deps.readLinks(), deps.readMembers(), deps.readEvents()) });
+  };
+
+  const removeOne = (req, res, slug) => {
+    const viewer = deps.lmuUser(req);
+    if (!viewer) {
+      deps.sendJson(res, 401, { error: "unauthorized" });
+      return;
+    }
+    const other = memberBySlug(deps.readMembers(), slug);
+    if (!other) {
+      deps.sendJson(res, 404, { error: "not found" });
+      return;
+    }
+    deps.writeLinks(links.disconnect(deps.readLinks(), viewer.sub, other.sub), (err) =>
+      err ? deps.sendJson(res, 500, { error: "存檔失敗" }) : deps.sendJson(res, 200, { ok: true })
+    );
+  };
+
   /** 處理了就回 true。 */
   return (req, res, pathname) => {
     if (req.method === "POST" && pathname === "/api/me/work-image") {
       uploadWorkImage(req, res);
+      return true;
+    }
+    const ex = pathname.match(/^\/api\/kaka\/([A-Za-z0-9_-]{2,30})\/exchange$/);
+    if (req.method === "POST" && ex) {
+      exchange(req, res, ex[1]);
+      return true;
+    }
+    const rm = pathname.match(/^\/api\/me\/kakas\/([A-Za-z0-9_-]{2,30})$/);
+    if (req.method === "DELETE" && rm) {
+      removeOne(req, res, rm[1]);
+      return true;
+    }
+    if (req.method === "GET" && pathname === "/api/me/kakas") {
+      myList(req, res);
       return true;
     }
     if (req.method !== "GET" && req.method !== "HEAD") return false;
@@ -125,9 +215,7 @@ function createKakaRoutes(deps) {
     }
     const api = pathname.match(/^\/api\/kaka\/([A-Za-z0-9_-]{2,30})$/);
     if (api) {
-      const card = findCard(api[1]);
-      if (card) deps.sendJson(res, 200, { card });
-      else deps.sendJson(res, 404, { error: "not found" });
+      sendCardJson(req, res, api[1]);
       return true;
     }
     if (pathname === "/api/kaka-stats") {

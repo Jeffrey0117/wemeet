@@ -58,6 +58,10 @@
     box.appendChild(biz);
   }
 
+  // 交換名片：掃了就按這顆，雙方存進「我的揪咖」，LINE 也解鎖
+  const exBox = mk("div", "kc-exchange");
+  box.appendChild(exBox);
+
   // 連結：一條一顆大按鈕，貼什麼平台就配什麼圖示
   const icon = window.KAKA_ICONS || (() => "");
   const linkBtn = (className, kind, text, href) => {
@@ -116,6 +120,76 @@
   });
   box.appendChild(share);
   root.appendChild(box);
+
+  /* ---------- 交換名片 ---------- */
+  const PENDING = "wemeet-pending-exchange";
+  const lineBtn = (url) => {
+    const a = link("kc-btn kc-btn--line", null, url);
+    a.innerHTML = icon("line");
+    a.appendChild(mk("span", null, "加 LINE"));
+    return a;
+  };
+  const showDone = (lineUrl, fresh) => {
+    exBox.textContent = "";
+    exBox.appendChild(mk("p", "kc-ex-done", fresh ? "交換好了 ✓ 已存進你的「我的揪咖」" : "你們交換過名片了 ✓"));
+    if (lineUrl) exBox.appendChild(lineBtn(lineUrl));
+  };
+  const doExchange = async () => {
+    const res = await fetch("/api/kaka/" + encodeURIComponent(card.slug) + "/exchange", { method: "POST", headers: lmuAuthHeaders() });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok) showDone(out.lineUrl, true);
+    else exBox.appendChild(mk("p", "kc-ex-note", out.error || "交換沒成功，再按一次"));
+  };
+  const showButton = (sdk) => {
+    exBox.textContent = "";
+    const btn = mk("button", "kc-btn kc-btn--exchange", "交換名片");
+    btn.type = "button";
+    btn.addEventListener("click", async () => {
+      if (sdk && sdk.user) {
+        btn.disabled = true;
+        await doExchange();
+        return;
+      }
+      try {
+        sessionStorage.setItem(PENDING, card.slug);
+      } catch (err) {}
+      if (sdk) sdk.login();
+    });
+    exBox.append(btn, mk("p", "kc-ex-note", "交換後就看得到 LINE，也會存進你的揪咖人脈簿"));
+  };
+  const showMine = (lineUrl) => {
+    exBox.textContent = "";
+    const note = mk("p", "kc-ex-done", "這是你的名片，");
+    const edit = mk("a", null, "去揪咖中心編輯 →");
+    edit.href = "/me#card";
+    note.appendChild(edit);
+    exBox.appendChild(note);
+    if (lineUrl) exBox.appendChild(lineBtn(lineUrl));
+  };
+  const syncExchange = async (sdk) => {
+    try {
+      const res = await fetch("/api/kaka/" + encodeURIComponent(card.slug), { headers: lmuAuthHeaders() });
+      const out = await res.json();
+      if (out.isMe) return showMine(out.card.lineUrl);
+      if (out.connected) return showDone(out.card.lineUrl, false);
+      let pending = "";
+      try {
+        pending = sessionStorage.getItem(PENDING) || "";
+        sessionStorage.removeItem(PENDING);
+      } catch (err) {}
+      if (pending === card.slug && sdk && sdk.user) return doExchange();
+      showButton(sdk);
+    } catch (err) {
+      showButton(sdk);
+    }
+  };
+  showButton(null);
+  if (typeof waitForLetMeUse === "function") {
+    waitForLetMeUse().then((sdk) => {
+      syncExchange(sdk);
+      if (sdk) sdk.onAuthChange(() => syncExchange(sdk));
+    });
+  }
 
   const cta = mk("section", "kc-cta");
   cta.appendChild(mk("p", "kc-cta-h", "我也要一張揪咖名片"));

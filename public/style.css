@@ -2376,3 +2376,11 @@ a.ev-att--card:hover { background: #fff3e8; }
 .kc-ed-remove { background: none; border: 0; color: var(--cola-soft); font-size: 0.82rem; cursor: pointer; }
 .kc-ed-add { margin-top: 0.5rem; background: none; border: 1.5px dashed var(--cream-deep); border-radius: 10px; padding: 0.55rem 1rem; color: #c1622f; font-weight: 700; cursor: pointer; width: 100%; }
 @media (max-width: 560px) { .kc-ed-row { grid-template-columns: 1fr auto; } .kc-ed-row input:nth-child(2) { grid-column: 1; } }
+/* 名片：交換名片 */
+.kc-exchange { margin-top: 1.4rem; display: grid; gap: 0.5rem; }
+.kc-btn--exchange { background: #2a1a14; color: #fff; border: 0; font-size: 1.05rem; padding: 1rem; cursor: pointer; font-family: inherit; width: 100%; }
+.kc-btn--exchange:disabled { opacity: 0.6; }
+.kc-btn--line { background: #06c755; }
+.kc-ex-note { margin: 0; font-size: 0.82rem; color: var(--cola-soft); }
+.kc-ex-done { margin: 0; font-weight: 700; color: #4d7d61; }
+.kc-ex-done a { color: #c1622f; }

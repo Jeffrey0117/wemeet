@@ -105,6 +105,15 @@
     .avail-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 3px; }
     .lg-day { background: #ffe3c9; } .lg-night { background: #d9d2ec; } .lg-both { background: #c1622f; }
 
+    .mk-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid var(--cream-deep); }
+    .mk-ava { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--cream-deep); }
+    .mk-ava--blank { display: grid; place-items: center; background: #c1622f; color: #fff; font-weight: 900; }
+    .mk-info { display: grid; gap: 0.1rem; font-size: 0.86rem; color: var(--cola-soft); min-width: 0; }
+    .mk-info b { color: #1f1410; font-size: 1rem; }
+    .mk-met { color: #c1622f; }
+    .mk-acts { display: flex; gap: 0.8rem; align-items: center; font-size: 0.88rem; }
+    .mk-line { background: #06c755; color: #fff; padding: 0.35rem 0.8rem; border-radius: 4px; text-decoration: none; font-weight: 700; }
+    .mk-view { color: #c1622f; font-weight: 700; text-decoration: none; }
     .mc-savebar { position: sticky; bottom: 0; background: var(--cream); padding: 0.9rem 0 1rem; border-top: 1px solid var(--cream-deep); }
     @media (max-width: 880px) {
       .mc-grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -162,6 +171,7 @@
           <a class="mc-btn mc-btn--primary mc-btn--block" id="m-card-view" href="#" target="_blank" rel="noopener" hidden>看我的名片 →</a>
         </div>
         <nav class="mc-toc">
+          <a href="#my-kakas">我的揪咖</a>
           <a href="#my-signups">我的報名</a>
           <a href="#card">我的揪咖名片</a>
           <a href="#basic">基本資料</a>
@@ -179,6 +189,11 @@
           <div id="inbox-list"></div>
         </section>
 
+        <section class="mc-sec" id="my-kakas">
+          <h2>我的揪咖</h2>
+          <div id="kakas-list"></div>
+        </section>
+
         <section class="mc-sec" id="my-signups" hidden>
           <h2>我的報名</h2>
           <div id="signup-list"></div>
@@ -186,7 +201,7 @@
 
         <section class="mc-sec" id="card">
           <h2>我的揪咖名片</h2>
-          <p class="mc-hint">暱稱、頭貼、職業、地區、自我介紹、IG 會放在這張名片上。小聚現場給人掃一下，就交換好了。</p>
+          <p class="mc-hint">LINE、IG、作品、所有聯絡方式都填在這裡一次就好。小聚現場不用互掃 LINE，給人掃這張名片、按「交換名片」就好。</p>
           <label class="field">名片網址
             <span class="me-kc-url"><span>wemeet.pipee.tw/@</span><input type="text" id="m-slug" maxlength="30" placeholder="英文小寫或數字" autocapitalize="off" spellcheck="false"></span>
           </label>
@@ -198,6 +213,9 @@
               <input type="text" id="m-city" maxlength="40" placeholder="例：台中西屯">
             </label>
           </div>
+          <label class="field">LINE ID（交換過名片的人才看得到）
+            <input type="text" id="m-line" maxlength="30" placeholder="例：jeffrey117" autocapitalize="off" spellcheck="false">
+          </label>
           <div class="mc-two">
             <label class="field">我提供
               <input type="text" id="m-offer" maxlength="80" placeholder="例：網站製作、品牌攝影">
@@ -345,6 +363,7 @@
 <script src="/lmu.js?v=__BUILD__"></script>
 <script src="/me-inbox.js?v=__BUILD__"></script>
 <script src="/me-card.js?v=__BUILD__"></script>
+<script src="/me-kakas.js?v=__BUILD__"></script>
 <script src="/me.js?v=__BUILD__"></script>
 </body>
 </html>

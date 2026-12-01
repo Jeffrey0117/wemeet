@@ -115,6 +115,7 @@ window.kakaCardEditor = (() => {
       $("m-offer").value = member.offer || "";
       $("m-seek").value = member.seek || "";
       $("m-classroo").value = member.classrooUrl || "";
+      $("m-line").value = member.lineId || "";
       renderLinks();
       renderWorks();
     },
@@ -125,6 +126,7 @@ window.kakaCardEditor = (() => {
         offer: $("m-offer").value.trim(),
         seek: $("m-seek").value.trim(),
         classrooUrl: $("m-classroo").value.trim(),
+        lineId: $("m-line").value.trim(),
       };
     },
   };

@@ -666,8 +666,8 @@ const handlePulse = async (res) => {
 const QUICKKY_URL_RE = /^https:\/\/quickky\.(isnowfriend\.com|pipee\.tw)\/\S*$/;
 
 // showOnWall 原樣傳回（undefined = 從未表態，前端拿來決定預設勾選）
-const memberPublic = ({ sub, email, name, nickname, contact, igHandle, quickkyUrl, bio, showOnWall, quickkyAvatar, availability, age, slug, job, city, avatar, cardPublic, cardShowIg, links, works, offer, seek, classrooUrl }) => ({
-  links: links || [], works: works || [], offer: offer || "", seek: seek || "", classrooUrl: classrooUrl || "",
+const memberPublic = ({ sub, email, name, nickname, contact, igHandle, quickkyUrl, bio, showOnWall, quickkyAvatar, availability, age, slug, job, city, avatar, cardPublic, cardShowIg, links, works, offer, seek, classrooUrl, lineId }) => ({
+  links: links || [], works: works || [], offer: offer || "", seek: seek || "", classrooUrl: classrooUrl || "", lineId: lineId || "",
   sub, email, name, nickname, contact, igHandle, quickkyUrl, bio, showOnWall, quickkyAvatar, availability: availability || {}, age: age || 0,
   slug: slug || "", job: job || "", city: city || "", avatar: avatar || "", cardPublic: cardPublic !== false, cardShowIg: cardShowIg !== false,
 });
@@ -797,6 +797,7 @@ const handleMe = (req, res) => {
           offer: "offer" in body ? kaka.cleanLine(body.offer) : base.offer || "",
           seek: "seek" in body ? kaka.cleanLine(body.seek) : base.seek || "",
           classrooUrl: "classrooUrl" in body ? kaka.cleanUrl(body.classrooUrl) : base.classrooUrl || "",
+          lineId: "lineId" in body ? kakaLinks.cleanLineId(body.lineId) : base.lineId || "",
           updatedAt: new Date().toISOString(),
         };
         // 撈頭貼期間名冊可能被別的請求改過，重讀避免蓋掉
@@ -956,6 +957,8 @@ const sendSitemap = (res) => {
 const { salonView } = require("./src/salon");
 const kaka = require("./src/kaka");
 const { createKakaRoutes } = require("./src/kaka-routes");
+const kakaLinks = require("./src/kaka-links");
+const KAKA_LINKS_PATH = path.join(DATA_DIR, "kaka-links.json");
 const kakaRoutes = createKakaRoutes({
   readMembers: () => readJsonFile(MEMBERS_PATH, {}),
   readSignups: () => readJsonFile(SIGNUPS_PATH, []),
@@ -966,6 +969,8 @@ const kakaRoutes = createKakaRoutes({
   uploadsDir: UPLOADS_DIR,
   lmuUser: (req) => lmuUser(req),
   rateLimited: (req) => rateLimited(clientIp(req)),
+  readLinks: () => readJsonFile(KAKA_LINKS_PATH, []),
+  writeLinks: (next, cb) => writeJsonAtomic(KAKA_LINKS_PATH, next, cb),
 });
 
 // 人氣統計（src/hits.js）
@@ -1587,7 +1592,8 @@ const handleRequest = (req, res) => {
         }
         return list;
       });
-    const all = [...broadcast, ...personal, ...giftNotices(readGiftClaims(), payload.sub)]
+    const kakaN = kakaLinks.kakaNotices(payload.sub, readJsonFile(KAKA_LINKS_PATH, []), readJsonFile(MEMBERS_PATH, {}), events);
+    const all = [...broadcast, ...personal, ...giftNotices(readGiftClaims(), payload.sub), ...kakaN]
       .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
       .slice(0, 30);
     const me = readJsonFile(MEMBERS_PATH, {})[payload.sub];
