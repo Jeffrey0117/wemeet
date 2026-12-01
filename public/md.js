@@ -113,6 +113,12 @@ const renderMd = (src) => {
       out.push("<h3>" + inline(line.slice(4)) + "</h3>");
       return;
     }
+    // 大字金句：# 這，就是聚會真正的意義。
+    if (line.startsWith("# ")) {
+      flushAll();
+      out.push('<p class="po-big">' + inline(line.slice(2)) + "</p>");
+      return;
+    }
     if (line.startsWith("## ")) {
       flushAll();
       out.push("<h2>" + inline(line.slice(3)) + "</h2>");

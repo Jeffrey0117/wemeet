@@ -1988,6 +1988,10 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-body ul { padding-left: 1.4rem; margin-bottom: 1.4rem; }
 .po-body li { margin-bottom: 0.35rem; }
 .po-body strong { color: var(--cola); }
+.po-body .po-big {
+  font-family: var(--font-body); font-weight: 900; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.5;
+  text-align: center; color: var(--cola); margin: 2.4rem 0;
+}
 .po-body blockquote {
   border-left: 3px solid var(--caramel); background: #f6ecdc;
   padding: 0.9rem 1.2rem; margin: 0 0 1.4rem; color: var(--cola-soft); font-size: 0.98rem;

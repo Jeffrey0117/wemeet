@@ -55,3 +55,8 @@ test("圖片網址後面加 =寬度 就縮小，手機上不超出畫面", () =>
   assert.match(html, /<img src="https:\/\/a\.tw\/x\.jpg" alt="說明" loading="lazy" style="max-width:min\(100%, 320px\)">/);
   assert.doesNotMatch(renderMd("![說明](https://a.tw/x.jpg)"), /style=/);
 });
+
+test("# 開頭是大字金句（## 還是小標）", () => {
+  assert.strictEqual(renderMd("# 這，就是聚會真正的意義。"), '<p class="po-big">這，就是聚會真正的意義。</p>');
+  assert.strictEqual(renderMd("## 小標"), "<h2>小標</h2>");
+});
