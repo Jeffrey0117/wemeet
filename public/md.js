@@ -95,10 +95,12 @@ const renderMd = (src) => {
       out.push('<div class="po-gift" data-gift-card hidden></div>');
       return;
     }
-    const img = line.match(/^!\[([^\]]*)\]\((https?:[^)\s]+)\)$/);
+    // ![說明](網址) ，要小一點就在網址後面加寬度：![說明](網址 =320)
+    const img = line.match(/^!\[([^\]]*)\]\((https?:[^)\s]+)(?: =(\d{2,4}))?\)$/);
     if (img) {
       flushAll();
-      out.push(`<figure class="po-img"><img src="${img[2]}" alt="${img[1]}" loading="lazy">${img[1] ? `<figcaption>${img[1]}</figcaption>` : ""}</figure>`);
+      const width = img[3] ? ` style="max-width:min(100%, ${Number(img[3])}px)"` : "";
+      out.push(`<figure class="po-img"><img src="${img[2]}" alt="${img[1]}" loading="lazy"${width}>${img[1] ? `<figcaption>${img[1]}</figcaption>` : ""}</figure>`);
       return;
     }
     if (/^---+$/.test(line)) {

@@ -49,3 +49,9 @@ test("[[揭密]] 放在表格前一行：表格最後一欄糊掉，點了才看
 test("開頭、結尾的空行不留空白", () => {
   assert.strictEqual(renderMd("\n\n\n一\n\n\n"), "<p>一</p>");
 });
+
+test("圖片網址後面加 =寬度 就縮小，手機上不超出畫面", () => {
+  const html = renderMd("![說明](https://a.tw/x.jpg =320)");
+  assert.match(html, /<img src="https:\/\/a\.tw\/x\.jpg" alt="說明" loading="lazy" style="max-width:min\(100%, 320px\)">/);
+  assert.doesNotMatch(renderMd("![說明](https://a.tw/x.jpg)"), /style=/);
+});
