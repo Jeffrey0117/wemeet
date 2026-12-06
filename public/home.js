@@ -41,15 +41,19 @@
   const card = (e, ended) => {
     const a = mk("a", "hv-ev" + (ended ? " hv-ev-ended" : ""));
     a.href = "/e/" + encodeURIComponent(e.id);
-    const img = mk("img");
-    img.src = coverFor(e);
-    img.alt = "";
-    img.loading = "lazy";
-    // 開放中的場次：圖上掛「開放報名中」
-    const pic = mk("div", "hv-ev-pic");
-    pic.appendChild(img);
-    if (!ended) pic.appendChild(mk("span", "hv-ev-badge", "開放報名中"));
-    a.appendChild(pic);
+    // 開放中的場次：不放照片，直接一塊「開放報名中」；結束的才放現場照
+    if (ended) {
+      const img = mk("img");
+      img.src = coverFor(e);
+      img.alt = "";
+      img.loading = "lazy";
+      a.appendChild(img);
+    } else {
+      const open = mk("div", "hv-ev-open");
+      open.appendChild(mk("span", "hv-ev-open-date", when(e)));
+      open.appendChild(mk("strong", null, "開放報名中"));
+      a.appendChild(open);
+    }
     const body = mk("div", "hv-ev-body");
     body.appendChild(mk("p", "hv-ev-when", ended ? `${when(e)}・已結束` : `${when(e)}・${e.time || ""}`));
     body.appendChild(mk("h3", null, e.title));

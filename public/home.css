@@ -90,9 +90,10 @@ h2 {
 .hv-ev { display: block; text-decoration: none; }
 .hv-ev img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; }
 .hv-ev-body { padding: 0.9rem 0 0; }
-.hv-ev-pic { position: relative; }
-.hv-ev-pic img { display: block; }
-.hv-ev-badge { position: absolute; left: 0.8rem; top: 0.8rem; background: #e2572b; color: #fff; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; padding: 0.35rem 0.75rem; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+.hv-ev-open { aspect-ratio: 16 / 10; border-radius: 4px; background: #2a1a14; color: #faf3e7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; transition: background 0.2s; }
+.hv-ev-open strong { font-family: var(--serif, serif); font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 900; letter-spacing: 0.12em; }
+.hv-ev-open-date { font-size: 0.85rem; letter-spacing: 0.2em; color: #e8a27c; font-weight: 700; }
+.hv-ev:hover .hv-ev-open { background: #c1622f; }
 .hv-ev-when { font-size: 0.82rem; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; }
 .hv-ev h3 { font-size: 1.22rem; margin: 0.2rem 0 0.3rem; line-height: 1.45; }
 .hv-ev:hover h3 { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
