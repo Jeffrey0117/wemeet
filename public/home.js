@@ -45,7 +45,11 @@
     img.src = coverFor(e);
     img.alt = "";
     img.loading = "lazy";
-    a.appendChild(img);
+    // 開放中的場次：圖上掛「開放報名中」
+    const pic = mk("div", "hv-ev-pic");
+    pic.appendChild(img);
+    if (!ended) pic.appendChild(mk("span", "hv-ev-badge", "開放報名中"));
+    a.appendChild(pic);
     const body = mk("div", "hv-ev-body");
     body.appendChild(mk("p", "hv-ev-when", ended ? `${when(e)}・已結束` : `${when(e)}・${e.time || ""}`));
     body.appendChild(mk("h3", null, e.title));
