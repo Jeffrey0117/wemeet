@@ -1975,14 +1975,15 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 }
 .po-cover { margin: 0 0 1.8rem; }
 .po-cover img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
-.po-body { font-size: 1.02rem; line-height: 1.95; color: var(--cola); }
-.po-body p { margin-bottom: 1.4rem; }
+/* 內文：中文 18px 起跳、字距微開、字色比品牌咖啡深一點（米色底上對比才夠，看久不累） */
+.po-body { font-size: clamp(1.06rem, 1.6vw, 1.15rem); line-height: 1.9; letter-spacing: 0.03em; color: #2b1a12; }
+.po-body p { margin-bottom: 1.5rem; }
 .po-body h2 {
-  font-family: var(--font-body); font-weight: 900; font-size: clamp(1.45rem, 3.6vw, 1.9rem); line-height: 1.4; letter-spacing: 0.03em;
-  color: var(--cola); border-left: 6px solid var(--caramel); padding: 0.2rem 0 0.2rem 0.9rem; margin: 3.4rem 0 1.4rem;
+  font-family: var(--font-body); font-weight: 900; font-size: clamp(1.75rem, 4.6vw, 2.35rem); line-height: 1.35; letter-spacing: 0.02em;
+  color: var(--cola); border-left: 7px solid var(--caramel); padding: 0.15rem 0 0.15rem 1rem; margin: 3.8rem 0 1.5rem;
 }
 .po-body h3 {
-  font-family: var(--font-body); font-weight: 500; font-size: 1rem; letter-spacing: 0.04em;
+  font-family: var(--font-body); font-weight: 700; font-size: 1.12rem; letter-spacing: 0.04em;
   background: var(--cream-deep); color: var(--cola); padding: 0.6rem 0.8rem; margin: 1.6rem 0 0.9rem;
 }
 .po-body ul { padding-left: 1.4rem; margin-bottom: 1.4rem; }
@@ -2012,7 +2013,7 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-gap { height: 1.8rem; }
 
 /* !! 大字句：比 ## 標題小一號；!!藍 是藍色 */
-.po-body .po-em { font-weight: 900; font-size: clamp(1.2rem, 2.8vw, 1.45rem); line-height: 1.6; color: var(--cola); margin: 2rem 0; }
+.po-body .po-em { font-weight: 900; font-size: clamp(1.4rem, 3.5vw, 1.85rem); line-height: 1.5; letter-spacing: 0.02em; color: var(--cola); margin: 2.4rem 0; }
 .po-body .po-em--blue, .po-body .po-em--blue strong { color: #2459d6; }
 
 /* [[目錄]]：一個框、大標「內容目錄」，編號 1. / 4.1. */
