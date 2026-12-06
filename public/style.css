@@ -1978,8 +1978,8 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-body { font-size: 1.02rem; line-height: 1.95; color: var(--cola); }
 .po-body p { margin-bottom: 1.4rem; }
 .po-body h2 {
-  font-family: var(--font-body); font-weight: 700; font-size: 1.2rem; line-height: 1.5; letter-spacing: 0.04em;
-  color: var(--cola-soft); border-left: 6px solid var(--caramel); padding: 0.25rem 0 0.25rem 0.8rem; margin: 2.4rem 0 1.1rem;
+  font-family: var(--font-body); font-weight: 900; font-size: clamp(1.45rem, 3.6vw, 1.9rem); line-height: 1.4; letter-spacing: 0.03em;
+  color: var(--cola); border-left: 6px solid var(--caramel); padding: 0.2rem 0 0.2rem 0.9rem; margin: 3.4rem 0 1.4rem;
 }
 .po-body h3 {
   font-family: var(--font-body); font-weight: 500; font-size: 1rem; letter-spacing: 0.04em;
@@ -2011,13 +2011,16 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 
 .po-gap { height: 1.8rem; }
 
-/* [[目錄]]：細線、小字，不搶內文 */
-.po-toc { border-left: 2px solid var(--cream-deep); padding: 0.2rem 0 0.2rem 1.2rem; margin: 2rem 0 2.4rem; }
-.po-toc-h { font-size: 0.78rem; letter-spacing: 0.3em; color: var(--cola-soft); margin: 0 0 0.6rem !important; }
-.po-toc ol { margin: 0; padding-left: 1.2rem; font-size: 0.92rem; line-height: 1.9; color: var(--cola-soft); }
-.po-body .po-toc a { color: var(--cola-soft); font-weight: 400; text-decoration: none; }
-.po-body .po-toc a:hover { color: var(--cola); text-decoration: underline; }
-.po-body h2[id] { scroll-margin-top: 5rem; }
+/* [[目錄]]：一個框、大標「內容目錄」，編號 1. / 4.1. */
+.po-toc { border: 1px solid #1f1410; background: #fffaf2; padding: 1.3rem 1.6rem 1.2rem; margin: 2.4rem 0 1rem; max-width: 560px; }
+.po-body .po-toc-h { font-weight: 900; font-size: 1.3rem; color: var(--cola); margin: 0 0 0.7rem; }
+.po-toc ol { list-style: none; counter-reset: toc; margin: 0; padding: 0; font-size: 1.02rem; line-height: 1.9; }
+.po-toc li { counter-increment: toc; }
+.po-toc li::before { content: counters(toc, ".") ". "; color: var(--cola); }
+.po-toc ol ol { padding-left: 1.6rem; font-size: 0.92rem; line-height: 1.85; }
+.po-body .po-toc a { color: var(--cola); font-weight: 500; text-decoration: none; }
+.po-body .po-toc a:hover { color: var(--fizz); text-decoration: underline; }
+.po-body h2[id], .po-body h3[id] { scroll-margin-top: 5rem; }
 
 /* 文末：會員免費領 */
 .po-gift { margin-top: 3rem; border: 1px solid #1f1410; background: #fffdf8; padding: 2rem 1.8rem 1.8rem; text-align: center; }

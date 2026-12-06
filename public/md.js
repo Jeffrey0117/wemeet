@@ -10,11 +10,29 @@ const inline = (s) =>
     .replace(/\[([^\]]+)\]\((\/(?!\/)[^)\s]*)\)/g, '<a href="$2">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 
-/* [[目錄]]：把所有 ## 標題列成清單，標題加上 id 才跳得過去 */
+/* [[目錄]]：把 ## 和底下的 ### 列成清單，標題加上 id 才跳得過去（## → s1，### → s1-1） */
 const TOC_MARK = "[[目錄]]";
-const tocHtml = (titles) =>
-  '<nav class="po-toc"><p class="po-toc-h">目錄</p><ol>' +
-  titles.map((t, i) => `<li><a href="#s${i + 1}">${t.replace(/\*\*/g, "")}</a></li>`).join("") +
+// 目錄自己會編號，標題開頭寫的「1. 」就拿掉，免得變成「4.1. 1.」
+const plain = (t) => t.replace(/\*\*/g, "").replace(/^\d+\.\s+/, "");
+const tocTree = (lines) =>
+  lines.reduce((tree, l) => {
+    if (l.startsWith("## ")) return [...tree, { text: l.slice(3), subs: [] }];
+    if (l.startsWith("### ") && tree.length) {
+      const last = tree[tree.length - 1];
+      return [...tree.slice(0, -1), { ...last, subs: [...last.subs, l.slice(4)] }];
+    }
+    return tree;
+  }, []);
+const tocHtml = (tree) =>
+  '<nav class="po-toc"><p class="po-toc-h">內容目錄</p><ol>' +
+  tree
+    .map((h, i) => {
+      const subs = h.subs.length
+        ? "<ol>" + h.subs.map((s, j) => `<li><a href="#s${i + 1}-${j + 1}">${plain(s)}</a></li>`).join("") + "</ol>"
+        : "";
+      return `<li><a href="#s${i + 1}">${plain(h.text)}</a>${subs}</li>`;
+    })
+    .join("") +
   "</ol></nav>";
 
 /* 區塊語法：## 標題、### 小標、> 引用、- 列表、![](圖)、--- 分隔線、空行分段 */
@@ -64,8 +82,9 @@ const renderMd = (src) => {
   let blanks = 0;
   const lines = esc(src).split(/\r?\n/);
   const hasToc = lines.some((l) => l.trim() === TOC_MARK);
-  const titles = hasToc ? lines.map((l) => l.trim()).filter((l) => l.startsWith("## ")).map((l) => l.slice(3)) : [];
+  const tree = hasToc ? tocTree(lines.map((l) => l.trim())) : [];
   let h2Count = 0;
+  let h3Count = 0;
   lines.forEach((raw) => {
     const line = raw.trim();
     if (!line) {
@@ -104,7 +123,7 @@ const renderMd = (src) => {
     }
     if (line === TOC_MARK) {
       flushAll();
-      out.push(tocHtml(titles));
+      out.push(tocHtml(tree));
       return;
     }
     if (line === "[[筆記]]") {
@@ -127,7 +146,9 @@ const renderMd = (src) => {
     }
     if (line.startsWith("### ")) {
       flushAll();
-      out.push("<h3>" + inline(line.slice(4)) + "</h3>");
+      h3Count += 1;
+      const h3Id = hasToc && h2Count ? ` id="s${h2Count}-${h3Count}"` : "";
+      out.push(`<h3${h3Id}>` + inline(line.slice(4)) + "</h3>");
       return;
     }
     // 大字金句：# 這，就是聚會真正的意義。
@@ -139,6 +160,7 @@ const renderMd = (src) => {
     if (line.startsWith("## ")) {
       flushAll();
       h2Count += 1;
+      h3Count = 0;
       out.push((hasToc ? `<h2 id="s${h2Count}">` : "<h2>") + inline(line.slice(3)) + "</h2>");
       return;
     }

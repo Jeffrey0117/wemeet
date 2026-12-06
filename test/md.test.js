@@ -59,10 +59,26 @@ test("圖片網址後面加 =寬度 就縮小，手機上不超出畫面", () =>
 test("[[目錄]] 一行＝列出所有 ## 標題，點了跳到那段", () => {
   assert.strictEqual(
     renderMd("開頭\n\n[[目錄]]\n\n## 第一種\n\n內文\n\n## 第二種 **好**"),
-    '<p>開頭</p><nav class="po-toc"><p class="po-toc-h">目錄</p><ol>' +
+    '<p>開頭</p><nav class="po-toc"><p class="po-toc-h">內容目錄</p><ol>' +
       '<li><a href="#s1">第一種</a></li><li><a href="#s2">第二種 好</a></li></ol></nav>' +
       '<h2 id="s1">第一種</h2><p>內文</p><h2 id="s2">第二種 <strong>好</strong></h2>'
   );
+});
+
+test("[[目錄]] 也列 ### 小標，掛在上一個 ## 底下", () => {
+  assert.strictEqual(
+    renderMd("[[目錄]]\n\n## 大\n\n### 小一\n\n### 小二\n\n## 大二"),
+    '<nav class="po-toc"><p class="po-toc-h">內容目錄</p><ol>' +
+      '<li><a href="#s1">大</a><ol><li><a href="#s1-1">小一</a></li><li><a href="#s1-2">小二</a></li></ol></li>' +
+      '<li><a href="#s2">大二</a></li></ol></nav>' +
+      '<h2 id="s1">大</h2><h3 id="s1-1">小一</h3><h3 id="s1-2">小二</h3><h2 id="s2">大二</h2>'
+  );
+});
+
+test("目錄自己編號：標題開頭的「1. 」在目錄裡拿掉，內文照留", () => {
+  const html = renderMd("[[目錄]]\n\n## 大\n\n### 1. 開 App");
+  assert.match(html, /<a href="#s1-1">開 App<\/a>/);
+  assert.match(html, /<h3 id="s1-1">1. 開 App<\/h3>/);
 });
 
 test("沒寫 [[目錄]] 的文章，標題不加 id", () => {
