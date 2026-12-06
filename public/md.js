@@ -7,7 +7,15 @@ const inline = (s) =>
   s
     .replace(/\[([^\]]+)\]\(#筆記\)/g, '<a href="#gift" class="po-gift-link" data-gift-open>$1</a>')
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\[([^\]]+)\]\((\/(?!\/)[^)\s]*)\)/g, '<a href="$2">$1</a>')
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+
+/* [[目錄]]：把所有 ## 標題列成清單，標題加上 id 才跳得過去 */
+const TOC_MARK = "[[目錄]]";
+const tocHtml = (titles) =>
+  '<nav class="po-toc"><p class="po-toc-h">目錄</p><ol>' +
+  titles.map((t, i) => `<li><a href="#s${i + 1}">${t.replace(/\*\*/g, "")}</a></li>`).join("") +
+  "</ol></nav>";
 
 /* 區塊語法：## 標題、### 小標、> 引用、- 列表、![](圖)、--- 分隔線、空行分段 */
 const renderMd = (src) => {
@@ -54,7 +62,11 @@ const renderMd = (src) => {
   };
   const GAP = '<div class="po-gap"></div>';
   let blanks = 0;
-  esc(src).split(/\r?\n/).forEach((raw) => {
+  const lines = esc(src).split(/\r?\n/);
+  const hasToc = lines.some((l) => l.trim() === TOC_MARK);
+  const titles = hasToc ? lines.map((l) => l.trim()).filter((l) => l.startsWith("## ")).map((l) => l.slice(3)) : [];
+  let h2Count = 0;
+  lines.forEach((raw) => {
     const line = raw.trim();
     if (!line) {
       flushAll();
@@ -90,6 +102,11 @@ const renderMd = (src) => {
       out.push('<div class="po-qk" data-quickky hidden></div>');
       return;
     }
+    if (line === TOC_MARK) {
+      flushAll();
+      out.push(tocHtml(titles));
+      return;
+    }
     if (line === "[[筆記]]") {
       flushAll();
       out.push('<div class="po-gift" data-gift-card hidden></div>');
@@ -121,7 +138,8 @@ const renderMd = (src) => {
     }
     if (line.startsWith("## ")) {
       flushAll();
-      out.push("<h2>" + inline(line.slice(3)) + "</h2>");
+      h2Count += 1;
+      out.push((hasToc ? `<h2 id="s${h2Count}">` : "<h2>") + inline(line.slice(3)) + "</h2>");
       return;
     }
     if (line.startsWith("&gt; ") || line === "&gt;") {

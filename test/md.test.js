@@ -56,6 +56,24 @@ test("圖片網址後面加 =寬度 就縮小，手機上不超出畫面", () =>
   assert.doesNotMatch(renderMd("![說明](https://a.tw/x.jpg)"), /style=/);
 });
 
+test("[[目錄]] 一行＝列出所有 ## 標題，點了跳到那段", () => {
+  assert.strictEqual(
+    renderMd("開頭\n\n[[目錄]]\n\n## 第一種\n\n內文\n\n## 第二種 **好**"),
+    '<p>開頭</p><nav class="po-toc"><p class="po-toc-h">目錄</p><ol>' +
+      '<li><a href="#s1">第一種</a></li><li><a href="#s2">第二種 好</a></li></ol></nav>' +
+      '<h2 id="s1">第一種</h2><p>內文</p><h2 id="s2">第二種 <strong>好</strong></h2>'
+  );
+});
+
+test("沒寫 [[目錄]] 的文章，標題不加 id", () => {
+  assert.strictEqual(renderMd("## 小標"), "<h2>小標</h2>");
+});
+
+test("站內連結 [文](/blog/x) 也會變連結，在同一頁開", () => {
+  assert.strictEqual(renderMd("看[這篇](/blog/x)"), '<p>看<a href="/blog/x">這篇</a></p>');
+  assert.strictEqual(renderMd("[壞](//evil.tw)"), "<p>[壞](//evil.tw)</p>");
+});
+
 test("# 開頭是大字金句（## 還是小標）", () => {
   assert.strictEqual(renderMd("# 這，就是聚會真正的意義。"), '<p class="po-big">這，就是聚會真正的意義。</p>');
   assert.strictEqual(renderMd("## 小標"), "<h2>小標</h2>");

@@ -2011,6 +2011,14 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 
 .po-gap { height: 1.8rem; }
 
+/* [[目錄]]：細線、小字，不搶內文 */
+.po-toc { border-left: 2px solid var(--cream-deep); padding: 0.2rem 0 0.2rem 1.2rem; margin: 2rem 0 2.4rem; }
+.po-toc-h { font-size: 0.78rem; letter-spacing: 0.3em; color: var(--cola-soft); margin: 0 0 0.6rem !important; }
+.po-toc ol { margin: 0; padding-left: 1.2rem; font-size: 0.92rem; line-height: 1.9; color: var(--cola-soft); }
+.po-body .po-toc a { color: var(--cola-soft); font-weight: 400; text-decoration: none; }
+.po-body .po-toc a:hover { color: var(--cola); text-decoration: underline; }
+.po-body h2[id] { scroll-margin-top: 5rem; }
+
 /* 文末：會員免費領 */
 .po-gift { margin-top: 3rem; border: 1px solid #1f1410; background: #fffdf8; padding: 2rem 1.8rem 1.8rem; text-align: center; }
 .po-gift.is-open { text-align: left; }
