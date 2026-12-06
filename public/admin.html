@@ -18,6 +18,8 @@
     }
     .side-brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; padding: 0.2rem 0.7rem 1.1rem; }
     .side-brand img { width: 32px; height: auto; }
+    a.side-brand, a.nav-btn { text-decoration: none; color: inherit; }
+    a.nav-btn { color: rgba(250,243,231,0.72); }
     .nav-btn {
       display: flex; align-items: center; gap: 0.6rem; width: 100%; text-align: left;
       background: none; border: none; color: rgba(250,243,231,0.72); border-radius: 10px;
@@ -152,7 +154,7 @@
 
 <div class="shell" id="shell" hidden>
   <aside class="sidebar">
-    <div class="side-brand"><img src="/logo-icon.png" alt=""> 揪可樂後台</div>
+    <a class="side-brand" href="/" target="_blank" rel="noopener" title="開網站首頁"><img src="/logo-icon.png" alt=""> 揪可樂後台</a>
     <button class="nav-btn on" data-panel="p-dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg> 數據總覽</button>
     <button class="nav-btn" data-panel="p-signups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 報名名單</button>
     <button class="nav-btn" data-panel="p-people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> 人脈網</button>
@@ -162,6 +164,7 @@
     <button class="nav-btn" data-panel="p-notify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> 發通知</button>
     <button class="nav-btn" data-panel="p-avail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 會員空檔</button>
     <button class="nav-btn" data-panel="p-mailbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> 投稿 <span id="mb-count"></span></button>
+    <a class="nav-btn" href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> 回網站首頁</a>
     <div class="side-foot">Chill Club 揪可樂</div>
   </aside>
   <main class="content">
@@ -802,9 +805,10 @@ const render = (data) => {
 };
 
 /* ---- 側欄分頁切換 ---- */
-document.querySelectorAll(".nav-btn").forEach((b) =>
+// 只有切分頁的按鈕；「回網站首頁」是連結，不碰分頁
+document.querySelectorAll("button.nav-btn").forEach((b) =>
   b.addEventListener("click", () => {
-    document.querySelectorAll(".nav-btn").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll("button.nav-btn").forEach((x) => x.classList.toggle("on", x === b));
     document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("on", p.id === b.dataset.panel));
   })
 );
@@ -851,8 +855,17 @@ const renderDash = async () => {
     const row = document.createElement("div");
     row.className = "up-row";
     const name = document.createElement("div");
-    name.innerHTML = `<strong>${e.date.slice(5).replace("-", "/")}</strong>　${e.title}` +
-      (e.status === "closed" ? '　<span style="color:#c74a22;font-weight:700;font-size:0.85rem">額滿收單</span>' : "");
+    // 點場次名稱 → 開這場的報名頁（新分頁）
+    const link = document.createElement("a");
+    link.href = "/e/" + encodeURIComponent(e.id);
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.style.cssText = "color:inherit;text-decoration:none";
+    const date = document.createElement("strong");
+    date.textContent = e.date.slice(5).replace("-", "/");
+    link.append(date, "　" + e.title + " ↗");
+    name.appendChild(link);
+    if (e.status === "closed") name.insertAdjacentHTML("beforeend", '　<span style="color:#c74a22;font-weight:700;font-size:0.85rem">額滿收單</span>');
     const barWrap = document.createElement("div");
     barWrap.style.cssText = "height:10px;background:#f3e7d3;border-radius:999px;overflow:hidden";
     const bar = document.createElement("i");
