@@ -121,6 +121,12 @@ const renderMd = (src) => {
       out.push('<div class="po-qk" data-quickky hidden></div>');
       return;
     }
+    // [[最新文章]]：最近的文章清單（伺服器 src/post-page.js 填進去）
+    if (line === "[[最新文章]]") {
+      flushAll();
+      out.push('<div class="po-latest" data-latest></div>');
+      return;
+    }
     if (line === TOC_MARK) {
       flushAll();
       out.push(tocHtml(tree));

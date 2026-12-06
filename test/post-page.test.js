@@ -45,3 +45,26 @@ test("sitemap 列首頁、部落格與每篇文章", () => {
   assert.match(xml, /<loc>https:\/\/wemeet.pipee.tw\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/wemeet.pipee.tw\/blog\/taichung-x<\/loc><lastmod>2026-11-28<\/lastmod>/);
 });
+
+test("作者名字和頭像連到關於我", () => {
+  const html = fillPostHtml(template, post, { pageUrl, desc: "d" });
+  assert.match(html, /<a class="po-author" href="\/about">Jeffrey<\/a>/);
+  assert.match(html, /<a class="po-avatar-link" href="\/about"[^>]*><img class="po-avatar"/);
+});
+
+test("[[最新文章]]：伺服器直接把最近的文章列進去（網內互連，搜尋引擎看得到）", () => {
+  const latest = [
+    { slug: "b", title: "第二篇 <新>", category: "技術", createdAt: "2026-12-06T03:00:00.000Z" },
+    { slug: "a", title: "第一篇", category: "", createdAt: "2026-11-29T03:00:00.000Z" },
+  ];
+  const html = fillPostHtml(template, { ...post, md: "## 最近\n\n[[最新文章]]" }, { pageUrl, desc: "d", latest });
+  assert.match(
+    html,
+    /<ul class="po-latest-list"><li><a href="\/blog\/b">第二篇 &lt;新&gt;<\/a><span>2026-12-06・技術<\/span><\/li><li><a href="\/blog\/a">第一篇<\/a><span>2026-11-29<\/span><\/li><\/ul>/
+  );
+});
+
+test("沒有最新文章可列時，[[最新文章]] 不留空殼", () => {
+  const html = fillPostHtml(template, { ...post, md: "[[最新文章]]" }, { pageUrl, desc: "d" });
+  assert.doesNotMatch(html, /po-latest/);
+});

@@ -2400,3 +2400,12 @@ a.ev-att--card:hover { background: #fff3e8; }
 .kc-ex-note { margin: 0; font-size: 0.82rem; color: var(--cola-soft); }
 .kc-ex-done { margin: 0; font-weight: 700; color: #4d7d61; }
 .kc-ex-done a { color: #c1622f; }
+
+/* [[最新文章]]：關於我裡的文章清單，標題一行、日期分類小字 */
+.po-latest-list { list-style: none; padding: 0; margin: 0 0 1.7rem; border-top: 1px solid var(--cream-deep); }
+.po-latest-list li { padding: 1rem 0; border-bottom: 1px solid var(--cream-deep); display: grid; gap: 0.15rem; margin: 0; }
+.po-body .po-latest-list a { color: var(--cola); font-weight: 700; text-decoration: none; line-height: 1.6; }
+.po-body .po-latest-list a:hover { color: var(--fizz); }
+.po-latest-list span { font-size: 0.82rem; color: var(--cola-soft); }
+.po-latest:empty { display: none; }
+.po-avatar-link { display: inline-flex; border-radius: 50%; }

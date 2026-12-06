@@ -923,7 +923,8 @@ const publicPosts = () =>
 // 「關於我」用同一個文章頁：網址代號 about 那篇，草稿也照樣顯示（草稿＝不進部落格列表）
 const ABOUT_SLUG = "about";
 const sendPostHtml = (req, res, slug) => {
-  const post = readJsonFile(POSTS_PATH, []).find((p) => p.slug === slug && (p.published || slug === ABOUT_SLUG));
+  const posts = readJsonFile(POSTS_PATH, []);
+  const post = posts.find((p) => p.slug === slug && (p.published || slug === ABOUT_SLUG));
   const file = path.join(PUBLIC_DIR, "post.html");
   if (!post || !fs.existsSync(file)) {
     res.writeHead(302, { Location: "/blog" });
@@ -944,7 +945,12 @@ const sendPostHtml = (req, res, slug) => {
     .replace(/<meta property="og:image" content="[^"]*"/, () => `<meta property="og:image" content="${escHtml(img)}"`)
     .replace(/<meta property="og:url" content="[^"]*"/, () => `<meta property="og:url" content="${escHtml(pageUrl)}"`)
     .replace("window.__POST__ = null", () => "window.__POST__ = " + JSON.stringify(withoutGift(post)).replace(/</g, "\\u003c"));
-  html = fillPostHtml(html, post, { pageUrl, desc });
+  // [[最新文章]]：最近 6 篇（不含自己、不含關於我）
+  const latest = posts
+    .filter((p) => p.published && p.slug !== slug && p.slug !== ABOUT_SLUG)
+    .sort((x, y) => String(y.createdAt).localeCompare(String(x.createdAt)))
+    .slice(0, 6);
+  html = fillPostHtml(html, post, { pageUrl, desc, latest });
   res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
   res.end(html);
 };
