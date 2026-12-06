@@ -81,6 +81,11 @@ test("目錄自己編號：標題開頭的「1. 」在目錄裡拿掉，內文�
   assert.match(html, /<h3 id="s1-1">1. 開 App<\/h3>/);
 });
 
+test("!! 開頭＝大字句（比標題小）；!!藍 ＝藍色大字句", () => {
+  assert.strictEqual(renderMd("!! 能用，但**超級**麻煩。"), '<p class="po-em">能用，但<strong>超級</strong>麻煩。</p>');
+  assert.strictEqual(renderMd("!!藍 老闆真的很會。"), '<p class="po-em po-em--blue">老闆真的很會。</p>');
+});
+
 test("沒寫 [[目錄]] 的文章，標題不加 id", () => {
   assert.strictEqual(renderMd("## 小標"), "<h2>小標</h2>");
 });

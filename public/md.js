@@ -151,6 +151,13 @@ const renderMd = (src) => {
       out.push(`<h3${h3Id}>` + inline(line.slice(4)) + "</h3>");
       return;
     }
+    // 大字句（比 ## 小）：!! 能用，但超級麻煩。　藍色：!!藍 老闆真的很會。
+    const em = line.match(/^!!(藍)?\s+(.+)$/);
+    if (em) {
+      flushAll();
+      out.push(`<p class="po-em${em[1] ? " po-em--blue" : ""}">` + inline(em[2]) + "</p>");
+      return;
+    }
     // 大字金句：# 這，就是聚會真正的意義。
     if (line.startsWith("# ")) {
       flushAll();

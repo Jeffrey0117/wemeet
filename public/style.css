@@ -2011,6 +2011,10 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 
 .po-gap { height: 1.8rem; }
 
+/* !! 大字句：比 ## 標題小一號；!!藍 是藍色 */
+.po-body .po-em { font-weight: 900; font-size: clamp(1.2rem, 2.8vw, 1.45rem); line-height: 1.6; color: var(--cola); margin: 2rem 0; }
+.po-body .po-em--blue, .po-body .po-em--blue strong { color: #2459d6; }
+
 /* [[目錄]]：一個框、大標「內容目錄」，編號 1. / 4.1. */
 .po-toc { border: 1px solid #1f1410; background: #fffaf2; padding: 1.3rem 1.6rem 1.2rem; margin: 2.4rem 0 1rem; max-width: 560px; }
 .po-body .po-toc-h { font-weight: 900; font-size: 1.3rem; color: var(--cola); margin: 0 0 0.7rem; }
