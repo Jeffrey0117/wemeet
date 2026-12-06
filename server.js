@@ -6,6 +6,7 @@ const path = require("path");
 const crypto = require("crypto");
 const { fillPostHtml, sitemapXml } = require("./src/post-page");
 const { cleanGift, withoutGift, giftNotices, createGiftRoutes } = require("./src/post-gift");
+const { signupMessage, createTgNotifier } = require("./src/tg-notify");
 
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -29,6 +30,7 @@ const loadEnv = () => {
   return vars;
 };
 const ENV = { ...loadEnv(), ...process.env };
+const notifyTg = createTgNotifier({ token: ENV.TELEGRAM_BOT_TOKEN, chatId: ENV.TELEGRAM_CHAT_ID, base: ENV.TELEGRAM_PROXY || undefined });
 const PORT = Number(ENV.PORT) || 4046;
 const ADMIN_TOKEN = ENV.ADMIN_TOKEN || "";
 const LMU_APP_ID = ENV.LETMEUSE_APP_ID || "";
@@ -519,6 +521,12 @@ const handleSignup = (req, res) => {
       if (err) {
         sendJson(res, 500, { error: "寫入失敗，再試一次" });
         return;
+      }
+      // 有人報名 → Telegram 通知揪編（目前幾人、候補幾人）
+      if (joinedEvent) {
+        const mine = [...signups, entry].filter((x) => x.eventId === entry.eventId);
+        const waitlist = mine.filter((x) => x.waitlisted).length;
+        notifyTg(signupMessage(joinedEvent, entry, { count: mine.length - waitlist, waitlist }));
       }
       // 登入狀態報名 → 回填會員缺的聯絡方式/IG（下次就能秒報名）
       // 報名資料順手補進揪咖檔案（名片用：暱稱、職業、地區、IG；聯絡方式和年齡只給辦活動用）
