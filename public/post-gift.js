@@ -52,7 +52,7 @@
   const inboxBtn = document.getElementById("gd-inbox");
   const skip = document.getElementById("gd-skip");
 
-  /* 三種狀態：沒登入／已登入還沒領／已經領過 */
+  /* 三種狀態：沒登入/已登入還沒領/已經領過 */
   const state = { user: null, nickname: "", claimed: false };
   const renderState = () => {
     const claimed = Boolean(state.user && state.claimed);

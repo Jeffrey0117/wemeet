@@ -210,7 +210,7 @@
       <h1>人脈網</h1>
       <div class="card">
         <h2>人脈資源網（<span id="pp-count">0</span> 人）</h2>
-        <p class="muted">所有場次報名自動歸戶成「人」（用會員 ID／電話／IG／聯絡方式比對）。註記只有你看得到，寫了就存在後台。</p>
+        <p class="muted">所有場次報名自動歸戶成「人」（用會員 ID/電話/IG/聯絡方式比對）。註記只有你看得到，寫了就存在後台。</p>
         <div class="people-tools"><input type="text" id="pp-search" placeholder="搜尋：名字、職業、主題、答案、註記…"></div>
         <div class="people-list" id="people-list"></div>
       </div>
@@ -498,7 +498,7 @@ const renderSignups = () => {
   signups.forEach((s) => {
     const ig = (s.igHandle || "") + (s.igFollowed ? "（已追蹤 ✓）" : "");
     const genderTxt = s.gender === "male" ? "男" : s.gender === "female" ? "女" : "";
-    const contactTxt = s.contact + (s.phone && s.phone !== s.contact ? "／" + s.phone : "");
+    const contactTxt = s.contact + (s.phone && s.phone !== s.contact ? "/" + s.phone : "");
     const qa = qaEntries(s);
 
     // 桌機表格列（表單內容分行呈現）
@@ -626,7 +626,7 @@ const loadPeople = async () => {
   renderPeople();
 };
 
-// 歸戶：會員 ID／電話／IG／聯絡方式任一相同就視為同一人
+// 歸戶：會員 ID/電話/IG/聯絡方式任一相同就視為同一人
 const buildPeople = () => {
   const norm = (v) => String(v || "").trim().toLowerCase().replace(/^@/, "");
   const idOwner = new Map();
@@ -721,7 +721,7 @@ const renderPeople = () => {
     card.appendChild(contact);
     const evLine = document.createElement("div");
     evLine.className = "pp-events";
-    evLine.textContent = "場次：" + evts.join("／");
+    evLine.textContent = "場次：" + evts.join("/");
     card.appendChild(evLine);
     if (qa.length) {
       const box = document.createElement("div");

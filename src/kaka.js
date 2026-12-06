@@ -67,7 +67,7 @@ const meetupsOf = (sub, signups, events, today) => {
 
 const hasPublicCard = (m) => Boolean(m && m.slug && m.cardPublic !== false);
 
-/* ---------- 名片上的連結、作品、我提供／我在找 ---------- */
+/* ---------- 名片上的連結、作品、我提供/我在找 ---------- */
 const MAX_LINKS = 12;
 const MAX_WORKS = 9;
 const WORK_IMG_RE = /^\/kaka-img\/kw_[a-f0-9]{20}\.(jpg|png|webp)$/;

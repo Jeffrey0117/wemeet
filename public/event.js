@@ -208,7 +208,7 @@ const render = (ev) => {
     $("ev-where-row").hidden = true;
   }
 
-  /* 海報／品牌漸層卡 */
+  /* 海報/品牌漸層卡 */
   const poster = $("ev-poster");
   if (ev.poster) {
     const img = el("img", "ev-poster-img");

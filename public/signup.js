@@ -261,7 +261,7 @@ const updateFeeBox = () => {
   if (agreeTxt)
     agreeTxt.textContent =
       ev && ev.fee === 0
-        ? "我了解餐點／消費自己點自己付"
+        ? "我了解餐點/消費自己點自己付"
         : ev && ev.prepay
         ? "我了解報名費金額與付款方式（先匯款鎖位，或現場繳）"
         : "我了解活動報名費金額，當天現場繳費";

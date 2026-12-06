@@ -1,4 +1,4 @@
-// 揪咖中心：名片上的連結、作品、我提供／我在找、Classroo 店（跟著「儲存」一起送出）
+// 揪咖中心：名片上的連結、作品、我提供/我在找、Classroo 店（跟著「儲存」一起送出）
 window.kakaCardEditor = (() => {
   const $ = (id) => document.getElementById(id);
   const mk = (tag, className, text) => {

@@ -42,7 +42,7 @@
   if (card.since) facts.appendChild(mk("span", null, `${card.since.replace("-", " 年 ")} 月成為揪咖`));
   if (facts.children.length) box.appendChild(facts);
 
-  // 商業交流：我提供／我在找
+  // 商業交流：我提供/我在找
   if (card.offer || card.seek) {
     const biz = mk("div", "kc-biz");
     if (card.offer) {
