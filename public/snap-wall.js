@@ -5,7 +5,7 @@
   const $ = (id) => document.getElementById(id);
   const api = "/api/admin/snap/" + eventId;
   let token = localStorage.getItem(KEY) || "";
-  let shown = "";
+  let shown = null;
   let sending = false;
 
   const CAPTION = "我們正在小聚!! 🥤\n這篇的照片，全是現場大家剛剛拍的，由程式自己發出去😂\n\n(留言續👇)";
@@ -83,7 +83,10 @@
     if (!$("qr").firstChild) drawQr(data.code);
     $("count").textContent = data.photos.filter((p) => !p.hidden).length;
     drawGrid(data.photos);
-    if (!sending) $("go").textContent = data.posted ? "已經發了" : `發到 Threads（${data.willPost} 張）`;
+    if (!sending) {
+      $("go").textContent = data.posted ? "已經發了" : `發到 Threads（${data.willPost} 張）`;
+      $("go").disabled = !!data.posted || data.willPost === 0;
+    }
     drawPosted(data.posted);
   };
 
