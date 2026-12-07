@@ -6,7 +6,7 @@ const path = require("path");
 const crypto = require("crypto");
 const { fillPostHtml, sitemapXml } = require("./src/post-page");
 const { cleanGift, withoutGift, giftNotices, createGiftRoutes } = require("./src/post-gift");
-const { signupMessage, createTgNotifier } = require("./src/tg-notify");
+const { signupMessage, changeMessage, countFor, createTgNotifier } = require("./src/tg-notify");
 
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -1275,9 +1275,19 @@ const handleAdmin = (req, res, pathname) => {
       sendJson(res, 404, { error: "signup not found" });
       return;
     }
-    writeJsonAtomic(SIGNUPS_PATH, signups.filter((s) => s.id !== md[1]), (err) => {
-      if (err) sendJson(res, 500, { error: "write failed" });
-      else sendJson(res, 200, { success: true });
+    const gone = signups.find((s) => s.id === md[1]);
+    const rest = signups.filter((s) => s.id !== md[1]);
+    writeJsonAtomic(SIGNUPS_PATH, rest, (err) => {
+      if (err) {
+        sendJson(res, 500, { error: "write failed" });
+        return;
+      }
+      sendJson(res, 200, { success: true });
+      // 刪單 → Telegram：刪了誰、這場剩幾人
+      if (gone.eventId) {
+        const ev = readJsonFile(EVENTS_PATH, []).find((e) => e.id === gone.eventId);
+        notifyTg(changeMessage("🗑 刪除報名", ev, gone, countFor(rest, gone.eventId)));
+      }
     });
     return;
   }
@@ -1297,8 +1307,15 @@ const handleAdmin = (req, res, pathname) => {
           : s
       );
       writeJsonAtomic(SIGNUPS_PATH, next, (err) => {
-        if (err) sendJson(res, 500, { error: "write failed" });
-        else sendJson(res, 200, { success: true });
+        if (err) {
+          sendJson(res, 500, { error: "write failed" });
+          return;
+        }
+        sendJson(res, 200, { success: true });
+        // 標記付款 → Telegram
+        const row = next.find((s) => s.id === m[1]);
+        const ev = row.eventId ? readJsonFile(EVENTS_PATH, []).find((e) => e.id === row.eventId) : null;
+        notifyTg(changeMessage(body.paid === true ? "💰 標記已付款" : "↩️ 取消已付款", ev, row, countFor(next, row.eventId)));
       });
     });
     return;

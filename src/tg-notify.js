@@ -13,6 +13,22 @@ const signupMessage = (event, entry, { count, waitlist }) => {
   return lines.join("\n");
 };
 
+const countFor = (rows, eventId) => {
+  const mine = rows.filter((x) => x.eventId === eventId);
+  const waitlist = mine.filter((x) => x.waitlisted).length;
+  return { count: mine.length - waitlist, waitlist };
+};
+
+// 刪單、標記付款這類異動：一行動作 + 誰 + 現在幾人
+const changeMessage = (action, event, entry, { count, waitlist }) => {
+  const who = entry.contact ? `${entry.name}（${entry.contact}）` : entry.name;
+  const head = event ? `${action}｜${event.title}` : action;
+  const when = event ? `${event.date} ${event.time || ""}`.trim() : "";
+  return [head, when, "", who, "", `目前 ${count} 人` + (waitlist ? `，候補 ${waitlist} 人` : "")]
+    .filter((l, i) => l || i !== 1)
+    .join("\n");
+};
+
 const createTgNotifier = ({ token, chatId, base = "https://api.telegram.org", fetchImpl = fetch }) => async (text) => {
   if (!token || !chatId) return;
   try {
@@ -26,4 +42,4 @@ const createTgNotifier = ({ token, chatId, base = "https://api.telegram.org", fe
   }
 };
 
-module.exports = { signupMessage, createTgNotifier };
+module.exports = { signupMessage, changeMessage, countFor, createTgNotifier };

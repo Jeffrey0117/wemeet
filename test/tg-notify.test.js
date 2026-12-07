@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { signupMessage, createTgNotifier } = require("../src/tg-notify");
+const { signupMessage, changeMessage, countFor, createTgNotifier } = require("../src/tg-notify");
 
 const event = {
   title: "Builder × AI 小聚 #001",
@@ -22,6 +22,18 @@ test("報名通知：場次、名字、聯絡、勾選、每題回答、目前�
 test("進候補的人會標出來；沒候補就不寫候補", () => {
   assert.match(signupMessage(event, { ...entry, waitlisted: true }, { count: 15, waitlist: 1 }), /（候補）/);
   assert.doesNotMatch(signupMessage(event, entry, { count: 2, waitlist: 0 }), /候補/);
+});
+
+test("刪單/標記付款：寫出誰、哪場、做了什麼、現在幾人", () => {
+  const msg = changeMessage("🗑 刪除報名", event, entry, { count: 2, waitlist: 0 });
+  assert.match(msg, /🗑 刪除報名｜Builder × AI 小聚 #001/);
+  assert.match(msg, /小明（@ming）/);
+  assert.match(msg, /目前 2 人/);
+});
+
+test("countFor：只算這一場、候補分開算", () => {
+  const rows = [{ eventId: "a" }, { eventId: "a", waitlisted: true }, { eventId: "b" }, { eventId: "a" }];
+  assert.deepStrictEqual(countFor(rows, "a"), { count: 2, waitlist: 1 });
 });
 
 test("沒設 token 或 chat id：不送、不出錯", async () => {
