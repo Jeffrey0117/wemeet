@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>傳一張今晚的照片｜揪可樂</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo-icon.png">
+<link rel="stylesheet" href="/snap.css?v=__BUILD__">
+</head>
+<body class="snap">
+<main class="snap__box">
+  <img src="/logo-sm.png" alt="揪可樂" class="snap__logo">
+  <h1>拍一張今晚的照片 📸</h1>
+  <p class="snap__lead">傳上來的照片會出現在現場的大螢幕，<br>等一下一起發到揪可樂的 Threads。</p>
+
+  <label class="snap__pick">
+    <input id="pick" type="file" accept="image/*" multiple>
+    <span>選照片 / 拍一張</span>
+  </label>
+  <p class="snap__hint">一次可以選好幾張</p>
+
+  <p id="msg" class="snap__msg" role="status"></p>
+  <div id="mine" class="snap__mine"></div>
+</main>
+<script src="/snap.js?v=__BUILD__"></script>
+</body>
+</html>

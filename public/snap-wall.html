@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>現場照片牆｜揪可樂</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo-icon.png">
+<link rel="stylesheet" href="/snap.css?v=__BUILD__">
+</head>
+<body class="wall">
+<section id="login" class="wall__login" hidden>
+  <p>貼上揪可樂後台密碼</p>
+  <input id="token" type="password" autocomplete="current-password">
+  <button id="enter" type="button">進入照片牆</button>
+</section>
+
+<section id="app" hidden>
+  <header class="wall__top">
+    <div id="qr" class="wall__qr"></div>
+    <div>
+      <p class="wall__title">拍一張今晚的照片，傳上來 📸</p>
+      <p class="wall__sub">掃左邊的 QR code，選照片就好，不用登入</p>
+      <p id="code" class="wall__code"></p>
+    </div>
+    <div class="wall__count"><span id="count">0</span><small>張照片</small></div>
+  </header>
+  <main id="grid" class="wall__grid"></main>
+  <footer class="wall__bar">
+    <textarea id="caption" aria-label="文案"></textarea>
+    <textarea id="reply" aria-label="第一則留言"></textarea>
+    <button id="go" class="wall__go" type="button">發到 Threads</button>
+  </footer>
+  <div id="state" class="wall__state" hidden></div>
+</section>
+<script src="/vendor/qrcode.js"></script>
+<script src="/snap-wall.js?v=__BUILD__"></script>
+</body>
+</html>

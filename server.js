@@ -987,6 +987,21 @@ const kakaRoutes = createKakaRoutes({
   writeLinks: (next, cb) => writeJsonAtomic(KAKA_LINKS_PATH, next, cb),
 });
 
+// 現場照片牆（src/live-photos.js）：/e/{id}/snap 傳照片、/e/{id}/wall 投影＋一鍵發 Threads（經 PooPi）
+const { createLivePhotos } = require("./src/live-photos");
+const livePhotos = createLivePhotos({
+  dataPath: path.join(DATA_DIR, "live-photos.json"),
+  uploadsDir: UPLOADS_DIR,
+  publicDir: PUBLIC_DIR,
+  secret: ADMIN_TOKEN,
+  readEvents: () => readJsonFile(EVENTS_PATH, []),
+  sendJson,
+  sendFile: (res, file, longCache) => sendFile(res, file, longCache),
+  requireAdmin: (req, res) => requireAdmin(req, res),
+  clientIp,
+  trypost: { url: ENV.TRYPOST_URL || "", key: ENV.TRYPOST_API_KEY || "", account: ENV.TRYPOST_ACCOUNT || "" },
+});
+
 // 人氣統計（src/hits.js）
 const { addHit, countsOf } = require("./src/hits");
 const HITS_PATH = path.join(DATA_DIR, "hits.json");
@@ -1679,6 +1694,7 @@ const handleRequest = (req, res) => {
   // 首頁 Chill 友牆：opt-in 且有連卡的會員，只露暱稱/自介/卡片
   // 揪可樂沙龍：職人＋免費課程（salon.json → src/salon.js）
   if (kakaRoutes(req, res, pathname)) return;
+  if (livePhotos(req, res, pathname)) return;
   if (req.method === "GET" && pathname === "/api/salon") {
     sendJson(res, 200, salonView(readJsonFile(path.join(ROOT, "salon.json"), {})));
     return;
