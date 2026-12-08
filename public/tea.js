@@ -24,16 +24,12 @@
   };
 
   const copyText = () => {
-    const when = dayLabel(cfg.date);
     return [
-      `台中第一質感小聚「揪可樂」${when}有1元紅茶！🔥`,
+      "台中第一質感小聚「揪可樂」1元紅茶！🔥",
       "",
       "人到現場填 30 秒 AI 問卷、發一篇打卡，就能用1元換一杯紅茶。",
       "",
-      `⏰ ${when} ${cfg.time || ""}`.trim(),
-      `🥤 限量${cfg.limit || 30}杯，領完即止`,
-      "",
-      "@we_i_meet",
+      "🥤 領完截止，想要的私訊 Threads @we_i_meet",
       "",
       "#台中 #台中美食 #揪可樂",
       "（本篇為1元紅茶優惠兌換貼文）",
@@ -160,8 +156,6 @@
     }
     cfg = preview && data.status === "off" ? { ...data.config, date: data.config.date || today(), time: data.config.time || "19:00–21:00" } : data.config;
     const status = preview && data.status === "off" ? "open" : data.status;
-    const when = [dayLabel(cfg.date), cfg.time].filter(Boolean).join(" ");
-    $("meta").textContent = status === "open" ? `${when}・還剩 ${preview ? cfg.limit || 30 : data.left} 杯` : "";
     renderSurvey(data.survey || []);
 
     const saved = localStorage.getItem(KEY);
