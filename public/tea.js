@@ -26,9 +26,9 @@
   const copyText = () => {
     const when = dayLabel(cfg.date);
     return [
-      `台中${when}居然有1元紅茶！🔥`,
+      `台中第一質感小聚「揪可樂」${when}有1元紅茶！🔥`,
       "",
-      "揪可樂正在舉辦限時紅茶優惠活動，完成簡單的 AI 問卷及社群分享，就能用1元購買紅茶。",
+      "人到現場填 30 秒 AI 問卷、發一篇打卡，就能用1元換一杯紅茶。",
       "",
       `⏰ ${when} ${cfg.time || ""}`.trim(),
       `🥤 限量${cfg.limit || 30}杯，領完即止`,
@@ -89,7 +89,7 @@
     };
   };
 
-  /* ---------- 第 2 步：文案、圖卡、貼回網址 ---------- */
+  /* ---------- 第 2 步：文案、打卡、貼回網址 ---------- */
   const setupStep2 = (claim) => {
     const text = copyText();
     $("copyText").value = text;
@@ -103,7 +103,6 @@
       }
       $("copyBtn").textContent = "複製好了 ✓";
     };
-    $("cardBtn").onclick = downloadCard;
     $("postBtn").onclick = async () => {
       $("postBtn").disabled = true;
       $("msg2").textContent = "";
@@ -129,68 +128,6 @@
       show("step2");
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  /* ---------- 圖卡（1080×1920，Threads、IG 限動都能用） ---------- */
-  const loadImg = (src) =>
-    new Promise((ok) => {
-      const img = new Image();
-      img.onload = () => ok(img);
-      img.onerror = () => ok(null);
-      img.src = src;
-    });
-
-  const drawCard = async () => {
-    const c = $("card");
-    const g = c.getContext("2d");
-    const W = c.width;
-    const serif = '"Noto Serif TC","Songti TC","PMingLiU",serif';
-    const sans = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
-    g.fillStyle = "#2a1a14";
-    g.fillRect(0, 0, W, c.height);
-    g.textAlign = "center";
-    g.fillStyle = "#e8a27c";
-    g.font = `700 52px ${sans}`;
-    g.fillText(`台中・${dayLabel(cfg.date) || "限時"}・限量 ${cfg.limit || 30} 杯`, W / 2, 330);
-    g.font = `900 360px ${serif}`;
-    g.fillText("1 元", W / 2, 720);
-    g.fillStyle = "#faf3e7";
-    g.font = `900 220px ${serif}`;
-    g.fillText("紅茶", W / 2, 990);
-    g.font = `500 54px ${sans}`;
-    g.fillText("填 30 秒 AI 問卷＋發一篇 Threads", W / 2, 1160);
-    g.fillText("就能用 1 元換一杯", W / 2, 1240);
-    g.fillStyle = "#cbb9a8";
-    g.font = `500 46px ${sans}`;
-    g.fillText(`⏰ ${cfg.time || ""}`, W / 2, 1390);
-    g.fillStyle = "#e8a27c";
-    g.font = `700 44px ${sans}`;
-    g.fillText("揪可樂 @we_i_meet", W / 2, 1800);
-    const logo = await loadImg("/logo-sm.png");
-    if (logo) {
-      const h = 110;
-      const w = (logo.width / logo.height) * h;
-      g.drawImage(logo, (W - w) / 2, 110, w, h);
-    }
-    return c;
-  };
-
-  const downloadCard = async () => {
-    const c = await drawCard();
-    c.toBlob(async (blob) => {
-      const file = new File([blob], "1元紅茶-揪可樂.png", { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file] });
-          return;
-        } catch (err) {}
-      }
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = file.name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    }, "image/png");
   };
 
   /* ---------- 沒開、領完：下一場小聚 ---------- */

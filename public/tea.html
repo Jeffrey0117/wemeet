@@ -46,15 +46,13 @@
 
   <!-- 第 2 步：發文 -->
   <section id="step2" class="tea-card" hidden>
-    <p class="tea-step">2 / 3・發一篇 Threads、一則 IG 限動</p>
-    <p class="tea-soft">文案可以自己改，@we_i_meet 和最後一行要留著。</p>
+    <p class="tea-step">2 / 3・在現場發一篇 Threads 打卡</p>
+    <p class="tea-soft">複製文案，<b>自己拍一張現場照片</b>、打卡地點，一起發。文案可以改，@we_i_meet 和最後一行要留著。</p>
     <textarea id="copyText" class="tea-copy" rows="14" readonly></textarea>
-    <div class="tea-row">
+    <div>
       <button class="tea-btn" id="copyBtn" type="button">複製文案</button>
-      <button class="tea-btn tea-btn--line" id="cardBtn" type="button">下載圖卡</button>
     </div>
     <a class="tea-btn tea-btn--dark" id="threadsBtn" target="_blank" rel="noopener">打開 Threads 發文</a>
-    <p class="tea-soft tea-small">IG 限動：上傳圖卡就好。</p>
     <hr>
     <label class="tea-field">發好了，貼上那篇 Threads 的網址
       <input id="postUrl" placeholder="https://www.threads.com/@你/post/..." autocapitalize="off" autocomplete="off">
@@ -73,7 +71,6 @@
     <p class="tea-where" id="ticketWhere"></p>
   </section>
 
-  <canvas id="card" width="1080" height="1920" hidden></canvas>
 </main>
 <script src="/tea.js?v=__BUILD__"></script>
 </body>
