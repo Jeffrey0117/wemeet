@@ -103,7 +103,7 @@
       $("postBtn").disabled = true;
       $("msg2").textContent = "";
       try {
-        const r = await api(`/api/tea/claim/${claim.id}/post`, { postUrl: $("postUrl").value });
+        const r = await api(`/api/tea/claim/${claim.id}/post`, {});
         goStep(r.claim);
       } catch (err) {
         $("msg2").textContent = err.message;

@@ -64,13 +64,13 @@ const claimView = (c, cfg) => ({ id: c.id, name: c.name, handle: c.handle, no: c
 const surveyMessage = (c, total) =>
   [`🥤 1 元紅茶問卷｜${c.name}（@${c.handle}）`, "", ...SURVEY.map((q) => `${q.label}：${[].concat(c.answers[q.key]).join("、")}`), "", `問卷累計 ${total} 份`].join("\n");
 
-const redeemMessage = (c, left) => `🥤 1 元紅茶 No.${c.no}｜${c.name}（@${c.handle}）\n${c.postUrl}\n\n還剩 ${left} 杯`;
+const redeemMessage = (c, left) => `🥤 1 元紅茶 No.${c.no}｜${c.name}（@${c.handle}）\n\n還剩 ${left} 杯`;
 
 /* ---------- 路由 ----------
    GET  /api/tea                  活動狀態、問卷題目
    POST /api/tea/claim            {name, handle, answers} → {claim}
    GET  /api/tea/claim/{id}       重新整理後拿回自己的進度
-   POST /api/tea/claim/{id}/post  {postUrl} → 拿兌換號碼
+   POST /api/tea/claim/{id}/post  發好了 → 拿兌換號碼
    GET  /api/admin/tea            後台：設定 + 全部問卷 */
 const createTeaRoutes = ({ readCfg, readClaims, writeClaims, sendJson, readJsonBody, requireAdmin, rateLimited, notify = () => {}, now = () => new Date().toISOString(), newId = () => crypto.randomBytes(12).toString("base64url") }) => {
   let cache = null;
@@ -145,8 +145,9 @@ const createTeaRoutes = ({ readCfg, readClaims, writeClaims, sendJson, readJsonB
         const c = claims().find((x) => x.id === mPost[1]);
         if (!c) return sendJson(res, 404, { error: "找不到你的問卷，重新填一次" });
         if (c.no) return sendJson(res, 200, { claim: claimView(c, readCfg()) });
-        const postUrl = String(body.postUrl || "").trim().slice(0, 300);
-        if (!isThreadsPost(postUrl)) return sendJson(res, 400, { error: "貼上你那篇 Threads 貼文的網址（分享 → 複製連結）" });
+        // 人在現場，揪編看手機就知道有沒有發；不用貼網址
+        const raw = String(body.postUrl || "").trim().slice(0, 300);
+        const postUrl = isThreadsPost(raw) ? raw : "";
         const state = teaState(readCfg(), claims());
         if (state.status !== "open") return sendJson(res, 409, { error: "這次的紅茶剛好領完了" });
         const done = { ...c, postUrl, no: redeemedCount(claims()) + 1, redeemedAt: now() };

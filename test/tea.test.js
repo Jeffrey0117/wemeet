@@ -60,8 +60,7 @@ test("完整流程：填問卷 → 貼貼文 → 拿號碼，通知兩次；同�
   assert.strictEqual(a.code, 200);
   const id = a.obj.claim.id;
   assert.strictEqual(t.call("POST", "/api/tea/claim", { name: "小明", handle: "ming", answers: fullAnswers }).obj.claim.id, id);
-  assert.strictEqual(t.call("POST", `/api/tea/claim/${id}/post`, { postUrl: "https://x.com/a" }).code, 400);
-  const r = t.call("POST", `/api/tea/claim/${id}/post`, { postUrl: "https://www.threads.com/@ming/post/DA1" });
+  const r = t.call("POST", `/api/tea/claim/${id}/post`, {});
   assert.strictEqual(r.obj.claim.no, 1);
   assert.strictEqual(a.obj.claim.place, undefined);
   assert.match(r.obj.claim.place, /秘密門市/);
