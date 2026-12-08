@@ -235,7 +235,7 @@
     cfg = preview && data.status === "off" ? { ...data.config, date: data.config.date || today(), time: data.config.time || "19:00–21:00" } : data.config;
     const status = preview && data.status === "off" ? "open" : data.status;
     const when = [dayLabel(cfg.date), cfg.time].filter(Boolean).join(" ");
-    $("meta").textContent = status === "open" ? `${when}\n📍 ${place()}\n還剩 ${preview ? cfg.limit || 30 : data.left} 杯` : "";
+    $("meta").textContent = status === "open" ? `${when}・還剩 ${preview ? cfg.limit || 30 : data.left} 杯` : "";
     renderSurvey(data.survey || []);
 
     const saved = localStorage.getItem(KEY);
