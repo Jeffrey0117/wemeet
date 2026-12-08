@@ -80,6 +80,7 @@ test("有設通關碼：沒碼、錯碼都不收；對外不露碼", () => {
   assert.strictEqual(t.call("POST", "/api/tea/claim", { handle: "ming", answers: fullAnswers }).code, 403);
   assert.strictEqual(t.call("POST", "/api/tea/claim", { code: "1111", handle: "ming", answers: fullAnswers }).code, 403);
   assert.strictEqual(t.call("POST", "/api/tea/claim", { code: "4321", handle: "ming", answers: fullAnswers }).code, 200);
+  assert.strictEqual(t.call("POST", "/api/tea/claim", { code: "4321", answers: fullAnswers }).code, 200);
 });
 
 test("活動沒開：不收問卷", () => {

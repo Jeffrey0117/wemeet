@@ -62,13 +62,13 @@ const publicCfg = (cfg) => {
 const claimView = (c, cfg) => ({ id: c.id, name: c.name, handle: c.handle, no: c.no || null, postUrl: c.postUrl || "", ...(c.no ? { place: (cfg && cfg.place) || "" } : {}) });
 
 const surveyMessage = (c, total) =>
-  [`🥤 1 元紅茶問卷｜${c.name}（@${c.handle}）`, "", ...SURVEY.map((q) => `${q.label}：${[].concat(c.answers[q.key]).join("、")}`), "", `問卷累計 ${total} 份`].join("\n");
+  [`🥤 1 元紅茶問卷` + (c.handle ? `｜@${c.handle}` : ""), "", ...SURVEY.map((q) => `${q.label}：${[].concat(c.answers[q.key]).join("、")}`), "", `問卷累計 ${total} 份`].join("\n");
 
-const redeemMessage = (c, left) => `🥤 1 元紅茶 No.${c.no}｜${c.name}（@${c.handle}）\n\n還剩 ${left} 杯`;
+const redeemMessage = (c, left) => `🥤 1 元紅茶 No.${c.no} 領走了，還剩 ${left} 杯`;
 
 /* ---------- 路由 ----------
    GET  /api/tea                  活動狀態、問卷題目
-   POST /api/tea/claim            {name, handle, answers} → {claim}
+   POST /api/tea/claim            {code, answers} → {claim}
    GET  /api/tea/claim/{id}       重新整理後拿回自己的進度
    POST /api/tea/claim/{id}/post  發好了 → 拿兌換號碼
    GET  /api/admin/tea            後台：設定 + 全部問卷 */
@@ -116,12 +116,12 @@ const createTeaRoutes = ({ readCfg, readClaims, writeClaims, sendJson, readJsonB
         // 現場通關碼：人到了揪編才講，網路上拿不到
         const code = String((readCfg() || {}).code || "");
         if (code && String(body.code || "").trim() !== code) return sendJson(res, 403, { error: "通關碼不對，跟現場的揪編拿" });
+        // 人在現場，不用填帳號；有帶才拿來擋重複
         const handle = normHandle(body.handle);
-        if (!handle) return sendJson(res, 400, { error: "Threads 帳號格式不對" });
-        const name = String(body.name || "").trim().slice(0, 20) || handle;
+        const name = String(body.name || "").trim().slice(0, 20);
         const { answers, error } = cleanAnswers(body.answers);
         if (error) return sendJson(res, 400, { error });
-        const dup = claims().find((c) => c.handle === handle);
+        const dup = handle && claims().find((c) => c.handle === handle);
         if (dup) return sendJson(res, 200, { claim: claimView(dup, readCfg()) });
         const c = { id: newId(), name, handle, answers, createdAt: now() };
         const next = [...claims(), c].slice(-MAX_CLAIMS);

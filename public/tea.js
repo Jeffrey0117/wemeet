@@ -74,7 +74,7 @@
       btn.disabled = true;
       $("msg1").textContent = "";
       try {
-        const { claim } = await api("/api/tea/claim", { code: sessionStorage.getItem("tea-code") || "", handle: f.handle.value, answers });
+        const { claim } = await api("/api/tea/claim", { code: sessionStorage.getItem("tea-code") || "", answers });
         localStorage.setItem(KEY, claim.id);
         goStep(claim);
       } catch (err) {
@@ -116,7 +116,7 @@
   const goStep = (claim) => {
     if (claim.no) {
       $("ticketNo").textContent = "No." + String(claim.no).padStart(2, "0");
-      $("ticketWho").textContent = "@" + claim.handle;
+      $("ticketWho").textContent = claim.handle ? "@" + claim.handle : "";
       $("ticketWhere").textContent = `${dayLabel(cfg.date)} ${cfg.time || ""}\n📍 ${claim.place || "揪編會私訊你地點"}`.trim();
       show("step3");
     } else {
