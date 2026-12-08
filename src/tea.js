@@ -48,7 +48,9 @@ const redeemedCount = (claims) => claims.filter((c) => c.no).length;
 const teaState = (cfg, claims, nowMs = Date.now()) => {
   if (!cfg || cfg.active !== true) return { status: "off", left: 0 };
   if (cfg.endsAt && nowMs > Date.parse(cfg.endsAt)) return { status: "off", left: 0 };
-  const limit = Number(cfg.limit) || 30;
+  // 沒設 limit = 不設上限，揪編現場自己算
+  const limit = Number(cfg.limit) || 0;
+  if (!limit) return { status: "open", left: null };
   const left = Math.max(0, limit - redeemedCount(claims));
   return { status: left ? "open" : "soldout", left };
 };
@@ -64,7 +66,7 @@ const claimView = (c, cfg) => ({ id: c.id, name: c.name, handle: c.handle, no: c
 const surveyMessage = (c, total) =>
   [`🥤 1 元紅茶問卷` + (c.handle ? `｜@${c.handle}` : ""), "", ...SURVEY.map((q) => `${q.label}：${[].concat(c.answers[q.key]).join("、")}`), "", `問卷累計 ${total} 份`].join("\n");
 
-const redeemMessage = (c, left) => `🥤 1 元紅茶 No.${c.no} 領走了，還剩 ${left} 杯`;
+const redeemMessage = (c) => `🥤 1 元紅茶 有人領了一杯（今天第 ${c.no} 杯）`;
 
 /* ---------- 路由 ----------
    GET  /api/tea                  活動狀態、問卷題目
@@ -154,7 +156,7 @@ const createTeaRoutes = ({ readCfg, readClaims, writeClaims, sendJson, readJsonB
         save(claims().map((x) => (x.id === c.id ? done : x)), (err) => {
           if (err) return sendJson(res, 500, { error: "存不進去，再試一次" });
           sendJson(res, 200, { claim: claimView(done, readCfg()) });
-          notify(redeemMessage(done, state.left - 1));
+          notify(redeemMessage(done));
         });
       });
       return true;

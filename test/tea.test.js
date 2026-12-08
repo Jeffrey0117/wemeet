@@ -65,7 +65,7 @@ test("完整流程：填問卷 → 貼貼文 → 拿號碼，通知兩次；同�
   assert.strictEqual(a.obj.claim.place, undefined);
   assert.match(r.obj.claim.place, /秘密門市/);
   assert.strictEqual(t.msgs.length, 2);
-  assert.match(t.msgs[1], /No\.1.*還剩 0 杯/s);
+  assert.match(t.msgs[1], /今天第 1 杯/);
   // 滿了：新的人不能再填
   assert.strictEqual(t.call("POST", "/api/tea/claim", { name: "阿華", handle: "hua", answers: fullAnswers }).code, 409);
   assert.strictEqual(t.call("GET", "/api/tea").obj.status, "soldout");
@@ -81,6 +81,10 @@ test("有設通關碼：沒碼、錯碼都不收；對外不露碼", () => {
   assert.strictEqual(t.call("POST", "/api/tea/claim", { code: "1111", handle: "ming", answers: fullAnswers }).code, 403);
   assert.strictEqual(t.call("POST", "/api/tea/claim", { code: "4321", handle: "ming", answers: fullAnswers }).code, 200);
   assert.strictEqual(t.call("POST", "/api/tea/claim", { code: "4321", answers: fullAnswers }).code, 200);
+});
+
+test("沒設上限：一直開著", () => {
+  assert.deepStrictEqual(teaState({ active: true }, [{ no: 1 }, { no: 2 }]), { status: "open", left: null });
 });
 
 test("活動沒開：不收問卷", () => {
