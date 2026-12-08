@@ -90,6 +90,19 @@ const createTeaRoutes = ({ readCfg, readClaims, writeClaims, sendJson, readJsonB
       sendJson(res, 200, { config: readCfg(), claims: claims(), survey: SURVEY });
       return true;
     }
+    // 第一關：先對通關碼，對了才給看問卷
+    if (req.method === "POST" && pathname === "/api/tea/code") {
+      if (rateLimited(req)) {
+        sendJson(res, 429, { error: "太頻繁了，等一下再試" });
+        return true;
+      }
+      readJsonBody(req, res, (body) => {
+        const code = String((readCfg() || {}).code || "");
+        const ok = !code || String(body.code || "").trim() === code;
+        sendJson(res, ok ? 200 : 403, ok ? { ok: true } : { error: "通關碼不對，跟現場的揪編拿" });
+      });
+      return true;
+    }
     if (req.method === "POST" && pathname === "/api/tea/claim") {
       if (rateLimited(req)) {
         sendJson(res, 429, { error: "太頻繁了，等一下再試" });

@@ -76,6 +76,8 @@ test("有設通關碼：沒碼、錯碼都不收；對外不露碼", () => {
   const t = setup({ active: true, limit: 5, code: "4321" });
   assert.strictEqual(t.call("GET", "/api/tea").obj.config.code, undefined);
   assert.strictEqual(t.call("GET", "/api/tea").obj.config.needCode, true);
+  assert.strictEqual(t.call("POST", "/api/tea/code", { code: "1111" }).code, 403);
+  assert.strictEqual(t.call("POST", "/api/tea/code", { code: "4321" }).code, 200);
   assert.strictEqual(t.call("POST", "/api/tea/claim", { handle: "ming", answers: fullAnswers }).code, 403);
   assert.strictEqual(t.call("POST", "/api/tea/claim", { code: "1111", handle: "ming", answers: fullAnswers }).code, 403);
   assert.strictEqual(t.call("POST", "/api/tea/claim", { code: "4321", handle: "ming", answers: fullAnswers }).code, 200);

@@ -31,11 +31,21 @@
     </p>
   </section>
 
+  <!-- 第 0 關：通關碼 -->
+  <section id="gate" class="tea-card" hidden>
+    <h2>先輸入通關碼</h2>
+    <p class="tea-soft">私訊 Threads <a href="https://www.threads.com/@we_i_meet" target="_blank" rel="noopener">@we_i_meet</a>，人到現場跟揪編拿通關碼。</p>
+    <form id="gateForm">
+      <label class="tea-field">通關碼<input name="code" inputmode="numeric" required autocomplete="off"></label>
+      <button class="tea-btn" type="submit">進入</button>
+      <p class="tea-msg" id="msg0" role="status"></p>
+    </form>
+  </section>
+
   <!-- 第 1 步：問卷 -->
   <section id="step1" class="tea-card" hidden>
     <p class="tea-step">1 / 3・30 秒問卷</p>
     <form id="survey">
-      <label class="tea-field">現場通關碼<input name="code" inputmode="numeric" placeholder="跟揪編拿" required autocomplete="off"></label>
       <div id="questions"></div>
       <label class="tea-field">你的 Threads 帳號<input name="handle" placeholder="@yourname" required autocapitalize="off" autocomplete="off"></label>
       <button class="tea-btn" type="submit">下一步</button>

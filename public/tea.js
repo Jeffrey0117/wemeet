@@ -6,7 +6,7 @@
   const preview = new URLSearchParams(location.search).has("preview");
   let cfg = {};
 
-  const show = (id) => ["off", "step1", "step2", "step3"].forEach((s) => ($(s).hidden = s !== id));
+  const show = (id) => ["off", "gate", "step1", "step2", "step3"].forEach((s) => ($(s).hidden = s !== id));
   const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
   const dayLabel = (date) => {
     if (!date) return "";
@@ -74,7 +74,7 @@
       btn.disabled = true;
       $("msg1").textContent = "";
       try {
-        const { claim } = await api("/api/tea/claim", { code: f.code.value, handle: f.handle.value, answers });
+        const { claim } = await api("/api/tea/claim", { code: sessionStorage.getItem("tea-code") || "", handle: f.handle.value, answers });
         localStorage.setItem(KEY, claim.id);
         goStep(claim);
       } catch (err) {
@@ -168,7 +168,19 @@
       }
     }
     if (status !== "open") return renderOff(status);
-    show("step1");
+    $("gateForm").onsubmit = async (ev) => {
+      ev.preventDefault();
+      const code = ev.target.code.value.trim();
+      $("msg0").textContent = "";
+      try {
+        await api("/api/tea/code", { code });
+        sessionStorage.setItem("tea-code", code);
+        show("step1");
+      } catch (err) {
+        $("msg0").textContent = err.message;
+      }
+    };
+    show(sessionStorage.getItem("tea-code") ? "step1" : "gate");
   };
 
   init();
