@@ -177,7 +177,8 @@
         $("msg0").textContent = err.message;
       }
     };
-    show(sessionStorage.getItem("tea-code") ? "step1" : "gate");
+    // 後台沒設通關碼（needCode=false）就直接進問卷
+    show(!cfg.needCode || sessionStorage.getItem("tea-code") ? "step1" : "gate");
   };
 
   init();
