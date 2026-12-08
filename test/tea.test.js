@@ -6,8 +6,8 @@ const fullAnswers = Object.fromEntries(SURVEY.map((q) => [q.key, q.multi ? [q.op
 
 test("問卷：每題都要選、選項要在清單裡", () => {
   assert.ok(cleanAnswers(fullAnswers).answers);
-  assert.match(cleanAnswers({ ...fullAnswers, age: "100 歲" }).error, /年齡/);
-  assert.match(cleanAnswers({ ...fullAnswers, tools: [] }).error, /AI 工具/);
+  assert.match(cleanAnswers({ ...fullAnswers, budget: "一百萬" }).error, /願意花多少/);
+  assert.match(cleanAnswers({ ...fullAnswers, use: [] }).error, /用 AI 在做什麼/);
 });
 
 test("Threads 帳號：@、網址、大小寫都收成同一個", () => {

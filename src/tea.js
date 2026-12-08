@@ -6,12 +6,14 @@ const crypto = require("crypto");
 
 const MAX_CLAIMS = 5000;
 
+// 每題都要能拿來決定「做什麼賣給誰、賣多少」
 const SURVEY = [
-  { key: "age", label: "年齡", options: ["18 以下", "18–24", "25–34", "35–44", "45 以上"] },
-  { key: "job", label: "職業", options: ["學生", "上班族", "工程師、設計", "老闆、接案", "其他"] },
-  { key: "tools", label: "平常用哪些 AI 工具？（可複選）", multi: true, options: ["ChatGPT", "Claude", "Gemini", "Copilot", "繪圖類", "都沒用過"] },
-  { key: "spend", label: "每月花多少錢在 AI 工具？", options: ["0 元", "300 以下", "300–1000", "1000 以上"] },
-  { key: "want", label: "最想學會什麼 AI 應用？", options: ["工作省時間", "做網站、App", "做影片、圖", "副業賺錢", "還不知道"] },
+  { key: "job", label: "你現在是？", options: ["學生", "上班族", "工程師、設計", "老闆、接案", "其他"] },
+  { key: "use", label: "你現在用 AI 在做什麼？（可複選）", multi: true, options: ["寫文案、回訊息", "工作報告、Excel", "寫程式、做網站", "做圖、做影片", "查資料、讀書", "還沒在用"] },
+  { key: "stuck", label: "你卡在哪？", options: ["不知道能拿來幹嘛", "會用但做不出成品", "做得出來但不會賺錢", "沒時間研究"] },
+  { key: "goal", label: "最想用 AI 做出什麼？", options: ["自己的網站、App", "自動化省時間", "接案、副業賺錢", "經營個人品牌、內容"] },
+  { key: "paid", label: "花錢買過哪些？（可複選）", multi: true, options: ["AI 訂閱（ChatGPT Plus 等）", "線上課程", "實體課、工作坊", "都沒有"] },
+  { key: "budget", label: "有人帶你一步步做出來，你願意花多少？", options: ["免費才來", "500 以內", "500–3000", "3000 以上"] },
 ];
 
 const cleanAnswers = (raw) => {
