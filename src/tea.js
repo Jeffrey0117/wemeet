@@ -55,8 +55,8 @@ const teaState = (cfg, claims, nowMs = Date.now()) => {
 
 // 對外只給區域（area）；確切門市、會議室（place）完成任務拿到號碼才看得到，跟小聚「報名後通知地點」同一套
 const publicCfg = (cfg) => {
-  const { date = "", time = "", area = "", limit = 30 } = cfg || {};
-  return { date, time, area, limit };
+  const { date = "", time = "", area = "", limit = 30, code } = cfg || {};
+  return { date, time, area, limit, needCode: Boolean(code) };
 };
 
 const claimView = (c, cfg) => ({ id: c.id, name: c.name, handle: c.handle, no: c.no || null, postUrl: c.postUrl || "", ...(c.no ? { place: (cfg && cfg.place) || "" } : {}) });
@@ -100,6 +100,9 @@ const createTeaRoutes = ({ readCfg, readClaims, writeClaims, sendJson, readJsonB
           sendJson(res, 409, { error: "這次的紅茶領完了" });
           return;
         }
+        // 現場通關碼：人到了揪編才講，網路上拿不到
+        const code = String((readCfg() || {}).code || "");
+        if (code && String(body.code || "").trim() !== code) return sendJson(res, 403, { error: "通關碼不對，跟現場的揪編拿" });
         const handle = normHandle(body.handle);
         if (!handle) return sendJson(res, 400, { error: "Threads 帳號格式不對" });
         const name = String(body.name || "").trim().slice(0, 20) || handle;

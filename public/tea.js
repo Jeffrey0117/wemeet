@@ -2,7 +2,6 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const KEY = "tea-claim-id";
-  const URL_TEA = "https://wemeet.pipee.tw/tea";
   const WEEK = "日一二三四五六";
   const preview = new URLSearchParams(location.search).has("preview");
   let cfg = {};
@@ -16,7 +15,6 @@
     return `${d.getMonth() + 1}/${d.getDate()}（${WEEK[d.getDay()]}）`;
   };
   // 對外只寫區域；確切門市拿到號碼才顯示
-  const place = () => cfg.area || "台中";
 
   const api = async (path, body) => {
     const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
@@ -34,9 +32,6 @@
       "",
       `⏰ ${when} ${cfg.time || ""}`.trim(),
       `🥤 限量${cfg.limit || 30}杯，領完即止`,
-      `📍 ${place()}`,
-      "",
-      `活動網址：${URL_TEA}`,
       "",
       "@we_i_meet",
       "",
@@ -83,7 +78,7 @@
       btn.disabled = true;
       $("msg1").textContent = "";
       try {
-        const { claim } = await api("/api/tea/claim", { handle: f.handle.value, answers });
+        const { claim } = await api("/api/tea/claim", { code: f.code.value, handle: f.handle.value, answers });
         localStorage.setItem(KEY, claim.id);
         goStep(claim);
       } catch (err) {
@@ -168,12 +163,6 @@
     g.fillStyle = "#cbb9a8";
     g.font = `500 46px ${sans}`;
     g.fillText(`⏰ ${cfg.time || ""}`, W / 2, 1390);
-    g.fillText(`📍 ${place()}`, W / 2, 1460);
-    g.fillStyle = "#c1622f";
-    g.fillRect(140, 1560, W - 280, 130);
-    g.fillStyle = "#fff";
-    g.font = `700 56px ${sans}`;
-    g.fillText("wemeet.pipee.tw/tea", W / 2, 1645);
     g.fillStyle = "#e8a27c";
     g.font = `700 44px ${sans}`;
     g.fillText("揪可樂 @we_i_meet", W / 2, 1800);
