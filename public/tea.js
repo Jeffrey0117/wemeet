@@ -116,8 +116,6 @@
   const goStep = (claim) => {
     if (claim.no) {
       $("ticketNo").textContent = "No." + String(claim.no).padStart(2, "0");
-      $("ticketWho").textContent = claim.handle ? "@" + claim.handle : "";
-      $("ticketWhere").textContent = `${dayLabel(cfg.date)} ${cfg.time || ""}\n📍 ${claim.place || "揪編會私訊你地點"}`.trim();
       show("step3");
     } else {
       setupStep2(claim);
