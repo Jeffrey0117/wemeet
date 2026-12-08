@@ -15,7 +15,8 @@
     const d = new Date(date + "T00:00:00+08:00");
     return `${d.getMonth() + 1}/${d.getDate()}（${WEEK[d.getDay()]}）`;
   };
-  const place = () => cfg.place || "台中（地點公布中）";
+  // 對外只寫區域；確切門市拿到號碼才顯示
+  const place = () => `${cfg.area || "台中"}（完成任務後顯示門市）`;
 
   const api = async (path, body) => {
     const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
@@ -126,7 +127,7 @@
     if (claim.no) {
       $("ticketNo").textContent = "No." + String(claim.no).padStart(2, "0");
       $("ticketWho").textContent = `${claim.name}（@${claim.handle}）`;
-      $("ticketWhere").textContent = `${dayLabel(cfg.date)} ${cfg.time || ""}\n${place()}`.trim();
+      $("ticketWhere").textContent = `${dayLabel(cfg.date)} ${cfg.time || ""}\n📍 ${claim.place || "揪編會私訊你地點"}`.trim();
       show("step3");
     } else {
       setupStep2(claim);

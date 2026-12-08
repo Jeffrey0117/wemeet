@@ -51,7 +51,8 @@ const setup = (cfg) => {
 };
 
 test("完整流程：填問卷 → 貼貼文 → 拿號碼，通知兩次；同帳號不重複", () => {
-  const t = setup({ active: true, limit: 1 });
+  const t = setup({ active: true, limit: 1, area: "台中西區", place: "路易莎 秘密門市 B1 會議室" });
+  assert.strictEqual(t.call("GET", "/api/tea").obj.config.place, undefined);
   const a = t.call("POST", "/api/tea/claim", { name: "小明", handle: "@ming", answers: fullAnswers });
   assert.strictEqual(a.code, 200);
   const id = a.obj.claim.id;
@@ -59,6 +60,8 @@ test("完整流程：填問卷 → 貼貼文 → 拿號碼，通知兩次；同�
   assert.strictEqual(t.call("POST", `/api/tea/claim/${id}/post`, { postUrl: "https://x.com/a" }).code, 400);
   const r = t.call("POST", `/api/tea/claim/${id}/post`, { postUrl: "https://www.threads.com/@ming/post/DA1" });
   assert.strictEqual(r.obj.claim.no, 1);
+  assert.strictEqual(a.obj.claim.place, undefined);
+  assert.match(r.obj.claim.place, /秘密門市/);
   assert.strictEqual(t.msgs.length, 2);
   assert.match(t.msgs[1], /No\.1.*還剩 0 杯/s);
   // 滿了：新的人不能再填
