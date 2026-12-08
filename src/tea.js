@@ -12,8 +12,6 @@ const SURVEY = [
   { key: "tools", label: "平常用哪些 AI 工具？（可複選）", multi: true, options: ["ChatGPT", "Claude", "Gemini", "Copilot", "繪圖類", "都沒用過"] },
   { key: "spend", label: "每月花多少錢在 AI 工具？", options: ["0 元", "300 以下", "300–1000", "1000 以上"] },
   { key: "want", label: "最想學會什麼 AI 應用？", options: ["工作省時間", "做網站、App", "做影片、圖", "副業賺錢", "還不知道"] },
-  { key: "meetup", label: "願意參加台中 AI 小聚嗎？", options: ["想", "看時間", "先不用"] },
-  { key: "from", label: "從哪裡知道 1 元紅茶？", options: ["Threads", "IG", "朋友", "路過", "其他"] },
 ];
 
 const cleanAnswers = (raw) => {
@@ -100,10 +98,9 @@ const createTeaRoutes = ({ readCfg, readClaims, writeClaims, sendJson, readJsonB
           sendJson(res, 409, { error: "這次的紅茶領完了" });
           return;
         }
-        const name = String(body.name || "").trim().slice(0, 20);
         const handle = normHandle(body.handle);
-        if (!name) return sendJson(res, 400, { error: "名字或暱稱要填" });
         if (!handle) return sendJson(res, 400, { error: "Threads 帳號格式不對" });
+        const name = String(body.name || "").trim().slice(0, 20) || handle;
         const { answers, error } = cleanAnswers(body.answers);
         if (error) return sendJson(res, 400, { error });
         const dup = claims().find((c) => c.handle === handle);

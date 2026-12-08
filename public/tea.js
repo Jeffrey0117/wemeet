@@ -83,7 +83,7 @@
       btn.disabled = true;
       $("msg1").textContent = "";
       try {
-        const { claim } = await api("/api/tea/claim", { name: f.name.value, handle: f.handle.value, answers });
+        const { claim } = await api("/api/tea/claim", { handle: f.handle.value, answers });
         localStorage.setItem(KEY, claim.id);
         goStep(claim);
       } catch (err) {
@@ -126,7 +126,7 @@
   const goStep = (claim) => {
     if (claim.no) {
       $("ticketNo").textContent = "No." + String(claim.no).padStart(2, "0");
-      $("ticketWho").textContent = `${claim.name}（@${claim.handle}）`;
+      $("ticketWho").textContent = "@" + claim.handle;
       $("ticketWhere").textContent = `${dayLabel(cfg.date)} ${cfg.time || ""}\n📍 ${claim.place || "揪編會私訊你地點"}`.trim();
       show("step3");
     } else {
