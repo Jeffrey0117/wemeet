@@ -1,0 +1,46 @@
+/* 1 元紅茶福利頁：跟首頁同一個米色底、焦糖色、襯線大標 */
+:root { --bg: #f6f1ea; --ink: #1f1410; --soft: #6b5a50; --line: #ddd2c4; --accent: #c1622f; --dark: #2a1a14; --serif: "Noto Serif TC", "Songti TC", serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; line-height: 1.7; }
+.tea { max-width: 480px; margin: 0 auto; padding: 24px 20px 64px; }
+.tea-logo img { height: 36px; }
+.tea-hero { text-align: center; margin: 28px 0 24px; }
+.tea-kicker { margin: 0; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; color: var(--accent); }
+.tea-hero h1 { font-family: var(--serif); font-size: 3.2rem; font-weight: 900; margin: 4px 0; letter-spacing: 0.08em; line-height: 1.2; }
+.tea-hero h1 span { color: var(--accent); }
+.tea-meta { margin: 0; color: var(--soft); white-space: pre-line; }
+.tea-card { background: #fffdf9; border: 1px solid var(--line); border-radius: 8px; padding: 22px 18px; }
+.tea-card h2 { font-family: var(--serif); font-size: 1.4rem; margin: 0 0 6px; }
+.tea-step { margin: 0 0 14px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); }
+.tea-soft { color: var(--soft); margin: 0 0 12px; }
+.tea-small { font-size: 0.85rem; }
+.tea-q { border: 0; padding: 0; margin: 0 0 18px; }
+.tea-q legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
+.tea-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tea-chips label { position: relative; }
+.tea-chips input { position: absolute; opacity: 0; pointer-events: none; }
+.tea-chips span { display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; font-size: 0.95rem; }
+.tea-chips input:checked + span { background: var(--dark); border-color: var(--dark); color: #faf3e7; }
+.tea-chips input:focus-visible + span { outline: 2px solid var(--accent); }
+.tea-field { display: block; font-weight: 700; margin: 0 0 14px; }
+.tea-field input { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; font-weight: 400; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.tea-btn { display: block; width: 100%; padding: 14px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; font-size: 1.05rem; text-align: center; text-decoration: none; cursor: pointer; margin: 0 0 10px; }
+.tea-btn:disabled { opacity: 0.5; }
+.tea-btn--line { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
+.tea-btn--dark { background: var(--dark); }
+.tea-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tea-copy { width: 100%; padding: 12px; font: inherit; font-size: 0.92rem; line-height: 1.6; border: 1px solid var(--line); border-radius: 6px; background: #fbf8f3; resize: vertical; margin-bottom: 10px; }
+.tea-msg { min-height: 1.4em; margin: 6px 0 0; font-weight: 700; color: #b23a2a; }
+.tea-msg.is-ok { color: #2e7d32; }
+hr { border: 0; border-top: 1px dashed var(--line); margin: 18px 0; }
+.tea-ticket { background: var(--dark); color: #faf3e7; border-radius: 10px; padding: 28px 20px; text-align: center; }
+.tea-ticket .tea-step { color: #e8a27c; }
+.tea-no { font-family: var(--serif); font-size: 4.2rem; font-weight: 900; margin: 0; letter-spacing: 0.06em; color: #e8a27c; }
+.tea-who { font-size: 1.3rem; font-weight: 700; margin: 4px 0 14px; }
+.tea-pay { font-size: 1.15rem; margin: 0 0 6px; }
+.tea-where { color: #cbb9a8; margin: 0; white-space: pre-line; }
+.tea-next { display: grid; gap: 10px; margin: 16px 0; }
+.tea-next a { display: block; padding: 14px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); text-decoration: none; background: #fff; }
+.tea-next a b { display: block; color: var(--accent); font-size: 0.85rem; }
+.tea-follow { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; }
+.tea-follow a { color: var(--accent); font-weight: 700; }

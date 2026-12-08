@@ -1,0 +1,72 @@
+const test = require("node:test");
+const assert = require("node:assert");
+const { SURVEY, cleanAnswers, normHandle, isThreadsPost, teaState, createTeaRoutes } = require("../src/tea");
+
+const fullAnswers = Object.fromEntries(SURVEY.map((q) => [q.key, q.multi ? [q.options[0]] : q.options[0]]));
+
+test("問卷：每題都要選、選項要在清單裡", () => {
+  assert.ok(cleanAnswers(fullAnswers).answers);
+  assert.match(cleanAnswers({ ...fullAnswers, age: "100 歲" }).error, /年齡/);
+  assert.match(cleanAnswers({ ...fullAnswers, tools: [] }).error, /AI 工具/);
+});
+
+test("Threads 帳號：@、網址、大小寫都收成同一個", () => {
+  assert.strictEqual(normHandle("@Ming.Lee"), "ming.lee");
+  assert.strictEqual(normHandle("https://www.threads.com/@ming_1"), "ming_1");
+  assert.strictEqual(normHandle("有空白 的"), "");
+});
+
+test("貼文網址只收 Threads 貼文", () => {
+  assert.ok(isThreadsPost("https://www.threads.com/@ming/post/DAbc123"));
+  assert.ok(isThreadsPost("https://threads.net/@ming/post/DAbc123?xmt=1"));
+  assert.ok(!isThreadsPost("https://www.threads.com/@ming"));
+  assert.ok(!isThreadsPost("https://evil.com/@ming/post/x"));
+});
+
+test("狀態：沒開 off、還有 open、拿滿 soldout（只算拿到號碼的）", () => {
+  assert.strictEqual(teaState({ active: false }, []).status, "off");
+  assert.deepStrictEqual(teaState({ active: true, limit: 2 }, [{ no: 1 }, {}]), { status: "open", left: 1 });
+  assert.strictEqual(teaState({ active: true, limit: 2 }, [{ no: 1 }, { no: 2 }]).status, "soldout");
+});
+
+// 用假的 req/res 跑一遍完整流程
+const setup = (cfg) => {
+  let stored = [];
+  const sent = [];
+  const msgs = [];
+  let n = 0;
+  const route = createTeaRoutes({
+    readCfg: () => cfg,
+    readClaims: () => stored,
+    writeClaims: (next, cb) => { stored = next; cb(); },
+    sendJson: (res, code, obj) => sent.push({ code, obj }),
+    readJsonBody: (req, res, cb) => cb(req.body),
+    requireAdmin: () => true,
+    rateLimited: () => false,
+    notify: (m) => msgs.push(m),
+    newId: () => "id" + String(++n).padStart(8, "0"),
+  });
+  const call = (method, path, body) => { route({ method, body }, {}, path); return sent[sent.length - 1]; };
+  return { call, msgs, stored: () => stored };
+};
+
+test("完整流程：填問卷 → 貼貼文 → 拿號碼，通知兩次；同帳號不重複", () => {
+  const t = setup({ active: true, limit: 1 });
+  const a = t.call("POST", "/api/tea/claim", { name: "小明", handle: "@ming", answers: fullAnswers });
+  assert.strictEqual(a.code, 200);
+  const id = a.obj.claim.id;
+  assert.strictEqual(t.call("POST", "/api/tea/claim", { name: "小明", handle: "ming", answers: fullAnswers }).obj.claim.id, id);
+  assert.strictEqual(t.call("POST", `/api/tea/claim/${id}/post`, { postUrl: "https://x.com/a" }).code, 400);
+  const r = t.call("POST", `/api/tea/claim/${id}/post`, { postUrl: "https://www.threads.com/@ming/post/DA1" });
+  assert.strictEqual(r.obj.claim.no, 1);
+  assert.strictEqual(t.msgs.length, 2);
+  assert.match(t.msgs[1], /No\.1.*還剩 0 杯/s);
+  // 滿了：新的人不能再填
+  assert.strictEqual(t.call("POST", "/api/tea/claim", { name: "阿華", handle: "hua", answers: fullAnswers }).code, 409);
+  assert.strictEqual(t.call("GET", "/api/tea").obj.status, "soldout");
+});
+
+test("活動沒開：不收問卷", () => {
+  const t = setup({ active: false });
+  assert.strictEqual(t.call("POST", "/api/tea/claim", { name: "小明", handle: "ming", answers: fullAnswers }).code, 409);
+});

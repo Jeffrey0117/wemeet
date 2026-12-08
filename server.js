@@ -1002,6 +1002,21 @@ const livePhotos = createLivePhotos({
   trypost: { url: ENV.TRYPOST_URL || "", key: ENV.TRYPOST_API_KEY || "", account: ENV.TRYPOST_ACCOUNT || "" },
 });
 
+// 1 元紅茶福利頁（src/tea.js）：/tea
+const { createTeaRoutes } = require("./src/tea");
+const TEA_CFG_PATH = path.join(DATA_DIR, "tea.json");
+const TEA_CLAIMS_PATH = path.join(DATA_DIR, "tea-claims.json");
+const teaRoutes = createTeaRoutes({
+  readCfg: () => readJsonFile(TEA_CFG_PATH, { active: false }),
+  readClaims: () => readJsonFile(TEA_CLAIMS_PATH, []),
+  writeClaims: (next, cb) => writeJsonAtomic(TEA_CLAIMS_PATH, next, cb),
+  sendJson,
+  readJsonBody,
+  requireAdmin: (req, res) => requireAdmin(req, res),
+  rateLimited: (req) => rateLimited(clientIp(req)),
+  notify: (text) => notifyTg(text),
+});
+
 // 人氣統計（src/hits.js）
 const { addHit, countsOf } = require("./src/hits");
 const HITS_PATH = path.join(DATA_DIR, "hits.json");
@@ -1693,6 +1708,7 @@ const handleRequest = (req, res) => {
   }
   // 首頁 Chill 友牆：opt-in 且有連卡的會員，只露暱稱/自介/卡片
   // 揪可樂沙龍：職人＋免費課程（salon.json → src/salon.js）
+  if (teaRoutes(req, res, pathname)) return;
   if (kakaRoutes(req, res, pathname)) return;
   if (livePhotos(req, res, pathname)) return;
   if (req.method === "GET" && pathname === "/api/salon") {
@@ -1792,6 +1808,10 @@ const handleRequest = (req, res) => {
   const mBlog = pathname.match(/^\/blog\/([a-z0-9-]{1,80})$/);
   if (mBlog) {
     sendPostHtml(req, res, mBlog[1]);
+    return;
+  }
+  if (pathname === "/tea" || pathname === "/tea/") {
+    sendFile(res, path.join(PUBLIC_DIR, "tea.html"));
     return;
   }
   if (pathname === "/me") {

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1 元紅茶｜揪可樂</title>
+<meta name="description" content="填 30 秒 AI 問卷、發一篇 Threads，就能用 1 元換一杯紅茶。台中揪可樂限量活動。">
+<meta property="og:title" content="台中 1 元紅茶｜揪可樂">
+<meta property="og:description" content="填 30 秒 AI 問卷、發一篇 Threads，就能用 1 元換一杯紅茶。">
+<meta property="og:image" content="https://wemeet.pipee.tw/og.png">
+<link rel="icon" href="/logo-icon.png">
+<link rel="stylesheet" href="/tea.css?v=__BUILD__">
+</head>
+<body>
+<main class="tea">
+  <a href="/" class="tea-logo"><img src="/logo-sm.png" alt="揪可樂"></a>
+
+  <section class="tea-hero">
+    <p class="tea-kicker" id="kicker">台中・限量</p>
+    <h1><span>1 元</span>紅茶</h1>
+    <p class="tea-meta" id="meta"></p>
+  </section>
+
+  <!-- 活動沒開、領完：導去下一場 -->
+  <section id="off" class="tea-card" hidden>
+    <h2 id="offTitle">這次的 1 元紅茶結束了</h2>
+    <p class="tea-soft">下一次優惠和小聚都會先發在 IG、Threads。</p>
+    <div id="nextEvents" class="tea-next"></div>
+    <p class="tea-follow">
+      <a href="https://www.instagram.com/we_i_meet" target="_blank" rel="noopener">追蹤 IG @we_i_meet</a>
+      <a href="https://www.threads.com/@we_i_meet" target="_blank" rel="noopener">Threads @we_i_meet</a>
+    </p>
+  </section>
+
+  <!-- 第 1 步：問卷 -->
+  <section id="step1" class="tea-card" hidden>
+    <p class="tea-step">1 / 3・30 秒問卷</p>
+    <form id="survey">
+      <div id="questions"></div>
+      <label class="tea-field">名字或暱稱<input name="name" maxlength="20" required autocomplete="nickname"></label>
+      <label class="tea-field">你的 Threads 帳號<input name="handle" placeholder="@yourname" required autocapitalize="off" autocomplete="off"></label>
+      <button class="tea-btn" type="submit">下一步</button>
+      <p class="tea-msg" id="msg1" role="status"></p>
+    </form>
+  </section>
+
+  <!-- 第 2 步：發文 -->
+  <section id="step2" class="tea-card" hidden>
+    <p class="tea-step">2 / 3・發一篇 Threads、一則 IG 限動</p>
+    <p class="tea-soft">文案可以自己改，但活動資訊、@we_i_meet 和最後一行「優惠兌換貼文」要留著。</p>
+    <textarea id="copyText" class="tea-copy" rows="14" readonly></textarea>
+    <div class="tea-row">
+      <button class="tea-btn" id="copyBtn" type="button">複製文案</button>
+      <button class="tea-btn tea-btn--line" id="cardBtn" type="button">下載圖卡</button>
+    </div>
+    <a class="tea-btn tea-btn--dark" id="threadsBtn" target="_blank" rel="noopener">打開 Threads 發文</a>
+    <p class="tea-soft tea-small">IG 限動：上傳圖卡，加一張「連結」貼紙貼上 wemeet.pipee.tw/tea。</p>
+    <hr>
+    <label class="tea-field">發好了，貼上那篇 Threads 的網址
+      <input id="postUrl" placeholder="https://www.threads.com/@你/post/..." autocapitalize="off" autocomplete="off">
+    </label>
+    <p class="tea-soft tea-small">貼文右下角「分享」→「複製連結」。</p>
+    <button class="tea-btn" id="postBtn" type="button">拿兌換號碼</button>
+    <p class="tea-msg" id="msg2" role="status"></p>
+  </section>
+
+  <!-- 第 3 步：兌換畫面 -->
+  <section id="step3" class="tea-ticket" hidden>
+    <p class="tea-step">3 / 3・給揪編看這個畫面</p>
+    <p class="tea-no" id="ticketNo"></p>
+    <p class="tea-who" id="ticketWho"></p>
+    <p class="tea-pay">付 1 元，換一杯紅茶</p>
+    <p class="tea-where" id="ticketWhere"></p>
+  </section>
+
+  <canvas id="card" width="1080" height="1920" hidden></canvas>
+</main>
+<script src="/tea.js?v=__BUILD__"></script>
+</body>
+</html>
