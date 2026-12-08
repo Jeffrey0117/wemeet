@@ -16,7 +16,7 @@
     return `${d.getMonth() + 1}/${d.getDate()}（${WEEK[d.getDay()]}）`;
   };
   // 對外只寫區域；確切門市拿到號碼才顯示
-  const place = () => `${cfg.area || "台中"}（完成任務後顯示門市）`;
+  const place = () => cfg.area || "台中";
 
   const api = async (path, body) => {
     const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
