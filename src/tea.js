@@ -44,8 +44,10 @@ const isThreadsPost = (url) => /^https:\/\/(www\.)?threads\.(net|com)\/@[\w.]+\/
 const redeemedCount = (claims) => claims.filter((c) => c.no).length;
 
 // off = 沒開；soldout = 領完；open = 可以領
-const teaState = (cfg, claims) => {
+// endsAt（ISO 時間）過了就自動關，不用人去按
+const teaState = (cfg, claims, nowMs = Date.now()) => {
   if (!cfg || cfg.active !== true) return { status: "off", left: 0 };
+  if (cfg.endsAt && nowMs > Date.parse(cfg.endsAt)) return { status: "off", left: 0 };
   const limit = Number(cfg.limit) || 30;
   const left = Math.max(0, limit - redeemedCount(claims));
   return { status: left ? "open" : "soldout", left };

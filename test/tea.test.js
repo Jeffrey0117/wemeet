@@ -27,6 +27,9 @@ test("狀態：沒開 off、還有 open、拿滿 soldout（只算拿到號碼的
   assert.strictEqual(teaState({ active: false }, []).status, "off");
   assert.deepStrictEqual(teaState({ active: true, limit: 2 }, [{ no: 1 }, {}]), { status: "open", left: 1 });
   assert.strictEqual(teaState({ active: true, limit: 2 }, [{ no: 1 }, { no: 2 }]).status, "soldout");
+  const cfg = { active: true, limit: 5, endsAt: "2026-12-08T18:00:00+08:00" };
+  assert.strictEqual(teaState(cfg, [], Date.parse("2026-12-08T17:59:00+08:00")).status, "open");
+  assert.strictEqual(teaState(cfg, [], Date.parse("2026-12-08T18:01:00+08:00")).status, "off");
 });
 
 // 用假的 req/res 跑一遍完整流程

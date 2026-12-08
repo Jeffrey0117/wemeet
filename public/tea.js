@@ -11,7 +11,7 @@
   const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
   const dayLabel = (date) => {
     if (!date) return "";
-    if (date === today()) return "今晚";
+    if (date === today()) return "今天";
     const d = new Date(date + "T00:00:00+08:00");
     return `${d.getMonth() + 1}/${d.getDate()}（${WEEK[d.getDay()]}）`;
   };
@@ -28,7 +28,7 @@
   const copyText = () => {
     const when = dayLabel(cfg.date);
     return [
-      `台中${when === "今晚" ? "今晚" : when}居然有1元紅茶！🔥`,
+      `台中${when}居然有1元紅茶！🔥`,
       "",
       "揪可樂正在舉辦限時紅茶優惠活動，完成簡單的 AI 問卷及社群分享，就能用1元購買紅茶。",
       "",
@@ -217,7 +217,7 @@
         const a = document.createElement("a");
         a.href = "/e/" + encodeURIComponent(e.id);
         const b = document.createElement("b");
-        b.textContent = `${dayLabel(e.date).replace("今晚", "今天")} ${e.time || ""}・報名 →`;
+        b.textContent = `${dayLabel(e.date)} ${e.time || ""}・報名 →`;
         a.append(b, document.createTextNode(e.title));
         box.appendChild(a);
       });
