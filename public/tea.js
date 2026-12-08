@@ -115,7 +115,6 @@
 
   const goStep = (claim) => {
     if (claim.no) {
-      $("ticketNo").textContent = "No." + String(claim.no).padStart(2, "0");
       show("step3");
     } else {
       setupStep2(claim);

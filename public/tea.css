@@ -35,6 +35,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-
 hr { border: 0; border-top: 1px dashed var(--line); margin: 18px 0; }
 .tea-ticket { background: var(--dark); color: #faf3e7; border-radius: 10px; padding: 28px 20px; text-align: center; }
 .tea-ticket .tea-step { color: #e8a27c; }
+.tea-brand { font-family: var(--serif); font-size: 4.4rem; font-weight: 900; margin: 0; letter-spacing: 0.12em; color: #e8a27c; line-height: 1.3; }
 .tea-no { font-family: var(--serif); font-size: 4.2rem; font-weight: 900; margin: 0; letter-spacing: 0.06em; color: #e8a27c; }
 .tea-who { font-size: 1.3rem; font-weight: 700; margin: 4px 0 14px; }
 .tea-pay { font-size: 1.15rem; margin: 0 0 6px; }
