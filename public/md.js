@@ -137,8 +137,8 @@ const renderMd = (src) => {
       out.push('<div class="po-gift" data-gift-card hidden></div>');
       return;
     }
-    // ![說明](網址) ，要小一點就在網址後面加寬度：![說明](網址 =320)
-    const img = line.match(/^!\[([^\]]*)\]\((https?:[^)\s]+)(?: =(\d{2,4}))?\)$/);
+    // ![說明](網址) ，要小一點就在網址後面加寬度：![說明](網址 =320)。網址可以是 http(s) 或站內路徑（後台貼上的圖是 /blog-img/…）
+    const img = line.match(/^!\[([^\]]*)\]\(((?:https?:|\/(?!\/))[^)\s]+)(?: =(\d{2,4}))?\)$/);
     if (img) {
       flushAll();
       const width = img[3] ? ` style="max-width:min(100%, ${Number(img[3])}px)"` : "";

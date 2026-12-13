@@ -55,6 +55,7 @@ const MIME = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
+  ".gif": "image/gif",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
   ".mp4": "video/mp4",
@@ -1002,6 +1003,15 @@ const livePhotos = createLivePhotos({
   trypost: { url: ENV.TRYPOST_URL || "", key: ENV.TRYPOST_API_KEY || "", account: ENV.TRYPOST_ACCOUNT || "" },
 });
 
+// 文章用的圖（src/post-images.js）：後台寫文章貼上的圖，POST /api/admin/post-image、GET /blog-img/bi_*
+const { createPostImages } = require("./src/post-images");
+const postImages = createPostImages({
+  uploadsDir: UPLOADS_DIR,
+  sendJson,
+  sendFile: (res, file, longCache) => sendFile(res, file, longCache),
+  requireAdmin: (req, res) => requireAdmin(req, res),
+});
+
 // 1 元紅茶福利頁（src/tea.js）：/tea
 const { createTeaRoutes } = require("./src/tea");
 const TEA_CFG_PATH = path.join(DATA_DIR, "tea.json");
@@ -1711,6 +1721,7 @@ const handleRequest = (req, res) => {
   if (teaRoutes(req, res, pathname)) return;
   if (kakaRoutes(req, res, pathname)) return;
   if (livePhotos(req, res, pathname)) return;
+  if (postImages(req, res, pathname)) return;
   if (req.method === "GET" && pathname === "/api/salon") {
     sendJson(res, 200, salonView(readJsonFile(path.join(ROOT, "salon.json"), {})));
     return;

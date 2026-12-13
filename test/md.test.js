@@ -2,6 +2,14 @@ const test = require("node:test");
 const assert = require("node:assert");
 const { renderMd } = require("../public/md.js");
 
+test("images uploaded to this site use a site path", () => {
+  const html = renderMd("![說明](/blog-img/bi_0123456789abcdef0123.webp =320)");
+  assert.match(html, /<img src="\/blog-img\/bi_0123456789abcdef0123\.webp" alt="說明"/);
+  assert.match(html, /max-width:min\(100%, 320px\)/);
+  // 兩個斜線開頭是別的網站，不當成站內圖
+  assert.doesNotMatch(renderMd("![](//evil.tw/x.png)"), /<img/);
+});
+
 test("一個空行分段；同段的換行變 <br>", () => {
   assert.strictEqual(renderMd("一\n二\n\n三"), "<p>一<br>二</p><p>三</p>");
 });
