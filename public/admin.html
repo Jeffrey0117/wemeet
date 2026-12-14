@@ -295,7 +295,7 @@
             <div class="pe-bar">
               <button type="button" class="pe-btn" id="po-img-pick">插入圖片</button>
               <button type="button" class="pe-btn" id="po-preview-btn" aria-pressed="false">預覽</button>
-              <span class="pe-hint">圖可以直接貼上（Ctrl+V）或拖進來</span>
+              <span class="pe-hint">圖可以直接貼上或拖進來；選取文字會出現引用、粗體等按鈕</span>
               <span class="pe-status" id="po-status" aria-live="polite"></span>
               <input type="file" id="po-img-file" accept="image/*" multiple hidden>
             </div>
@@ -1281,10 +1281,19 @@ if (saved) {
   $("load-btn").click();
 }
 </script>
+<div class="pe-format" id="po-format" role="toolbar" aria-label="選取文字的格式" hidden>
+  <button type="button" data-format="quote">引用</button>
+  <button type="button" data-format="bold" title="Ctrl+B">粗體</button>
+  <button type="button" data-format="h2">標題</button>
+  <button type="button" data-format="h3">小標</button>
+  <button type="button" data-format="list">列表</button>
+  <button type="button" data-format="link" title="Ctrl+K">連結</button>
+</div>
 <script src="/admin-mailbox.js"></script>
 <script src="/post-editor-core.js?v=__BUILD__"></script>
 <script src="/admin-posts.js?v=__BUILD__"></script>
 <script src="/admin-post-images.js?v=__BUILD__"></script>
 <script src="/admin-post-editor.js?v=__BUILD__"></script>
+<script src="/admin-post-format.js?v=__BUILD__"></script>
 </body>
 </html>

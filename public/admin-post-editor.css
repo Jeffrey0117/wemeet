@@ -88,3 +88,8 @@
   .pe-draft { padding: 0.55rem 0.9rem; }
   .pe textarea.pe-md { min-height: 300px; }
 }
+
+/* 選取文字時浮出來的格式按鈕（放在 body 底下，不在 .pe 裡，才不會被卡片裁掉） */
+.pe-format { position: absolute; z-index: 60; display: flex; gap: 2px; padding: 3px; background: #222; border-radius: 8px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.pe-format button { background: none; color: #fff; border: none; border-radius: 6px; padding: 0.28rem 0.6rem; font-size: 0.84rem; line-height: 1.5; white-space: nowrap; cursor: pointer; }
+.pe-format button:hover, .pe-format button:focus-visible { background: #4a4a4a; }
