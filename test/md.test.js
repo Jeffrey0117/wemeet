@@ -107,3 +107,41 @@ test("# 開頭是大字金句（## 還是小標）", () => {
   assert.strictEqual(renderMd("# 這，就是聚會真正的意義。"), '<p class="po-big">這，就是聚會真正的意義。</p>');
   assert.strictEqual(renderMd("## 小標"), "<h2>小標</h2>");
 });
+
+test("a YouTube link on its own line becomes an embedded player", () => {
+  const id = "dQw4w9WgXcQ";
+  for (const url of [
+    `https://www.youtube.com/watch?v=${id}`,
+    `https://youtube.com/watch?v=${id}&list=PLabc&index=2`,
+    `https://m.youtube.com/watch?feature=share&v=${id}`,
+    `https://youtu.be/${id}`,
+    `https://youtu.be/${id}?si=abcDEF_123`,
+    `https://www.youtube.com/live/${id}`,
+    `https://www.youtube.com/embed/${id}`,
+  ]) {
+    const html = renderMd("前面\n\n" + url + "\n\n後面");
+    assert.match(html, new RegExp(`<div class="po-yt"><iframe src="https://www\\.youtube-nocookie\\.com/embed/${id}"`), url);
+    assert.match(html, /allowfullscreen/);
+    assert.match(html, /<p>前面<\/p>.*<p>後面<\/p>/s);
+  }
+});
+
+test("YouTube start time and shorts are kept", () => {
+  assert.match(renderMd("https://youtu.be/dQw4w9WgXcQ?t=90"), /embed\/dQw4w9WgXcQ\?start=90"/);
+  assert.match(renderMd("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1m30s"), /embed\/dQw4w9WgXcQ\?start=90"/);
+  assert.match(renderMd("https://www.youtube.com/shorts/dQw4w9WgXcQ"), /<div class="po-yt po-yt--short"><iframe src="https:\/\/www\.youtube-nocookie\.com\/embed\/dQw4w9WgXcQ"/);
+});
+
+test("only a bare YouTube link on its own line embeds", () => {
+  // 句子裡的連結、markdown 連結、別的網站、長得像但不是的，都照原樣
+  for (const src of [
+    "看這個 https://youtu.be/dQw4w9WgXcQ 很好笑",
+    "[影片](https://youtu.be/dQw4w9WgXcQ)",
+    "https://vimeo.com/123456789",
+    "https://evil.tw/youtu.be/dQw4w9WgXcQ",
+    "https://youtu.be/short",
+    'https://youtu.be/dQw4w9WgXcQ?x="><script>alert(1)</script>',
+  ]) {
+    assert.doesNotMatch(renderMd(src), /<iframe/, src);
+  }
+});

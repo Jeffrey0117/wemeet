@@ -2008,6 +2008,9 @@ body.ev-themed .ev-block-title { letter-spacing: 0.14em; }
 .po-table th { font-weight: 700; }
 .po-table .num { text-align: right; white-space: nowrap; }
 .po-img img { width: auto; max-width: min(100%, 600px); display: block; margin: 0 auto; }
+.po-yt { margin: 2.8rem auto 3rem; max-width: 720px; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+.po-yt--short { max-width: 320px; aspect-ratio: 9 / 16; }
+.po-yt iframe { display: block; width: 100%; height: 100%; border: 0; }
 .po-img figcaption { text-align: center; font-size: 0.82rem; color: var(--cola-soft); margin-top: 0.5rem; }
 
 .po-gap { height: 2.4rem; }

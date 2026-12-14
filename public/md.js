@@ -35,7 +35,21 @@ const tocHtml = (tree) =>
     .join("") +
   "</ol></nav>";
 
-/* 區塊語法：## 標題、### 小標、> 引用、- 列表、![](圖)、--- 分隔線、空行分段 */
+/* 單獨一行的 YouTube 連結 → 內嵌播放器。回 { id, start, short }，不是就回 null。
+   進來的是已經 escape 過的那一行；只認 youtube.com / youtu.be，影片代號固定 11 個字。 */
+const YT_RE = /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})(?![\w-])([?&#].*)?$/;
+const ytOf = (line) => {
+  if (/\s|&(?:lt|gt|quot);/.test(line)) return null;
+  const m = line.replace(/&amp;/g, "&").match(YT_RE);
+  if (!m) return null;
+  const t = (m[3] || "").match(/[?&#](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(\d+)?s?(?:&|$)/);
+  const start = t ? Number(t[1] || 0) * 3600 + Number(t[2] || 0) * 60 + Number(t[3] || 0) : 0;
+  return { id: m[2], start, short: m[1] === "shorts/" };
+};
+const ytHtml = (yt) =>
+  `<div class="po-yt${yt.short ? " po-yt--short" : ""}"><iframe src="https://www.youtube-nocookie.com/embed/${yt.id}${yt.start ? "?start=" + yt.start : ""}" title="YouTube 影片" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+
+/* 區塊語法：## 標題、### 小標、> 引用、- 列表、![](圖)、單獨一行的 YouTube 連結、--- 分隔線、空行分段 */
 const renderMd = (src) => {
   const out = [];
   let list = null;
@@ -143,6 +157,13 @@ const renderMd = (src) => {
       flushAll();
       const width = img[3] ? ` style="max-width:min(100%, ${Number(img[3])}px)"` : "";
       out.push(`<figure class="po-img"><img src="${img[2]}" alt="${img[1]}" loading="lazy"${width}>${img[1] ? `<figcaption>${img[1]}</figcaption>` : ""}</figure>`);
+      return;
+    }
+    // 單獨一行貼 YouTube 連結：直接變成播放器
+    const yt = ytOf(line);
+    if (yt) {
+      flushAll();
+      out.push(ytHtml(yt));
       return;
     }
     if (/^---+$/.test(line)) {
